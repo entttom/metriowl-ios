@@ -1,0 +1,42 @@
+{
+  "synthetic": true,
+  "operation": "insights_rating_distribution_get",
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/insights/apps/f89837dd-ea46-41d7-bfe4-d906b6b177cc/rating-distribution",
+    "query": {
+      "period": "30"
+    },
+    "body": null
+  },
+  "status": 200,
+  "response": {
+    "data": {
+      "appId": "f89837dd-ea46-41d7-bfe4-d906b6b177cc",
+      "period": 30,
+      "total": 28,
+      "ratings": [
+        {
+          "rating": 5,
+          "count": 9
+        },
+        {
+          "rating": 4,
+          "count": 4
+        },
+        {
+          "rating": 3,
+          "count": 2
+        },
+        {
+          "rating": 2,
+          "count": 3
+        },
+        {
+          "rating": 1,
+          "count": 10
+        }
+      ]
+    }
+  }
+}

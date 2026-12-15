@@ -1,0 +1,22 @@
+{
+  "synthetic": true,
+  "operation": "usage_app_overview_get",
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/usage/apps/f89837dd-ea46-41d7-bfe4-d906b6b177cc/overview",
+    "query": {
+      "range": "30d"
+    },
+    "body": null
+  },
+  "status": 200,
+  "response": {
+    "data": {
+      "appId": "f89837dd-ea46-41d7-bfe4-d906b6b177cc",
+      "configured": false,
+      "range": "30d",
+      "from": "2026-11-16",
+      "to": "2026-12-15"
+    }
+  }
+}

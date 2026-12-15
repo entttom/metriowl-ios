@@ -1,0 +1,95 @@
+{
+  "operation": "sales_overview_get",
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/sales/overview",
+    "query": {
+      "period": "30"
+    },
+    "body": null
+  },
+  "status": 200,
+  "response": {
+    "data": {
+      "availability": {
+        "dataThrough": null,
+        "lastSuccessAt": null,
+        "measures": {},
+        "missingDays": [],
+        "note": null,
+        "sourceCount": 0,
+        "status": "missing"
+      },
+      "comparison": {
+        "stores": [
+          "apple",
+          "google_play"
+        ],
+        "through": "2026-11-25"
+      },
+      "currencies": [
+        "EUR",
+        "USD",
+        "GBP",
+        "CHF",
+        "PLN"
+      ],
+      "filters": {
+        "compare": "previous_period",
+        "granularity": "day",
+        "period": "30"
+      },
+      "financial": true,
+      "kpis": {
+        "current": {
+          "deviceInstalls": 0,
+          "deviceUninstalls": 0,
+          "deviceUpdates": 0,
+          "downloads": 0,
+          "firstDownloads": 0,
+          "impressions": 0,
+          "installs": 0,
+          "pageViews": 0,
+          "proceeds": null,
+          "redownloads": 0,
+          "refundProceeds": null,
+          "refundUnits": 0,
+          "revenue": null,
+          "transactions": 0,
+          "uninstalls": 0,
+          "unitsSold": 0,
+          "updates": 0
+        },
+        "delta": {},
+        "previous": {
+          "deviceInstalls": 0,
+          "deviceUninstalls": 0,
+          "deviceUpdates": 0,
+          "downloads": 0,
+          "firstDownloads": 0,
+          "impressions": 0,
+          "installs": 0,
+          "pageViews": 0,
+          "proceeds": null,
+          "redownloads": 0,
+          "refundProceeds": null,
+          "refundUnits": 0,
+          "revenue": null,
+          "transactions": 0,
+          "uninstalls": 0,
+          "unitsSold": 0,
+          "updates": 0
+        }
+      },
+      "previousRange": [
+        "2026-10-16",
+        "2026-11-14"
+      ],
+      "previousSeries": [],
+      "series": [],
+      "stores": [],
+      "storesConnected": []
+    }
+  },
+  "synthetic": true
+}

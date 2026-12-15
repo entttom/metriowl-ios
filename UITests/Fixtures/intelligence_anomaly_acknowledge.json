@@ -1,0 +1,24 @@
+{
+  "synthetic": true,
+  "operation": "intelligence_anomaly_acknowledge",
+  "request": {
+    "method": "POST",
+    "path": "/api/v1/intelligence/anomalies/53454f8c-0da6-4b1d-9b79-14e51c1dadfd/acknowledge",
+    "query": {},
+    "body": {}
+  },
+  "status": 200,
+  "response": {
+    "data": {
+      "id": "53454f8c-0da6-4b1d-9b79-14e51c1dadfd",
+      "appId": "f89837dd-ea46-41d7-bfe4-d906b6b177cc",
+      "appName": "Pulse Fitness",
+      "state": "acknowledged",
+      "severity": "warning",
+      "signalType": "rating_spike",
+      "summary": "Unusually many 1★ ratings within 48 hours after release 4.0.0.",
+      "createdAt": "2026-11-25T13:12:38.000000Z",
+      "updatedAt": "2026-12-15T09:00:00.000000Z"
+    }
+  }
+}

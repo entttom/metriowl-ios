@@ -1,0 +1,43 @@
+{
+  "synthetic": true,
+  "operation": "usage_app_versions_get",
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/usage/apps/f89837dd-ea46-41d7-bfe4-d906b6b177cc/versions",
+    "query": {
+      "range": "30d"
+    },
+    "body": null
+  },
+  "status": 200,
+  "response": {
+    "data": {
+      "appId": "f89837dd-ea46-41d7-bfe4-d906b6b177cc",
+      "configured": true,
+      "range": "30d",
+      "versions": [
+        {
+          "version": "4.0.0",
+          "activeInstallations": 1890,
+          "sessions": 12010,
+          "events": 63020,
+          "share": 0.6576
+        },
+        {
+          "version": "3.9.1",
+          "activeInstallations": 802,
+          "sessions": 5120,
+          "events": 27040,
+          "share": 0.2791
+        },
+        {
+          "version": "3.8.0",
+          "activeInstallations": 182,
+          "sessions": 1212,
+          "events": 6150,
+          "share": 0.0633
+        }
+      ]
+    }
+  }
+}

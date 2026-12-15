@@ -11,3 +11,11 @@ an image and a diagnostic snapshot with consent, plus the answers of the write o
 `ai_unavailable`), `support_apps_list.empty` / `support_conversations_list.empty` (support set up nowhere),
 `meta_get.level2` (API level 2 with `support-apps` and `support-message-paging`) and `meta_get.oldsupport` (an instance
 without read state, support search, reply aids and reply images).
+
+Numbers and search (group 9): the recordings answer the level-2 operations with 404, so these are built from the
+server's API shapes: `insights_rating_distribution_get` (28 ratings, 10 of them one star), `usage_app_overview_get`,
+`usage_app_versions_get` and `usage_app_errors_list` (a set-up app), `sales_goal_progress_get` (a goal in EUR, 73.5 %
+reached) and `intelligence_anomaly_acknowledge`. Variants: `usage_app_overview_get.notconfigured` (usage analytics not
+set up), `sales_overview_get.nosource` (no sales source connected). `meta_get.level2` also names `rating-distribution`,
+`usage-read`, `anomaly-acknowledge`, `sales-goal-read` and `insights-app-filter`; without it the app acts as against an
+instance that offers usage only in the web.

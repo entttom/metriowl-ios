@@ -34,7 +34,9 @@ let package = Package(
         .target(name: "Reviews", dependencies: ["Core", "Strings", "DesignSystem"], swiftSettings: strictSwift),
         .target(name: "Support", dependencies: ["Core", "Strings", "DesignSystem"], swiftSettings: strictSwift),
         .target(name: "Metrics", dependencies: ["Core", "Strings", "DesignSystem"], swiftSettings: strictSwift),
-        .target(name: "Search", dependencies: ["Core", "Strings", "DesignSystem"], swiftSettings: strictSwift),
+        .target(
+            name: "Search", dependencies: ["Core", "Strings", "DesignSystem", "Reviews", "Support"],
+            swiftSettings: strictSwift),
         .target(name: "Notifications", dependencies: ["Core", "Strings", "DesignSystem"], swiftSettings: strictSwift),
         .target(
             name: "Settings",
@@ -57,5 +59,7 @@ let package = Package(
         .testTarget(name: "HomeTests", dependencies: ["Home", "Core"], swiftSettings: strictSwift),
         .testTarget(name: "ReviewsTests", dependencies: ["Reviews", "Core"], swiftSettings: strictSwift),
         .testTarget(name: "SupportTests", dependencies: ["Support", "Core"], swiftSettings: strictSwift),
+        .testTarget(name: "MetricsTests", dependencies: ["Metrics", "Core", "DesignSystem", "Strings"], swiftSettings: strictSwift),
+        .testTarget(name: "SearchTests", dependencies: ["Search", "Core"], swiftSettings: strictSwift),
     ]
 )

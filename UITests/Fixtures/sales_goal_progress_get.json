@@ -1,0 +1,27 @@
+{
+  "synthetic": true,
+  "operation": "sales_goal_progress_get",
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/sales/goals/progress",
+    "query": {},
+    "body": null
+  },
+  "status": 200,
+  "response": {
+    "data": {
+      "month": "2026-11",
+      "lastDay": "2026-11-25",
+      "appId": null,
+      "amountsWithheld": false,
+      "currency": "EUR",
+      "progress": {
+        "goal": 6000.0,
+        "achieved": 4410.0,
+        "forecast": 5290.0,
+        "share": 0.735
+      },
+      "apps": []
+    }
+  }
+}

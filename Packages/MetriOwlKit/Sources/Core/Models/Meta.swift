@@ -103,4 +103,6 @@ public struct Capability: RawRepresentable, Hashable, Codable, Sendable, Express
     public static let salesGoalRead: Capability = "sales-goal-read"
     public static let supportMessagePaging: Capability = "support-message-paging"
     public static let supportApps: Capability = "support-apps"
+    /// The ratings overview of one app (`insights_overview_get` with `app_id`).
+    public static let insightsAppFilter: Capability = "insights-app-filter"
 }

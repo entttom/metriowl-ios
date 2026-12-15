@@ -1,7 +1,9 @@
 import Core
 import DesignSystem
 import Home
+import Metrics
 import Reviews
+import Search
 import Settings
 import Strings
 import Support
@@ -25,6 +27,8 @@ struct MainTabs: View {
     @State private var reviewsPath: [ReviewsRoute] = []
     @State private var inbox: InboxModel
     @State private var supportPath: [SupportRoute] = []
+    @State private var metrics: MetricsModel
+    @State private var search: SearchModel
 
     init(context: AccountContext, model: AppModel, appearance: Binding<Appearance>) {
         self.context = context
@@ -33,6 +37,8 @@ struct MainTabs: View {
         self._home = State(initialValue: HomeModel(context: context))
         self._queue = State(initialValue: QueueModel(context: context))
         self._inbox = State(initialValue: InboxModel(context: context))
+        self._metrics = State(initialValue: MetricsModel(context: context))
+        self._search = State(initialValue: SearchModel(context: context))
     }
 
     var body: some View {
@@ -55,11 +61,13 @@ struct MainTabs: View {
             .badge(inbox.badge)
             .accessibilityIdentifier("tab.support")
             Tab(L("Numbers"), systemImage: "chart.xyaxis.line", value: AppTab.numbers) {
-                NavigationStack { placeholder(L("Numbers")) }
+                NavigationStack {
+                    MetricsView(model: metrics, reloadTrigger: model.foregroundCount, openReviews: openReviews)
+                }
             }
             .accessibilityIdentifier("tab.numbers")
             Tab(value: AppTab.search, role: .search) {
-                NavigationStack { placeholder(L("Search")) }
+                NavigationStack { SearchView(model: search, open: openResult) }
             }
         }
         .tabViewStyle(.sidebarAdaptable)
@@ -119,10 +127,33 @@ struct MainTabs: View {
         }
     }
 
+    /// From a star rating in "Numbers" to the reviews with that rating (spec mobile/app-metrics).
+    func openReviews(rating: Int, appID: String?) {
+        reviewsPath = []
+        var filter = ReviewFilter(scope: .all)
+        filter.rating = rating
+        filter.appID = appID
+        Task { await queue.apply(filter) }
+        selection = .reviews
+    }
+
+    func openResult(_ destination: SearchDestination) {
+        switch destination {
+        case .review(let id): open(.review(id))
+        case .conversation(let id): open(.conversation(id))
+        case .app(let id):
+            // A found app sets "Today" to it (spec mobile/app-experience, "App finden").
+            Task { await home.select(app: id) }
+            selection = .today
+        }
+    }
+
     private func updateContext() {
         home.update(context: context)
         queue.update(context: context)
         inbox.update(context: context)
+        metrics.update(context: context)
+        search.update(context: context)
     }
 
     private func placeholder(_ title: String) -> some View {

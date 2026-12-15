@@ -1,0 +1,51 @@
+{
+  "synthetic": true,
+  "operation": "usage_app_errors_list",
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/usage/apps/f89837dd-ea46-41d7-bfe4-d906b6b177cc/errors",
+    "query": {
+      "range": "30d",
+      "size": "5"
+    },
+    "body": null
+  },
+  "status": 200,
+  "response": {
+    "data": {
+      "appId": "f89837dd-ea46-41d7-bfe4-d906b6b177cc",
+      "configured": true,
+      "range": "30d",
+      "total": 2,
+      "errors": [
+        {
+          "errorType": "DecodingError",
+          "message": "The data couldn't be read because it is missing.",
+          "count": 41,
+          "sessions": 38,
+          "users": 27,
+          "versions": [
+            "4.0.0"
+          ],
+          "firstSeen": "2026-11-21T08:12:00Z",
+          "lastSeen": "2026-12-14T19:02:00Z",
+          "severity": "fatal"
+        },
+        {
+          "errorType": "URLError",
+          "message": "The request timed out.",
+          "count": 12,
+          "sessions": 12,
+          "users": 9,
+          "versions": [
+            "3.9.1",
+            "4.0.0"
+          ],
+          "firstSeen": "2026-11-18T10:00:00Z",
+          "lastSeen": "2026-12-13T07:40:00Z",
+          "severity": "error"
+        }
+      ]
+    }
+  }
+}

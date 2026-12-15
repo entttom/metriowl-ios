@@ -24,7 +24,12 @@
         "home-summary",
         "support-message-paging",
         "support-apps",
-        "review-notes"
+        "review-notes",
+        "rating-distribution",
+        "usage-read",
+        "anomaly-acknowledge",
+        "sales-goal-read",
+        "insights-app-filter"
       ],
       "apiLevel": 2
     }

@@ -1,0 +1,54 @@
+{
+  "synthetic": true,
+  "operation": "usage_app_overview_get",
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/usage/apps/f89837dd-ea46-41d7-bfe4-d906b6b177cc/overview",
+    "query": {
+      "range": "30d"
+    },
+    "body": null
+  },
+  "status": 200,
+  "response": {
+    "data": {
+      "appId": "f89837dd-ea46-41d7-bfe4-d906b6b177cc",
+      "appName": "Pulse Fitness",
+      "configured": true,
+      "range": "30d",
+      "from": "2026-11-16",
+      "to": "2026-12-15",
+      "activeInstallations": {
+        "d1": 412,
+        "d7": 1630,
+        "d30": 2874,
+        "d90": 3910
+      },
+      "current": {
+        "sessions": 18342,
+        "events": 96210,
+        "users": 2410.5,
+        "activeInstallations": 2874,
+        "newInstallations": 512
+      },
+      "previous": {
+        "sessions": 16980,
+        "events": 90112,
+        "users": 2290.0,
+        "activeInstallations": 2701,
+        "newInstallations": 470
+      },
+      "change": {
+        "sessions": 0.0802,
+        "events": 0.0677,
+        "users": 0.0526,
+        "activeInstallations": 0.064,
+        "newInstallations": 0.0894,
+        "medianDurationS": null,
+        "eventsPerSession": -0.0115
+      },
+      "partial": false,
+      "hasInstallations": true
+    }
+  }
+}

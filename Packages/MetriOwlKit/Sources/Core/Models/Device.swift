@@ -48,6 +48,13 @@ public struct PermissionsMe: Codable, Equatable, Sendable {
     public var canReadSales: Bool { allows("sales:read") }
     public var hasFinancialAccess: Bool { allows("sales:financial") }
     public var canReadSupport: Bool { allows("support:read") }
+    public var canReadAnalytics: Bool { allows("analytics:read") }
+    public var canReadIncidents: Bool { allows("incidents:read") }
+    public var canReadUsage: Bool { allows("usage:read") }
+    /// Acknowledging review anomalies (`intelligence_anomaly_acknowledge`, editors and admins).
+    public var canWriteIntelligence: Bool { allows("intelligence:write") && role != "viewer" }
+    /// Acknowledging sales insights (`sales_insight_acknowledge`, editors and admins).
+    public var canWriteSales: Bool { allows("sales:write") && role != "viewer" }
     public var canWriteSupport: Bool { allows("support:write") }
     public var isAdmin: Bool { role == "admin" }
     /// Approving in the web needs `reviews:publish` and the admin role (docs: home summary, approvals block).
