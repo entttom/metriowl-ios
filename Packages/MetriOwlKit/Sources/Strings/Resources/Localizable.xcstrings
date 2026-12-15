@@ -3286,6 +3286,23 @@
         }
       }
     },
+    "None of the checked apps has usage analytics.": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Für keine der geprüften Apps ist eine Nutzungsanalyse eingerichtet."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "None of the checked apps has usage analytics."
+          }
+        }
+      }
+    },
     "Normal": {
       "extractionState": "manual",
       "localizations": {
@@ -5173,6 +5190,23 @@
         }
       }
     },
+    "Star counts use up to the first %lld of %lld apps, sorted by name.": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Sterne-Verteilung berücksichtigt höchstens die ersten %lld von %lld Apps, nach Name sortiert."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Star counts use up to the first %lld of %lld apps, sorted by name."
+          }
+        }
+      }
+    },
     "Stars": {
       "extractionState": "manual",
       "localizations": {
@@ -6036,6 +6070,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "Usage analytics is not set up for this app."
+          }
+        }
+      }
+    },
+    "Usage covers up to the first %lld of %lld apps, sorted by name.": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Nutzungsdaten berücksichtigen höchstens die ersten %lld von %lld Apps, nach Name sortiert."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Usage covers up to the first %lld of %lld apps, sorted by name."
           }
         }
       }

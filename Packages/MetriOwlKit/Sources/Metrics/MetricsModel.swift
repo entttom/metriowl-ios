@@ -81,6 +81,14 @@ public final class MetricsModel {
     public var isAdmin: Bool { context.permissions?.isAdmin ?? (context.account.role == "admin") }
     public var selectedApp: AppChoice? { apps.first { $0.id == appID } }
 
+    var limitedAppCoverage: MetricsSnapshot.AppCoverage? {
+        guard appID == nil, let snapshot else { return nil }
+        // Older caches predate the coverage fields; the directory still gives us a bound.
+        let coverage = snapshot.perAppCoverage
+            ?? MetricsSnapshot.AppCoverage(requested: min(apps.count, Self.perAppLimit), available: apps.count)
+        return coverage.requested < coverage.available ? coverage : nil
+    }
+
     /// Older than a minute or offline: the page says from when (spec "Aktualität und fehlende Verbindung").
     public var showsAge: Bool {
         guard let fetchedAt else { return false }
@@ -160,6 +168,7 @@ public final class MetricsModel {
         var period: MetricsPeriod
         var appID: String?
         var appIDs: [String]
+        var appCount: Int
         var sales: Bool
         var goal: Bool
         var ratings: Bool
@@ -181,7 +190,8 @@ public final class MetricsModel {
             if let appID, !apps.contains(where: { $0.id == appID }) { return .lostApp }
         }
         let plan = Plan(
-            period: period, appID: appID, appIDs: Array(apps.prefix(Self.perAppLimit).map(\.id)), sales: showsSales,
+            period: period, appID: appID, appIDs: Array(apps.prefix(Self.perAppLimit).map(\.id)), appCount: apps.count,
+            sales: showsSales,
             goal: context.has(.salesGoalRead), ratings: showsRatings, distribution: context.has(.ratingDistribution),
             appFilter: context.has(.insightsAppFilter), usage: showsUsage,
             anomalies: context.permissions?.canReadIncidents ?? true)
@@ -287,6 +297,9 @@ public final class MetricsModel {
         value.releases = await releases?.alerts?.filter { plan.appID == nil || $0.appId == plan.appID }
         value.anomalies = await anomalies
         value.usage = await usage
+        if plan.appID == nil {
+            value.perAppCoverage = .init(requested: plan.appIDs.count, available: plan.appCount)
+        }
         return value
     }
 

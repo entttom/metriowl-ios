@@ -175,6 +175,20 @@ struct OverviewTests {
         #expect(model.context.cache.read(MetricsSnapshot.self, account: model.context.account.id, key: "metrics-30-all") == nil)
     }
 
+    @Test func allAppUsageAndStarCountsExposeTheirRequestBound() async throws {
+        let transport = MetricsRecorder()
+        let apps = (1...14).map { AppChoice(id: "app-\($0)", name: "App \($0)") }
+        let encoded = try JSONCoding.encoder.encode(["data": apps])
+        transport.answer(.appsAppList, .init(status: 200, body: String(decoding: encoded, as: UTF8.self)))
+        let model = MetricsFixtures.model(transport)
+        await model.load()
+        #expect(model.apps.count == 14)
+        #expect(model.limitedAppCoverage?.available == 14)
+        #expect(model.limitedAppCoverage?.requested == 12)
+        #expect(transport.sent(.usageAppOverviewGet).count == 12)
+        #expect(transport.sent(.insightsRatingDistributionGet).count == 12)
+    }
+
     @Test func switchingTo90DaysAsksEverySectionFor90Days() async {
         let transport = MetricsRecorder()
         let model = MetricsFixtures.model(transport)
