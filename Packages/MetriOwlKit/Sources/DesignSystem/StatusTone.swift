@@ -46,12 +46,20 @@ public struct StatusBadge: View {
     }
 
     public var body: some View {
-        Label(text, systemImage: tone.symbol)
-            .font(.caption.weight(.medium))
-            .foregroundStyle(tone.color)
-            .padding(.horizontal, 8)
-            .padding(.vertical, 3)
-            .background(tone.background, in: Capsule())
-            .fixedSize()
+        // Symbol and word side by side, whatever label style a list column sets (the iPad sidebar column turns labels
+        // into icon-only rows); the word is never cut.
+        HStack(spacing: 4) {
+            Image(systemName: tone.symbol)
+                .accessibilityHidden(true)
+            Text(text)
+                .lineLimit(1)
+        }
+        .font(.caption.weight(.medium))
+        .foregroundStyle(tone.color)
+        .padding(.horizontal, 8)
+        .padding(.vertical, 3)
+        .background(tone.background, in: Capsule())
+        .fixedSize(horizontal: true, vertical: false)
+        .accessibilityElement(children: .combine)
     }
 }

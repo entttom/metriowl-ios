@@ -11,6 +11,9 @@ public struct ReviewDetailView: View {
     @State private var overrideReason = ""
     @State private var confirmOverride = false
     @FocusState private var answerFocused: Bool
+    @State private var showsContext = true
+    @State private var isVisible = false
+    @Environment(\.horizontalSizeClass) private var sizeClass
     @Environment(\.dismiss) private var dismiss
     @Environment(\.openURL) private var openURL
 
@@ -36,6 +39,9 @@ public struct ReviewDetailView: View {
         .navigationTitle(model.detail?.review.appName ?? L("Review"))
         .navigationBarTitleDisplayMode(.inline)
         .toolbar { toolbar }
+        .focusedSceneValue(\.startReply, isVisible && model.canRespond ? replyCommand : nil)
+        .onAppear { isVisible = true }
+        .onDisappear { isVisible = false }
         .task { await model.load() }
         .refreshable { await model.load() }
         .sheet(item: Binding(get: { model.gate.map(GateBox.init) }, set: { if $0 == nil { model.gate = nil } })) { box in
@@ -100,6 +106,19 @@ public struct ReviewDetailView: View {
                 answerSection(detail)
             }
             notesSection(detail)
+            if sizeClass != .regular { contextSections(detail) }
+        }
+        .listStyle(.insetGrouped)
+        .scrollDismissesKeyboard(.interactively)
+        // On large screens history and similar reviews stand in a third column (spec "Große Bildschirme").
+        .inspector(isPresented: Binding(get: { sizeClass == .regular && showsContext }, set: { showsContext = $0 })) {
+            List { contextSections(detail) }
+                .listStyle(.insetGrouped)
+                .accessibilityIdentifier("review.context")
+        }
+    }
+
+    @ViewBuilder private func contextSections(_ detail: ReviewDetail) -> some View {
             if !detail.history.isEmpty {
                 Section(L("History")) {
                     ForEach(Array(detail.history.prefix(20).enumerated()), id: \.offset) { _, event in
@@ -138,9 +157,6 @@ public struct ReviewDetailView: View {
                     }
                 }
             }
-        }
-        .listStyle(.insetGrouped)
-        .scrollDismissesKeyboard(.interactively)
     }
 
     private func reviewSection(_ review: ReviewItem) -> some View {
@@ -330,7 +346,15 @@ public struct ReviewDetailView: View {
 
     // MARK: Toolbar
 
+    private var replyCommand: KeyCommand { KeyCommand { answerFocused = true } }
+
     @ToolbarContentBuilder private var toolbar: some ToolbarContent {
+        if sizeClass == .regular {
+            ToolbarItem(placement: .topBarTrailing) {
+                Button { showsContext.toggle() } label: { Label(L("Context"), systemImage: "sidebar.trailing") }
+                    .accessibilityIdentifier("review.toggleContext")
+            }
+        }
         ToolbarItemGroup(placement: .keyboard) {
             Spacer()
             Button(L("Done")) { answerFocused = false }

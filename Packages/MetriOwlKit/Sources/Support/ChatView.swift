@@ -17,6 +17,8 @@ public struct ChatView: View {
     @State private var showsDiagnostics = false
     @State private var zoomed: SupportAttachment?
     @FocusState private var inputFocused: Bool
+    @State private var isVisible = false
+    @Environment(\.horizontalSizeClass) private var sizeClass
     @Environment(\.dismiss) private var dismiss
     @Environment(\.openURL) private var openURL
 
@@ -33,7 +35,14 @@ public struct ChatView: View {
                 }
                 .accessibilityIdentifier("chat.notFound")
             } else if let detail = model.detail {
-                history(detail)
+                if sizeClass == .regular {
+                    // A third column beside the chat on large screens (spec "Große Bildschirme"). Only there: on a
+                    // phone an inspector inside the navigation stack keeps the chat from opening.
+                    history(detail)
+                        .inspector(isPresented: $showsDiagnostics) { DiagnosticsView(model: model) }
+                } else {
+                    history(detail)
+                }
             } else {
                 ProgressView()
             }
@@ -47,7 +56,13 @@ public struct ChatView: View {
         .toolbar { toolbar }
         .task { await model.load() }
         .task(id: model.conversationID) { await watch() }
-        .sheet(isPresented: $showsDiagnostics) { DiagnosticsView(model: model) }
+        .sheet(isPresented: Binding(
+            get: { sizeClass != .regular && showsDiagnostics }, set: { showsDiagnostics = $0 })) {
+            DiagnosticsView(model: model)
+        }
+        .focusedSceneValue(\.startReply, isVisible && model.canWrite ? KeyCommand { inputFocused = true } : nil)
+        .onAppear { isVisible = true }
+        .onDisappear { isVisible = false }
         .sheet(item: $zoomed) { attachment in ImageViewer(attachment: attachment, model: model) }
         .fullScreenCover(isPresented: $showsCamera) {
             CameraPicker { data in model.attach(data) }

@@ -19,8 +19,25 @@ final class LargeScreenUITests: XCTestCase {
         XCTAssertTrue(row.waitForExistence(timeout: 10))
         row.tap()
         XCTAssertTrue(app.staticTexts["review.body"].waitForExistence(timeout: 10))
+        let shot = XCTAttachment(screenshot: app.screenshot())
+        shot.name = "split view"
+        shot.lifetime = .keepAlways
+        add(shot)
         // The list stays visible beside the review.
         XCTAssertTrue(app.buttons["reviews.row"].firstMatch.isHittable)
+        // History and similar reviews stand in a third column.
+        XCTAssertTrue(app.buttons["review.toggleContext"].exists, "context toggle")
+        // The mock instance answers every review with the same recording, so the chosen row tells which one is open.
+        let rows = app.buttons.matching(identifier: "reviews.row")
+        XCTAssertTrue(rows.element(boundBy: 0).isSelected, "first row chosen")
+        rows.element(boundBy: 2).tap()
+        XCTAssertTrue(rows.element(boundBy: 2).wait(for: \.isSelected, toEqual: true, timeout: 5), "tap other row")
+        XCTAssertTrue(app.staticTexts["review.body"].waitForExistence(timeout: 10))
+        // ⌃⌘↓ opens the next review, ⌃⌘↑ the one before.
+        app.typeKey(.downArrow, modifierFlags: [.command, .control])
+        XCTAssertTrue(rows.element(boundBy: 3).wait(for: \.isSelected, toEqual: true, timeout: 5), "next entry")
+        app.typeKey(.upArrow, modifierFlags: [.command, .control])
+        XCTAssertTrue(rows.element(boundBy: 2).wait(for: \.isSelected, toEqual: true, timeout: 5), "previous entry")
         XCUIDevice.shared.orientation = .portrait
     }
 

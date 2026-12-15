@@ -27,7 +27,26 @@ public struct SupportRoot: View {
         Binding(get: { path.first }, set: { path = $0.map { [$0] } ?? [] })
     }
 
+    /// ⌃⌘↓ and ⌃⌘↑ open the next and the previous conversation.
+    var stepper: EntryStepper {
+        EntryStepper { [inbox, path = $path] offset in
+            let ids = inbox.items.map(\.id)
+            let current: String? = if case .conversation(let id) = path.wrappedValue.first { id } else { nil }
+            if let id = EntryStepper.step(from: current, in: ids, by: offset) { path.wrappedValue = [.conversation(id)] }
+        }
+    }
+
+    /// Every tab stays alive in the tab view; only the one on screen offers its commands.
+    @State private var isVisible = false
+
     public var body: some View {
+        columns
+            .focusedSceneValue(\.entryStepper, isVisible ? stepper : nil)
+            .onAppear { isVisible = true }
+            .onDisappear { isVisible = false }
+    }
+
+    @ViewBuilder private var columns: some View {
         if sizeClass == .regular {
             // List and chat side by side (scenario "Liste und Chat nebeneinander").
             NavigationSplitView {
@@ -40,6 +59,7 @@ public struct SupportRoot: View {
                         ContentUnavailableView(L("Choose a conversation"), systemImage: "bubble.left.and.bubble.right")
                     }
                 }
+                .id(path.first)
             }
         } else {
             NavigationStack(path: $path) {

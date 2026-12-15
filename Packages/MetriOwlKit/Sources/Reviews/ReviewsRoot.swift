@@ -21,7 +21,26 @@ public struct ReviewsRoot: View {
         Binding(get: { path.first }, set: { path = $0.map { [$0] } ?? [] })
     }
 
+    /// ⌃⌘↓ and ⌃⌘↑ open the next and the previous review.
+    var stepper: EntryStepper {
+        EntryStepper { [queue, path = $path] offset in
+            let ids = queue.items.map(\.id)
+            let current: String? = if case .review(let id) = path.wrappedValue.first { id } else { nil }
+            if let id = EntryStepper.step(from: current, in: ids, by: offset) { path.wrappedValue = [.review(id)] }
+        }
+    }
+
+    /// Every tab stays alive in the tab view; only the one on screen offers its commands.
+    @State private var isVisible = false
+
     public var body: some View {
+        columns
+            .focusedSceneValue(\.entryStepper, isVisible ? stepper : nil)
+            .onAppear { isVisible = true }
+            .onDisappear { isVisible = false }
+    }
+
+    @ViewBuilder private var columns: some View {
         if sizeClass == .regular {
             // Queue and review side by side (spec mobile/app-experience, "Große Bildschirme").
             NavigationSplitView {
@@ -38,16 +57,20 @@ public struct ReviewsRoot: View {
                     }
             } detail: {
                 NavigationStack {
-                    Group {
-                        if let route = path.first {
-                            destination(route)
-                        } else {
-                            ContentUnavailableView(L("Choose a review"), systemImage: "star.bubble")
-                        }
+                    switch path.first {
+                    case .approvals:
+                        // From approvals to a review inside the detail column. Only here: a destination for
+                        // ReviewsRoute in the detail column would also catch the links of the list.
+                        destination(.approvals)
+                            .navigationDestination(for: ReviewsRoute.self) { destination($0) }
+                    case .review(let id):
+                        destination(.review(id))
+                    case nil:
+                        ContentUnavailableView(L("Choose a review"), systemImage: "star.bubble")
                     }
-                    // From approvals to a review inside the detail column.
-                    .navigationDestination(for: ReviewsRoute.self) { destination($0) }
                 }
+                // A new stack for each chosen entry: the detail column follows the list.
+                .id(path.first)
             }
         } else {
             NavigationStack(path: $path) {
