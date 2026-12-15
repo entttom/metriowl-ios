@@ -189,6 +189,7 @@ public struct ReviewDetailView: View {
         if let version = review.appVersion { parts.append(L("Version %@", version)) }
         if let territory = review.territory { parts.append(territory) }
         if let platform = review.platform { parts.append(platform == "IOS" ? "iOS" : platform.capitalized) }
+        if let device = review.device, !device.isEmpty { parts.append(device) }
         if let date = review.reviewDate { parts.append(date.formatted(date: .abbreviated, time: .shortened)) }
         parts.append(ReviewLabels.priority(review.priority))
         return parts.joined(separator: " · ")

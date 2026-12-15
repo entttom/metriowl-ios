@@ -508,6 +508,23 @@
         }
       }
     },
+    "Any language": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alle Sprachen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Any language"
+          }
+        }
+      }
+    },
     "Any priority": {
       "extractionState": "manual",
       "localizations": {
@@ -1507,6 +1524,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "Labels assigned automatically"
+          }
+        }
+      }
+    },
+    "Language": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sprache"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Language"
           }
         }
       }

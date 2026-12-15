@@ -145,6 +145,15 @@ public struct ReviewsView: View {
                     }
                     .pickerStyle(.menu)
                 }
+                if !model.languages.isEmpty {
+                    Picker(L("Language"), selection: binding(\.language)) {
+                        Text(L("Any language")).tag(String?.none)
+                        ForEach(model.languages, id: \.self) { code in
+                            Text(ReviewLabels.language(code)).tag(Optional(code))
+                        }
+                    }
+                    .pickerStyle(.menu)
+                }
                 Picker(L("Priority"), selection: binding(\.priority)) {
                     Text(L("Any priority")).tag(String?.none)
                     ForEach(ReviewLabels.priorities, id: \.self) { priority in

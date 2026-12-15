@@ -33,6 +33,8 @@ public final class QueueModel {
     public private(set) var counts: QueueSummary.Counts?
     /// Statuses that occur in the queue, for the status filter.
     public private(set) var statuses: [String] = []
+    /// Languages for the language filter; empty when the instance cannot filter by language.
+    public private(set) var languages: [String] = []
     public var undo: Undo?
     public var message: String?
     public private(set) var filter: ReviewFilter
@@ -123,6 +125,7 @@ public final class QueueModel {
         if let summary = try? await service.summary(ReviewFilter(scope: .open)) {
             counts = summary.scopeCounts
             statuses = summary.statuses ?? []
+            languages = summary.languages ?? []
         }
         if views.isEmpty, let value = try? await service.views() { views = value }
         if labels.isEmpty, let value = try? await service.labels() { labels = value.filter { $0.enabled != false } }

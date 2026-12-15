@@ -25,6 +25,7 @@ public struct ReviewFilter: Codable, Equatable, Sendable {
     public var rating: Int?
     public var priority: String?
     public var status: String?
+    public var language: String?
     public var labelID: String?
     public var search: String?
     /// A view saved in the web; its query replaces the other filters.
@@ -35,7 +36,7 @@ public struct ReviewFilter: Codable, Equatable, Sendable {
     }
 
     public var isFiltered: Bool {
-        appID != nil || rating != nil || priority != nil || status != nil || labelID != nil || view != nil
+        appID != nil || rating != nil || priority != nil || status != nil || language != nil || labelID != nil || view != nil
     }
 
     /// Query parameters of `GET /v1/reviews/queue`.
@@ -43,14 +44,14 @@ public struct ReviewFilter: Codable, Equatable, Sendable {
         if let view { return Self.query(fromWeb: view.query) }
         return [
             "scope": scope.rawValue, "appId": appID, "rating": rating.map(String.init), "priority": priority,
-            "status": status, "labelId": labelID, "q": search.flatMap { $0.isEmpty ? nil : $0 },
+            "status": status, "language": language, "labelId": labelID, "q": search.flatMap { $0.isEmpty ? nil : $0 },
         ]
     }
 
     /// A saved view stores the parameters of the web page (`app`, `label`, …); the API names some differently.
     static func query(fromWeb text: String) -> [String: String?] {
         let names = ["app": "appId", "version": "appVersion", "label": "labelId", "assignee": "assigneeId"]
-        let allowed: Set<String> = ["scope", "q", "appId", "appVersion", "rating", "status", "assigneeId", "labelId",
+        let allowed: Set<String> = ["scope", "q", "appId", "appVersion", "rating", "status", "assigneeId", "labelId", "language",
                                     "priority", "route", "sort"]
         var result: [String: String?] = [:]
         for item in URLComponents(string: "?" + text)?.queryItems ?? [] {
@@ -100,4 +101,9 @@ public enum ReviewLabels {
     }
 
     public static let priorities = ["urgent", "high", "normal", "low"]
+
+    /// "de" → "German" in the app's language.
+    public static func language(_ code: String) -> String {
+        Locale(identifier: APIClient.appLanguage).localizedString(forLanguageCode: code)?.capitalized(with: Locale(identifier: APIClient.appLanguage)) ?? code
+    }
 }

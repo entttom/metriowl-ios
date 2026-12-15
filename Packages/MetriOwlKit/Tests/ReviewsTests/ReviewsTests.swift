@@ -153,6 +153,26 @@ struct FixedToken: AccessTokenProvider {
         #expect(model.filter.isFiltered)
     }
 
+    @Test func languageFilterOnlyWhenTheInstanceListsLanguages() async throws {
+        let transport = Recorder()
+        transport.answer(.reviewsQueueSummary, .init(status: 200, body: #"{"data":{"scopeCounts":{"open":3},"statuses":["new"],"languages":["de","en"]}}"#))
+        let model = QueueModel(context: ReviewsFixtures.context(transport: transport), defaults: ReviewsFixtures.defaults())
+        await model.load()
+        #expect(model.languages == ["de", "en"])
+        var filter = model.filter
+        filter.language = "de"
+        await model.apply(filter)
+        #expect(ReviewsFixtures.query(try #require(transport.sent(.reviewsQueueList).last))["language"] == "de")
+
+        let older = QueueModel(context: ReviewsFixtures.context(transport: Recorder()), defaults: ReviewsFixtures.defaults())
+        await older.load()
+        #expect(older.languages.isEmpty)
+    }
+
+    @Test func savedViewKeepsTheLanguage() {
+        #expect(ReviewFilter.query(fromWeb: "language=ja&scope=all")["language"] == "ja")
+    }
+
     @Test func emptyResultIsEmptyNotFailed() async {
         let transport = Recorder(variants: ["reviews_queue_list": "empty"])
         let model = QueueModel(context: ReviewsFixtures.context(transport: transport), defaults: ReviewsFixtures.defaults())
@@ -279,6 +299,17 @@ struct FixedToken: AccessTokenProvider {
         #expect(model.canRespond)
         #expect(model.similar != nil)
         #expect(!model.templates.isEmpty)
+    }
+
+    @Test func deviceIsShownWhenTheStoreSendsOne() async throws {
+        let transport = Recorder()
+        transport.answer(.reviewsReviewGet, .init(status: 200, body: """
+        {"data":{"id":"r1","status":"new","body":"x","platform":"ANDROID","device":"Google Pixel 8 · Android 14",
+        "drafts":[],"notes":[],"history":[]}}
+        """))
+        let model = model(transport: transport)
+        await model.load()
+        #expect(model.detail?.review.device == "Google Pixel 8 · Android 14")
     }
 
     @Test func assignedToSomeoneElseIsReadOnly() async {

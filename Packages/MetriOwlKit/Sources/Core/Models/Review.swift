@@ -22,6 +22,8 @@ public struct ReviewItem: Codable, Equatable, Identifiable, Sendable {
     public var editVersion: Int?
     public var labels: [ReviewLabel]?
     public var language: String?
+    /// Device of the reviewer when the store reports one (Google Play).
+    public var device: String?
     public var platform: String?
     public var priority: String?
     public var publishedResponse: String?
@@ -216,6 +218,8 @@ public struct QueueSummary: Codable, Equatable, Sendable {
     public var scopeCounts: Counts?
     public var matchedCount: Int?
     public var statuses: [String]?
+    /// Languages that occur (primary subtags); missing on instances without the language filter.
+    public var languages: [String]?
 }
 
 /// An app the person can access (`GET /v1/apps`), for app pickers.
