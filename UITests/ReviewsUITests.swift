@@ -23,6 +23,7 @@ final class ReviewsUITests: XCTestCase {
         XCTAssertTrue(app.scrolledTo(answer))
         answer.tap()
         answer.typeText("Danke für dein Feedback!")
+        app.buttons["review.keyboardDone"].tap()
         let publish = app.buttons["review.publish"]
         XCTAssertTrue(app.scrolledTo(publish))
         publish.tap()

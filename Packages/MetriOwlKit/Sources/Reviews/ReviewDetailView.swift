@@ -139,6 +139,7 @@ public struct ReviewDetailView: View {
             }
         }
         .listStyle(.insetGrouped)
+        .scrollDismissesKeyboard(.interactively)
     }
 
     private func reviewSection(_ review: ReviewItem) -> some View {
@@ -317,6 +318,11 @@ public struct ReviewDetailView: View {
     // MARK: Toolbar
 
     @ToolbarContentBuilder private var toolbar: some ToolbarContent {
+        ToolbarItemGroup(placement: .keyboard) {
+            Spacer()
+            Button(L("Done")) { answerFocused = false }
+                .accessibilityIdentifier("review.keyboardDone")
+        }
         ToolbarItem(placement: .topBarTrailing) {
             Menu {
                 if model.canClaim {

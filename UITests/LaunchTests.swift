@@ -79,7 +79,8 @@ final class ConnectUITests: XCTestCase {
         XCTAssertTrue(signOut.waitForExistence(timeout: 5))
         XCTAssertTrue(app.scrolledTo(signOut))
         signOut.tap()
-        let confirm = app.buttons.matching(identifier: "Sign Out").element(boundBy: app.buttons.matching(identifier: "Sign Out").count - 1)
+        // The button of the confirmation, not the one in the settings list.
+        let confirm = app.buttons.matching(NSPredicate(format: "label == 'Sign Out' AND identifier != 'settings.signOut'")).firstMatch
         XCTAssertTrue(confirm.waitForExistence(timeout: 5))
         confirm.tap()
         XCTAssertTrue(app.textFields["connect.address"].waitForExistence(timeout: 10))
