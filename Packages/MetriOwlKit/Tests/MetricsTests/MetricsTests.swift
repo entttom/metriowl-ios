@@ -8,13 +8,14 @@ import Testing
 /// Group 9 (spec mobile/app-metrics) against the recorded demo answers plus the synthetic ones of the UI tests (usage,
 /// star ratings, goal); single answers are replaced per test.
 final class MetricsRecorder: HTTPTransport, @unchecked Sendable {
-    struct Answer {
+    struct Answer: Sendable {
         var status: Int
         var body: String
         var offline = false
     }
 
     let mock: MockTransport
+    var holdFirstSales: HoldFirstMetricsRequest?
     private let lock = NSLock()
     private var overrides: [String: [Answer]] = [:]
     private var always: [String: Answer] = [:]
@@ -59,6 +60,7 @@ final class MetricsRecorder: HTTPTransport, @unchecked Sendable {
             overrides[operation] = list
             return first
         }
+        if operation == Core.Operation.salesOverviewGet.rawValue { await holdFirstSales?.block() }
         if let answer {
             if answer.offline { throw URLError(.notConnectedToInternet) }
             let response = HTTPURLResponse(url: request.url!, statusCode: answer.status, httpVersion: nil, headerFields: nil)!
@@ -112,6 +114,29 @@ enum MetricsFixtures {
     }
 }
 
+/// Lets a test complete a newer request before the older one, with no arbitrary sleeps.
+actor HoldFirstMetricsRequest {
+    private var started = false
+    private var observation: CheckedContinuation<Void, Never>?
+    private var completion: CheckedContinuation<Void, Never>?
+
+    func block() async {
+        guard !started else { return }
+        started = true
+        observation?.resume()
+        await withCheckedContinuation { completion = $0 }
+    }
+
+    func waitForStart() async {
+        if !started { await withCheckedContinuation { observation = $0 } }
+    }
+
+    func release() {
+        completion?.resume()
+        completion = nil
+    }
+}
+
 @MainActor
 @Suite("Überblick")
 struct OverviewTests {
@@ -130,6 +155,38 @@ struct OverviewTests {
         // Usage and star ratings of all apps: one call per app.
         #expect(transport.sent(.usageAppOverviewGet).count == 3)
         #expect(transport.sent(.insightsRatingDistributionGet).count == 3)
+    }
+
+    @Test func olderLoadCannotOverwriteTheNewPeriod() async {
+        let transport = MetricsRecorder()
+        let gate = HoldFirstMetricsRequest()
+        transport.holdFirstSales = gate
+        let model = MetricsFixtures.model(transport)
+        let first = Task { await model.load() }
+        await gate.waitForStart()
+        await model.select(period: .quarter)
+        let latestDate = model.fetchedAt
+        #expect(latestDate != nil)
+        #expect(transport.query(.salesOverviewGet, last: true)["period"] == "90")
+        #expect(!model.isLoading)
+        await gate.release()
+        await first.value
+        #expect(model.fetchedAt == latestDate)
+        #expect(model.context.cache.read(MetricsSnapshot.self, account: model.context.account.id, key: "metrics-30-all") == nil)
+    }
+
+    @Test func allAppUsageAndStarCountsExposeTheirRequestBound() async throws {
+        let transport = MetricsRecorder()
+        let apps = (1...14).map { AppChoice(id: "app-\($0)", name: "App \($0)") }
+        let encoded = try JSONCoding.encoder.encode(["data": apps])
+        transport.answer(.appsAppList, .init(status: 200, body: String(decoding: encoded, as: UTF8.self)))
+        let model = MetricsFixtures.model(transport)
+        await model.load()
+        #expect(model.apps.count == 14)
+        #expect(model.limitedAppCoverage?.available == 14)
+        #expect(model.limitedAppCoverage?.requested == 12)
+        #expect(transport.sent(.usageAppOverviewGet).count == 12)
+        #expect(transport.sent(.insightsRatingDistributionGet).count == 12)
     }
 
     @Test func switchingTo90DaysAsksEverySectionFor90Days() async {
@@ -251,6 +308,13 @@ struct FinancialAccessTests {
         let model = MetricsFixtures.model(transport, cache: cache, defaults: defaults)
         await model.load()
         #expect(model.snapshot?.sales?.kpis?.current?.proceeds != nil)
+        let accountID = model.context.account.id
+        #expect(cache.read(MetricsSnapshot.self, account: accountID, key: "metrics-30-all") != nil)
+        cache.stripAmounts(account: accountID)
+        #expect(cache.read(MetricsSnapshot.self, account: accountID, key: "metrics-30-all") == nil)
+        let redacted = cache.read(MetricsSnapshot.self, account: accountID, key: "metrics-redacted-30-all")?.value
+        #expect(redacted?.sales?.kpis?.current?.proceeds == nil)
+        #expect(redacted?.sales?.kpis?.current?.unitsSold != nil)
         transport.goOffline()
         model.update(
             context: MetricsFixtures.context(role: "editor", permissions: Self.withoutFinance, transport: transport, cache: cache))

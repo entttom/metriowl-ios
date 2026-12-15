@@ -58,6 +58,23 @@ public final class APIClient: Sendable {
         return try decode(Page<Item>.self, from: body)
     }
 
+    /// Reads the complete directory; a partial page cannot prove that an app has been removed.
+    public func appChoices() async throws -> [AppChoice] {
+        var choices: [AppChoice] = []
+        var cursor: String?
+        var visited = Set<String>()
+        repeat {
+            try Task.checkCancellation()
+            let page = try await self.page(
+                APIRequest(.appsAppList, query: ["limit": "100", "cursor": cursor]), as: AppChoice.self)
+            choices += page.data
+            cursor = page.nextCursor
+            if let cursor, !visited.insert(cursor).inserted { throw APIError.invalidResponse }
+        } while cursor != nil
+        var ids = Set<String>()
+        return choices.filter { ids.insert($0.id).inserted }
+    }
+
     /// A write whose answer the caller does not need.
     public func perform(_ request: APIRequest) async throws {
         _ = try await send(request)

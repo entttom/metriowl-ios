@@ -11,6 +11,11 @@ public struct MetricsView: View {
     let openReviews: (_ rating: Int, _ appID: String?) -> Void
     @State private var salesMetric: SalesMetric = .proceeds
 
+    private struct RefreshKey: Equatable {
+        let foreground: Int
+        let financialAccess: Bool
+    }
+
     public init(model: MetricsModel, reloadTrigger: Int, openReviews: @escaping (Int, String?) -> Void) {
         self.model = model
         self.reloadTrigger = reloadTrigger
@@ -67,7 +72,7 @@ public struct MetricsView: View {
             }
         }
         .refreshable { await model.load() }
-        .task(id: reloadTrigger) { await model.load() }
+        .task(id: RefreshKey(foreground: reloadTrigger, financialAccess: model.mayShowAmounts)) { await model.load() }
         .onChange(of: model.mayShowAmounts) {
             if !model.salesMetrics.contains(salesMetric) { salesMetric = .unitsSold }
         }
@@ -106,6 +111,7 @@ struct FigureHeader: View {
     let title: String
     let figure: KeyFigure?
     let caption: String?
+    @Environment(\.dynamicTypeSize) private var typeSize
 
     var body: some View {
         VStack(alignment: .leading, spacing: 4) {
@@ -113,7 +119,10 @@ struct FigureHeader: View {
                 .font(.subheadline.weight(.semibold))
                 .foregroundStyle(Palette.muted)
             if let figure {
-                HStack(alignment: .firstTextBaseline, spacing: 8) {
+                let layout = typeSize.isAccessibilitySize
+                    ? AnyLayout(VStackLayout(alignment: .leading, spacing: 4))
+                    : AnyLayout(HStackLayout(alignment: .firstTextBaseline, spacing: 8))
+                layout {
                     Text(figure.value)
                         .font(.title.weight(.semibold).monospacedDigit())
                     if let change = figure.change {
@@ -340,6 +349,12 @@ struct RatingsSection: View {
                 }
                 .padding(.vertical, 4)
             }
+            if !model.distribution.isEmpty, let coverage = model.limitedAppCoverage {
+                Text(L("Star counts use up to the first %lld of %lld apps, sorted by name.", coverage.requested, coverage.available))
+                    .font(.footnote)
+                    .foregroundStyle(Palette.muted)
+                    .accessibilityIdentifier("metrics.ratings.coverage")
+            }
             ForEach(model.distribution, id: \.rating) { entry in
                 Button {
                     openReviews(entry.rating, model.appID)
@@ -407,6 +422,12 @@ struct UsageSection: View {
 
     var body: some View {
         Section {
+            if model.showsUsage, model.snapshot?.usage != nil, let coverage = model.limitedAppCoverage {
+                Text(L("Usage covers up to the first %lld of %lld apps, sorted by name.", coverage.requested, coverage.available))
+                    .font(.footnote)
+                    .foregroundStyle(Palette.muted)
+                    .accessibilityIdentifier("metrics.usage.coverage")
+            }
             if !model.context.has(.usageRead) {
                 Text(L("Usage figures are available in the web for this instance."))
                     .foregroundStyle(Palette.muted)
@@ -417,7 +438,8 @@ struct UsageSection: View {
             } else if model.usageNotConfigured {
                 Text(
                     model.appID == nil
-                        ? L("No app has usage analytics yet.") : L("Usage analytics is not set up for this app."))
+                        ? (model.limitedAppCoverage == nil ? L("No app has usage analytics yet.") : L("None of the checked apps has usage analytics."))
+                        : L("Usage analytics is not set up for this app."))
                     .foregroundStyle(Palette.muted)
                     .accessibilityIdentifier("metrics.usage.notConfigured")
                 WebLink(title: L("Set up usage analytics in the web"), url: model.webURL("usage/setup"), identifier: "metrics.web.usageSetup")

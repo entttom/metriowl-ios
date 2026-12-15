@@ -41,6 +41,7 @@ public final class MetricsModel {
     private(set) var context: AccountContext
     let defaults: UserDefaults
     let now: () -> Date
+    private var loadID = UUID()
 
     static let periodKey = AccountDefaults.prefix + "metrics.period"
     static let appKey = AccountDefaults.prefix + "metrics.app"
@@ -80,6 +81,14 @@ public final class MetricsModel {
     public var isAdmin: Bool { context.permissions?.isAdmin ?? (context.account.role == "admin") }
     public var selectedApp: AppChoice? { apps.first { $0.id == appID } }
 
+    var limitedAppCoverage: MetricsSnapshot.AppCoverage? {
+        guard appID == nil, let snapshot else { return nil }
+        // Older caches predate the coverage fields; the directory still gives us a bound.
+        let coverage = snapshot.perAppCoverage
+            ?? MetricsSnapshot.AppCoverage(requested: min(apps.count, Self.perAppLimit), available: apps.count)
+        return coverage.requested < coverage.available ? coverage : nil
+    }
+
     /// Older than a minute or offline: the page says from when (spec "Aktualität und fehlende Verbindung").
     public var showsAge: Bool {
         guard let fetchedAt else { return false }
@@ -95,7 +104,9 @@ public final class MetricsModel {
 
     // MARK: Choosing
 
-    var cacheKey: String { "metrics-\(period.rawValue)-\(appID ?? "all")" }
+    private var cacheScope: String { "\(period.rawValue)-\(appID ?? "all")" }
+    private var redactedKey: String { "metrics-redacted-\(cacheScope)" }
+    var cacheKey: String { mayShowAmounts ? "metrics-\(cacheScope)" : redactedKey }
 
     func showCached() {
         if let cached = context.cache.read(MetricsSnapshot.self, account: context.account.id, key: cacheKey) {
@@ -130,9 +141,13 @@ public final class MetricsModel {
     // MARK: Loading
 
     public func load() async {
-        guard !isLoading else { return }
+        let id = UUID()
+        loadID = id
         isLoading = true
-        let outcome = await fetch()
+        needsConnection = false
+        failed = false
+        let outcome = await fetch(id: id)
+        guard loadID == id else { return }
         isLoading = false
         switch outcome {
         case .lostApp:
@@ -146,13 +161,14 @@ public final class MetricsModel {
         }
     }
 
-    enum Outcome { case loaded, offline, failed, lostApp, sessionEnded }
+    enum Outcome { case loaded, offline, failed, lostApp, sessionEnded, superseded }
 
     /// What the instance offers and the person may see, as plain values for the parallel calls.
     struct Plan: Sendable {
         var period: MetricsPeriod
         var appID: String?
         var appIDs: [String]
+        var appCount: Int
         var sales: Bool
         var goal: Bool
         var ratings: Bool
@@ -162,26 +178,29 @@ public final class MetricsModel {
         var anomalies: Bool
     }
 
-    func fetch() async -> Outcome {
-        // The chosen app is no longer in the person's list: access was taken away.
-        if await loadApps(), let appID, !apps.contains(where: { $0.id == appID }) { return .lostApp }
+    func fetch(id: UUID) async -> Outcome {
+        let client = context.client
+        let accountID = context.account.id
+        let key = cacheKey
+        let freshApps = try? await client.appChoices()
+        guard loadID == id, cacheKey == key, context.account.id == accountID, !Task.isCancelled else { return .superseded }
+        if let freshApps {
+            apps = freshApps.sorted { $0.name.localizedStandardCompare($1.name) == .orderedAscending }
+            context.cache.write(apps, account: accountID, key: "apps")
+            if let appID, !apps.contains(where: { $0.id == appID }) { return .lostApp }
+        }
         let plan = Plan(
-            period: period, appID: appID, appIDs: Array(apps.prefix(Self.perAppLimit).map(\.id)), sales: showsSales,
+            period: period, appID: appID, appIDs: Array(apps.prefix(Self.perAppLimit).map(\.id)), appCount: apps.count,
+            sales: showsSales,
             goal: context.has(.salesGoalRead), ratings: showsRatings, distribution: context.has(.ratingDistribution),
             appFilter: context.has(.insightsAppFilter), usage: showsUsage,
             anomalies: context.permissions?.canReadIncidents ?? true)
         let errors = MetricsErrors()
-        let value = await Self.gather(client: context.client, plan: plan, errors: errors)
+        let value = await Self.gather(client: client, plan: plan, errors: errors)
+        guard loadID == id, cacheKey == key, context.account.id == accountID, !Task.isCancelled else { return .superseded }
 
         let all = errors.all
         if all.contains(where: { if case APIError.sessionEnded = $0 { true } else { false } }) { return .sessionEnded }
-        let lost = all.contains { error in
-            switch error {
-            case APIError.notFound, APIError.forbidden: true
-            default: false
-            }
-        }
-        if let appID, lost, !apps.isEmpty, !apps.contains(where: { $0.id == appID }) { return .lostApp }
         let offline = all.contains { error in
             switch error {
             case APIError.offline, APIError.unreachable: true
@@ -200,9 +219,13 @@ public final class MetricsModel {
             return .failed
         }
         let shown = mayShowAmounts ? value : value.withoutAmounts()
-        context.cache.write(shown, account: context.account.id, key: cacheKey)
+        let date = now()
+        context.cache.write(shown, account: accountID, key: key, at: date)
+        if mayShowAmounts {
+            context.cache.write(value.withoutAmounts(), account: accountID, key: redactedKey, at: date)
+        }
         snapshot = shown
-        fetchedAt = now()
+        fetchedAt = date
         isOffline = false
         needsConnection = false
         failed = false
@@ -274,17 +297,10 @@ public final class MetricsModel {
         value.releases = await releases?.alerts?.filter { plan.appID == nil || $0.appId == plan.appID }
         value.anomalies = await anomalies
         value.usage = await usage
+        if plan.appID == nil {
+            value.perAppCoverage = .init(requested: plan.appIDs.count, available: plan.appCount)
+        }
         return value
-    }
-
-    /// Returns whether the list came fresh from the instance.
-    @discardableResult
-    func loadApps() async -> Bool {
-        guard let page: Page<AppChoice> = try? await context.client.page(APIRequest(.appsAppList, query: ["limit": "100"]))
-        else { return false }
-        apps = page.data.sorted { $0.name.localizedStandardCompare($1.name) == .orderedAscending }
-        context.cache.write(apps, account: context.account.id, key: "apps")
-        return true
     }
 
     /// Star ratings of one app, or the sum over every app (the instance counts per app).
@@ -386,6 +402,9 @@ public final class MetricsModel {
     func storeSnapshot() {
         guard let snapshot else { return }
         context.cache.write(snapshot, account: context.account.id, key: cacheKey, at: fetchedAt)
+        if mayShowAmounts {
+            context.cache.write(snapshot.withoutAmounts(), account: context.account.id, key: redactedKey, at: fetchedAt)
+        }
     }
 
     func report(_ error: any Error) async {

@@ -17,6 +17,9 @@ public struct SearchView: View {
 
     public var body: some View {
         List {
+            if model.hasResults && (model.searchFailed || model.isOffline) {
+                Label(L("Some search results could not be loaded."), systemImage: "exclamationmark.triangle")
+            }
             if !model.apps.isEmpty {
                 Section(L("Apps")) {
                     ForEach(model.apps) { app in
@@ -60,7 +63,7 @@ public struct SearchView: View {
         .navigationTitle(L("Search"))
         .searchable(text: $model.text, prompt: Text(prompt))
         .overlay { overlay }
-        .task(id: model.text) {
+        .task(id: SearchKey(text: model.text, includesSupport: model.searchesConversations)) {
             // Waits for a pause in typing; a new letter cancels this search.
             try? await Task.sleep(for: .milliseconds(350))
             guard !Task.isCancelled else { return }
@@ -68,16 +71,31 @@ public struct SearchView: View {
         }
     }
 
+    private struct SearchKey: Equatable {
+        let text: String
+        let includesSupport: Bool
+    }
+
     var prompt: String {
         model.searchesConversations ? L("Reviews, conversations, apps") : L("Reviews and apps")
     }
 
     @ViewBuilder var overlay: some View {
-        if model.isOffline && !model.hasResults {
+        if model.isSearching {
+            ProgressView(L("Searching…"))
+        } else if model.isOffline && !model.hasResults {
             ContentUnavailableView(
                 L("No connection"), systemImage: "wifi.slash",
                 description: Text(L("Search needs a connection to your instance.")))
                 .accessibilityIdentifier("search.offline")
+        } else if model.searchFailed && !model.hasResults {
+            ContentUnavailableView {
+                Label(L("Search could not be completed."), systemImage: "exclamationmark.triangle")
+            } description: {
+                EmptyView()
+            } actions: {
+                Button(L("Try again")) { Task { await model.search(model.text) } }
+            }
         } else if model.foundNothing, let searched = model.searched {
             ContentUnavailableView(
                 L("Nothing found for “%@”", searched), systemImage: "magnifyingglass",

@@ -346,6 +346,13 @@ public struct MetricsSnapshot: Codable, Equatable, Sendable {
     /// True when `ratings` covers only the chosen app (`insights-app-filter`).
     public var ratingsFiltered: Bool?
     public var distribution: RatingDistribution?
+    /// Bounds of the per-app requests in the all-app view, persisted with the figures.
+    public var perAppCoverage: AppCoverage?
+
+    public struct AppCoverage: Codable, Equatable, Sendable {
+        public let requested: Int
+        public let available: Int
+    }
     public var releases: [ReleaseAlert]?
     public var usage: UsageBlock?
     public var anomalies: [ReviewAnomaly]?

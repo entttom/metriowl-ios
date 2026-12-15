@@ -14,9 +14,9 @@ public struct ChartPoint: Identifiable, Equatable, Sendable {
         self.value = value
     }
 
-    /// `2026-11-25` (a report day) at noon UTC, so the day stays the same in every time zone of the person.
+    /// `2026-11-25` (a report day) represented in UTC, independently of the viewer's time zone.
     public init?(day: String, value: Double?) {
-        guard let date = try? Date(String(day.prefix(10)) + "T12:00:00Z", strategy: .iso8601) else { return nil }
+        guard let date = try? Date(String(day.prefix(10)) + "T00:00:00Z", strategy: .iso8601) else { return nil }
         self.init(date: date, value: value)
     }
 }
@@ -66,7 +66,7 @@ public struct HistoryChart: View {
     var chart: some View {
         Chart {
             ForEach(values, id: \.date) { point in
-                LineMark(x: .value("Date", point.date, unit: .day), y: .value(title, point.value))
+                LineMark(x: .value("Date", point.date, unit: .day, calendar: Format.reportCalendar), y: .value(title, point.value))
                     .interpolationMethod(.monotone)
                     .foregroundStyle(color)
                     .lineStyle(StrokeStyle(lineWidth: 2, lineCap: .round))
@@ -74,23 +74,27 @@ public struct HistoryChart: View {
                     .accessibilityValue(Text(format(point.value)))
             }
             if let selected {
-                RuleMark(x: .value("Date", selected.date, unit: .day))
+                RuleMark(x: .value("Date", selected.date, unit: .day, calendar: Format.reportCalendar))
                     .foregroundStyle(Palette.lineStrong)
                     .accessibilityHidden(true)
-                PointMark(x: .value("Date", selected.date, unit: .day), y: .value(title, selected.value))
+                PointMark(x: .value("Date", selected.date, unit: .day, calendar: Format.reportCalendar), y: .value(title, selected.value))
                     .foregroundStyle(color)
                     .accessibilityHidden(true)
             }
         }
+        .environment(\.timeZone, .gmt)
+        .environment(\.calendar, Format.reportCalendar)
         .chartXSelection(value: $selection)
         .onChange(of: selection) { _, date in
             if let date { pinned = date }
         }
         .onChange(of: points) { pinned = nil }
         .chartXAxis {
-            AxisMarks(values: .automatic(desiredCount: 4)) {
+            AxisMarks(values: .automatic(desiredCount: 4)) { value in
                 AxisGridLine().foregroundStyle(Palette.line)
-                AxisValueLabel(format: .dateTime.day().month(.abbreviated))
+                AxisValueLabel {
+                    if let day = value.as(Date.self) { Text(HistorySummary.day(day)) }
+                }
             }
         }
         .chartYAxis {
@@ -123,7 +127,7 @@ public enum HistorySummary {
     }
 
     public static func day(_ date: Date) -> String {
-        date.formatted(.dateTime.day().month(.abbreviated).locale(Format.locale))
+        Format.reportDay(date)
     }
 }
 

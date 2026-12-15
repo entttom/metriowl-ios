@@ -11,6 +11,9 @@ final class SearchRecorder: HTTPTransport, @unchecked Sendable {
     private(set) var requests: [URLRequest] = []
     var offline = false
     var empty = false
+    var fail = false
+    var paged = false
+    var holdFirstReviews: HoldFirstSearchRequest?
 
     init() {
         mock = MockTransport(directories: [
@@ -31,6 +34,19 @@ final class SearchRecorder: HTTPTransport, @unchecked Sendable {
     func send(_ request: URLRequest) async throws -> (Data, HTTPURLResponse) {
         lock.withLock { requests.append(request) }
         let operation = MockTransport.operation(method: request.httpMethod ?? "GET", path: request.url?.path ?? "")
+        if operation == .reviewsQueueList { await holdFirstReviews?.block() }
+        if paged && operation == .appsAppList {
+            let cursor = URLComponents(url: request.url!, resolvingAgainstBaseURL: false)?.queryItems?.first { $0.name == "cursor" }?.value
+            let body = cursor == "next"
+                ? #"{"data":[{"id":"second","name":"Second page app"}],"nextCursor":null}"#
+                : #"{"data":[{"id":"first","name":"First page app"}],"nextCursor":"next"}"#
+            let response = HTTPURLResponse(url: request.url!, statusCode: 200, httpVersion: nil, headerFields: nil)!
+            return (Data(body.utf8), response)
+        }
+        if fail && operation != .appsAppList {
+            let response = HTTPURLResponse(url: request.url!, statusCode: 500, httpVersion: nil, headerFields: nil)!
+            return (Data("{}".utf8), response)
+        }
         if offline && operation != .appsAppList { throw URLError(.notConnectedToInternet) }
         if empty && (operation == .reviewsQueueList || operation == .supportConversationsList) {
             let response = HTTPURLResponse(url: request.url!, statusCode: 200, httpVersion: nil, headerFields: nil)!
@@ -61,6 +77,28 @@ enum SearchFixtures {
             meta: Meta(capabilities: capabilities),
             permissions: PermissionsMe(role: "editor", effective: ["reviews:read", "support:read"]))
         return SearchModel(context: context)
+    }
+}
+
+actor HoldFirstSearchRequest {
+    private var started = false
+    private var observation: CheckedContinuation<Void, Never>?
+    private var completion: CheckedContinuation<Void, Never>?
+
+    func block() async {
+        guard !started else { return }
+        started = true
+        observation?.resume()
+        await withCheckedContinuation { completion = $0 }
+    }
+
+    func waitForStart() async {
+        if !started { await withCheckedContinuation { observation = $0 } }
+    }
+
+    func release() {
+        completion?.resume()
+        completion = nil
     }
 }
 
@@ -114,6 +152,44 @@ struct SearchTests {
         #expect(transport.sent(.reviewsQueueList).isEmpty)
         #expect(model.searched == nil)
         #expect(!model.foundNothing)
+    }
+
+    @Test func clearingTextDoesNotResurrectOldResults() async {
+        let transport = SearchRecorder()
+        let gate = HoldFirstSearchRequest()
+        transport.holdFirstReviews = gate
+        let model = SearchFixtures.model(transport)
+        model.text = "Absturz"
+        let first = Task { await model.search("Absturz") }
+        await gate.waitForStart()
+        model.text = ""
+        await gate.release()
+        await first.value
+        #expect(model.searched == nil)
+        #expect(!model.hasResults)
+        #expect(!model.isSearching)
+    }
+
+    @Test func failingSearchIsNotNothingFound() async {
+        let transport = SearchRecorder()
+        transport.fail = true
+        let model = SearchFixtures.model(transport)
+        await model.search("zzzz")
+        #expect(model.searchFailed)
+        #expect(!model.foundNothing)
+    }
+
+    @Test func findsMatchesFromLaterAppPagesWithoutRefetchingOnEveryLetter() async {
+        let transport = SearchRecorder()
+        transport.paged = true
+        transport.empty = true
+        let model = SearchFixtures.model(transport)
+        await model.search("Second")
+        #expect(model.apps.map(\.id) == ["second"])
+        #expect(transport.sent(.appsAppList).count == 2)
+        await model.search("Second page")
+        #expect(model.apps.map(\.id) == ["second"])
+        #expect(transport.sent(.appsAppList).count == 2)
     }
 
     @Test func offlineIsNotNothingFound() async {

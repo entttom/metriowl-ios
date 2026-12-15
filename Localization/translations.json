@@ -1,4 +1,10 @@
 {
+  "None of the checked apps has usage analytics.": "Für keine der geprüften Apps ist eine Nutzungsanalyse eingerichtet.",
+  "Star counts use up to the first %lld of %lld apps, sorted by name.": "Die Sterne-Verteilung berücksichtigt höchstens die ersten %lld von %lld Apps, nach Name sortiert.",
+  "Usage covers up to the first %lld of %lld apps, sorted by name.": "Die Nutzungsdaten berücksichtigen höchstens die ersten %lld von %lld Apps, nach Name sortiert.",
+  "Search could not be completed.": "Die Suche konnte nicht abgeschlossen werden.",
+  "Some search results could not be loaded.": "Einige Suchergebnisse konnten nicht geladen werden.",
+  "Searching…": "Suche läuft…",
   "%@ %@: %@ against %@": "%1$@ %2$@: %3$@ gegenüber %4$@",
   "%@ of %@": "%1$@ von %2$@",
   "%@ of 5": "%@ von 5",
