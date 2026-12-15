@@ -46,14 +46,8 @@ public struct HomeView: View {
 
     @ViewBuilder private var emptyOrLoading: some View {
         if model.failed {
-            EmptyState(
-                model.isOffline ? L("No connection") : L("Couldn't load Today"),
-                message: model.isOffline ? L("Today appears as soon as your device is online.") : nil
-            ) {
-                Button(L("Try again")) { Task { await model.load() } }
-                    .buttonStyle(.borderedProminent)
-            }
-            .listRowBackground(Color.clear)
+            LoadFailedState(model.loadError, title: L("Couldn't load Today")) { await model.load() }
+                .listRowBackground(Color.clear)
         } else {
             HStack {
                 Spacer()

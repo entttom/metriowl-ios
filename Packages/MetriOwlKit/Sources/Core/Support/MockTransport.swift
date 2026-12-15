@@ -6,11 +6,14 @@ import Foundation
 /// `METRIOWL_MOCK_DIR` (paths on the Mac, separated by `:`, which the simulator can read). It never ships data of its own.
 /// Variants: `METRIOWL_MOCK_VARIANTS=reviews_queue_list:empty,home_summary_get:en` picks
 /// `reviews_queue_list.empty.json` instead of `reviews_queue_list.json`.
+/// An instance that does not answer: `METRIOWL_MOCK_UNREACHABLE=reviews_queue,sales_` fails every operation whose name
+/// starts with one of the prefixes as if the host could not be reached.
 public final class MockTransport: HTTPTransport, @unchecked Sendable {
     public static let instance = URL(string: "https://mock.metriowl.test")!
 
     let directories: [URL]
     let variants: [String: String]
+    var unreachable: [String] = []
     let lock = NSLock()
     private var log: [String] = []
 
@@ -31,7 +34,10 @@ public final class MockTransport: HTTPTransport, @unchecked Sendable {
             let parts = $1.split(separator: ":", maxSplits: 1).map(String.init)
             if parts.count == 2 { $0[parts[0]] = parts[1] }
         }
-        return MockTransport(directories: path.split(separator: ":").map { URL(filePath: String($0)) }, variants: variants)
+        let transport = MockTransport(
+            directories: path.split(separator: ":").map { URL(filePath: String($0)) }, variants: variants)
+        transport.unreachable = (environment["METRIOWL_MOCK_UNREACHABLE"] ?? "").split(separator: ",").map(String.init)
+        return transport
     }
 
     public var operations: [String] { lock.withLock { log } }
@@ -53,6 +59,7 @@ public final class MockTransport: HTTPTransport, @unchecked Sendable {
             return (Data(#"{"error":"not_found"}"#.utf8), Self.response(url, 404))
         }
         lock.withLock { log.append(operation.rawValue) }
+        if unreachable.contains(where: { operation.rawValue.hasPrefix($0) }) { throw URLError(.cannotConnectToHost) }
         var name = operation.rawValue
         if let variant = variants[name] { name += ".\(variant)" }
         guard let data = directories.lazy.compactMap({ try? Data(contentsOf: $0.appending(path: "\(name).json")) }).first,

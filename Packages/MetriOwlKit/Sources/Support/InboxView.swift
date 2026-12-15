@@ -70,10 +70,7 @@ public struct InboxView: View {
             HStack { Spacer(); ProgressView(); Spacer() }
                 .listRowSeparator(.hidden)
         } else if model.failed {
-            EmptyState(model.isOffline ? L("No connection") : L("Couldn't load conversations")) {
-                Button(L("Try again")) { Task { await model.load() } }
-                    .buttonStyle(.borderedProminent)
-            }
+            LoadFailedState(model.loadError, title: L("Couldn't load conversations")) { await model.load() }
             .listRowSeparator(.hidden)
         } else if model.notSetUp {
             EmptyState(

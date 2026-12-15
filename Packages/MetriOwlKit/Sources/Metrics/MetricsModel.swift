@@ -36,6 +36,8 @@ public final class MetricsModel {
     public private(set) var failed = false
     /// Offline and this period or app was never loaded (spec "Zeitraum ohne geladene Daten").
     public private(set) var needsConnection = false
+    /// The device is online but the instance did not answer (scenario "Instanz nicht erreichbar").
+    public private(set) var instanceUnreachable = false
     public var notice: String?
 
     private(set) var context: AccountContext
@@ -190,6 +192,7 @@ public final class MetricsModel {
         }
         let nothing = value.sales == nil && value.ratings == nil && value.usage == nil && value.anomalies == nil
         if offline && nothing {
+            instanceUnreachable = !all.contains { if case APIError.offline = $0 { true } else { false } }
             isOffline = true
             needsConnection = snapshot == nil
             failed = false
@@ -205,6 +208,7 @@ public final class MetricsModel {
         fetchedAt = now()
         isOffline = false
         needsConnection = false
+        instanceUnreachable = false
         failed = false
         return .loaded
     }

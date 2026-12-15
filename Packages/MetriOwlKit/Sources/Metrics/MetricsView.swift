@@ -17,6 +17,11 @@ public struct MetricsView: View {
         self.openReviews = openReviews
     }
 
+    var retryButton: some View {
+        Button(L("Try again")) { Task { await model.load() } }
+            .accessibilityIdentifier("state.retry")
+    }
+
     public var body: some View {
         List {
             Section {
@@ -37,14 +42,21 @@ public struct MetricsView: View {
 
             if model.needsConnection {
                 Section {
-                    Label(L("These figures were never loaded. Connect to the internet to see them."), systemImage: "wifi.slash")
-                        .foregroundStyle(Palette.muted)
-                        .accessibilityIdentifier("metrics.needsConnection")
+                    Label(
+                        model.instanceUnreachable
+                            ? APIError.unreachable.message
+                            : L("These figures were never loaded. Connect to the internet to see them."),
+                        systemImage: "wifi.slash"
+                    )
+                    .foregroundStyle(Palette.muted)
+                    .accessibilityIdentifier("metrics.needsConnection")
+                    retryButton
                 }
             } else if model.snapshot == nil && model.failed {
                 Section {
                     Label(L("The figures could not be loaded."), systemImage: "exclamationmark.triangle")
                         .foregroundStyle(Palette.muted)
+                    retryButton
                 }
             }
 

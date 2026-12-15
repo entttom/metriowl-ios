@@ -13,6 +13,8 @@ public final class InboxModel {
     public private(set) var isLoadingMore = false
     public private(set) var failed = false
     public private(set) var isOffline = false
+    /// Why the first page could not be loaded, for the failed state.
+    public private(set) var loadError: APIError?
     public private(set) var fetchedAt: Date?
     /// Counts for the status filter (app, category and platform applied).
     public private(set) var counts: SupportCounts?
@@ -102,10 +104,16 @@ public final class InboxModel {
             fetchedAt = now()
             isOffline = false
             failed = false
+            loadError = nil
             context.cache.write(page.data, account: context.account.id, key: cacheKey)
         } catch {
             await handle(error)
             failed = items.isEmpty
+            if failed {
+                // The failed state says it; no second message on top.
+                loadError = error as? APIError ?? .unreachable
+                message = nil
+            }
         }
         await extras
     }

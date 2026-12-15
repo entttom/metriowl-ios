@@ -57,6 +57,18 @@ public struct AccountSettingsView: View {
                     Text(L("Account"))
                 }
 
+                if context.account.role == "admin" {
+                    // Set-up stays in the web (spec mobile/app-experience, "Verweis ins Web", scenario "Einrichtung").
+                    Section {
+                        Link(destination: context.account.instance.appending(path: "settings")) {
+                            Label(L("Manage workspace"), systemImage: "safari")
+                        }
+                        .accessibilityIdentifier("settings.manageWorkspace")
+                    } footer: {
+                        Text(L("Team, stores, rules and integrations are set up in the web."))
+                    }
+                }
+
                 Section(L("Appearance")) {
                     Picker(L("Appearance"), selection: $appearance) {
                         ForEach(Appearance.allCases) { option in

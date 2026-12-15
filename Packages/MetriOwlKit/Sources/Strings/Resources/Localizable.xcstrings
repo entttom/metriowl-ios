@@ -3184,6 +3184,23 @@
         }
       }
     },
+    "Instance not reachable": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Instanz nicht erreichbar"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Instance not reachable"
+          }
+        }
+      }
+    },
     "Instance version": {
       "extractionState": "manual",
       "localizations": {
@@ -3418,6 +3435,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "Low"
+          }
+        }
+      }
+    },
+    "Manage workspace": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Arbeitsbereich verwalten"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Manage workspace"
           }
         }
       }
@@ -6686,6 +6720,23 @@
         }
       }
     },
+    "Team, stores, rules and integrations are set up in the web.": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Team, Stores, Regeln und Anbindungen richtest du im Web ein."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Team, stores, rules and integrations are set up in the web."
+          }
+        }
+      }
+    },
     "Telegram": {
       "extractionState": "manual",
       "localizations": {
@@ -7158,23 +7209,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Today"
-          }
-        }
-      }
-    },
-    "Today appears as soon as your device is online.": {
-      "extractionState": "manual",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "„Heute“ erscheint, sobald dein Gerät online ist."
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Today appears as soon as your device is online."
           }
         }
       }

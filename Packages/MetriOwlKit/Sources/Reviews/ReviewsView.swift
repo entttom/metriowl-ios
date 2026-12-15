@@ -95,10 +95,7 @@ public struct ReviewsView: View {
             HStack { Spacer(); ProgressView(); Spacer() }
                 .listRowSeparator(.hidden)
         } else if model.failed {
-            EmptyState(model.isOffline ? L("No connection") : L("Couldn't load reviews")) {
-                Button(L("Try again")) { Task { await model.load() } }
-                    .buttonStyle(.borderedProminent)
-            }
+            LoadFailedState(model.loadError, title: L("Couldn't load reviews")) { await model.load() }
             .listRowSeparator(.hidden)
         } else if model.filter.isFiltered || model.filter.search != nil {
             EmptyState(L("No matching reviews"), message: L("Change the filters to see more.")) {

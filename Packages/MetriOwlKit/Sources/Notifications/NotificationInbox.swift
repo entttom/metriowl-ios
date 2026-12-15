@@ -36,6 +36,8 @@ public final class NotificationInboxModel {
     public private(set) var isOffline = false
     public private(set) var fetchedAt: Date?
     public private(set) var error: String?
+    /// Why the list could not be loaded; with nothing cached the list shows it instead of "No notifications".
+    public private(set) var loadError: APIError?
 
     private(set) var context: AccountContext
     /// Called after the read state changed, so the app icon and "Today" follow.
@@ -65,13 +67,14 @@ public final class NotificationInboxModel {
             fetchedAt = .now
             isOffline = false
             error = nil
+            loadError = nil
             context.cache.write(page.data, account: context.account.id, key: "notifications")
         } catch APIError.sessionEnded {
             await context.endSession()
-        } catch APIError.offline, APIError.unreachable {
-            isOffline = true
         } catch {
-            self.error = (error as? APIError)?.message ?? APIError.server(status: 0).message
+            if case APIError.offline = error { isOffline = true }
+            if case APIError.unreachable = error { isOffline = true }
+            loadError = error as? APIError ?? .unreachable
         }
         loaded = true
     }
@@ -162,10 +165,8 @@ public struct NotificationInboxView: View {
         .listStyle(.plain)
         .overlay {
             if model.loaded, model.items.isEmpty {
-                if let error = model.error {
-                    EmptyState(L("Notifications couldn't be loaded"), message: error) {
-                        Button(L("Try again")) { Task { await model.load() } }
-                    }
+                if let error = model.loadError {
+                    LoadFailedState(error, title: L("Notifications couldn't be loaded")) { await model.load() }
                 } else {
                     EmptyState(L("No notifications"), message: L("What your instance sends you appears here, also when notifications are off on this device."))
                         .accessibilityIdentifier("notifications.empty")

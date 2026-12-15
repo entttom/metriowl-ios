@@ -24,3 +24,6 @@ Notifications (group 10): `meta_get.push` (a team instance, not the demo, with `
 `devices_self_get.push` (push available, no target yet), `devices_self_get.registered` (a target is set) and
 `devices_self_push_set` (the instance accepts the target). The app stands in for the system with
 `METRIOWL_MOCK_NOTIFICATIONS=notDetermined|denied|authorized` and for a team account with `METRIOWL_MOCK_ACCOUNT=team`.
+
+Errors and empty states (group 11): `METRIOWL_MOCK_UNREACHABLE=home_summary,reviews_queue_list` makes every operation
+whose name starts with one of the prefixes fail as if the instance could not be reached (`ErrorStatesUITests`).

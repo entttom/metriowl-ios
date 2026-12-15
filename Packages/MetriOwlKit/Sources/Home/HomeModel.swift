@@ -24,6 +24,8 @@ public final class HomeModel {
     public private(set) var isLoading = false
     public private(set) var isOffline = false
     public private(set) var failed = false
+    /// Why Today could not be loaded, for the failed state.
+    public private(set) var loadError: APIError?
     public private(set) var apps: [AppChoice] = []
     public private(set) var unreadNotifications: Int?
     public private(set) var selectedAppID: String?
@@ -115,15 +117,16 @@ public final class HomeModel {
             fetchedAt = now()
             isOffline = false
             failed = false
+            loadError = nil
         } catch APIError.sessionEnded {
             await context.endSession()
         } catch APIError.forbidden where selectedAppID != nil, APIError.notFound where selectedAppID != nil {
             lost = true
-        } catch APIError.offline, APIError.unreachable {
-            isOffline = true
-            failed = summary == nil
         } catch {
+            if case APIError.offline = error { isOffline = true }
+            if case APIError.unreachable = error { isOffline = true }
             failed = summary == nil
+            loadError = error as? APIError ?? .unreachable
         }
         let (appLost, _) = await (appsLost, unreadTask)
         return lost || appLost
