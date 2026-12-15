@@ -77,6 +77,7 @@ final class ConnectUITests: XCTestCase {
         app.buttons["today.account"].tap()
         let signOut = app.buttons["settings.signOut"]
         XCTAssertTrue(signOut.waitForExistence(timeout: 5))
+        XCTAssertTrue(app.scrolledTo(signOut))
         signOut.tap()
         let confirm = app.buttons.matching(identifier: "Sign Out").element(boundBy: app.buttons.matching(identifier: "Sign Out").count - 1)
         XCTAssertTrue(confirm.waitForExistence(timeout: 5))

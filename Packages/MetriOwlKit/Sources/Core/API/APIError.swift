@@ -75,7 +75,7 @@ public enum APIError: Error, Equatable, Sendable {
         }
     }
 
-    static func from(status: Int, body: Data) -> APIError {
+    public static func from(status: Int, body: Data) -> APIError {
         let payload = try? JSONDecoder().decode(ErrorBody.self, from: body)
         let code = payload?.error ?? ""
         let detail = payload?.detail.flatMap { $0.isEmpty ? nil : $0 }

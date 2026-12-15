@@ -33,6 +33,8 @@ public final class AppModel {
 
     public convenience init(environment: [String: String] = ProcessInfo.processInfo.environment) {
         if let mock = MockTransport.fromEnvironment(environment) {
+            // Every mock launch starts like a fresh install of the account: no filter or app choice from earlier runs.
+            AccountDefaults.deleteAll()
             let root = FileManager.default.temporaryDirectory.appending(path: "metriowl-mock-\(UUID().uuidString)")
             let store = MemoryCredentialStore(
                 environment["METRIOWL_MOCK_SIGNED_IN"] == "1" ? Self.mockSession() : nil)

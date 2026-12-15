@@ -1,6 +1,7 @@
 import Core
 import DesignSystem
 import Home
+import Reviews
 import Settings
 import Strings
 import SwiftUI
@@ -19,12 +20,15 @@ struct MainTabs: View {
     @State private var showsAccount = false
     @State private var showsNotifications = false
     @State private var home: HomeModel
+    @State private var queue: QueueModel
+    @State private var reviewsPath: [ReviewsRoute] = []
 
     init(context: AccountContext, model: AppModel, appearance: Binding<Appearance>) {
         self.context = context
         self.model = model
         self._appearance = appearance
         self._home = State(initialValue: HomeModel(context: context))
+        self._queue = State(initialValue: QueueModel(context: context))
     }
 
     var body: some View {
@@ -38,7 +42,7 @@ struct MainTabs: View {
             }
             .accessibilityIdentifier("tab.today")
             Tab(L("Reviews"), systemImage: "star.bubble", value: AppTab.reviews) {
-                NavigationStack { placeholder(L("Reviews")) }
+                ReviewsRoot(queue: queue, path: $reviewsPath, reloadTrigger: model.foregroundCount)
             }
             .accessibilityIdentifier("tab.reviews")
             Tab(L("Support"), systemImage: "bubble.left.and.bubble.right", value: AppTab.support) {
@@ -54,8 +58,8 @@ struct MainTabs: View {
             }
         }
         .tabViewStyle(.sidebarAdaptable)
-        .onChange(of: context.permissions) { home.update(context: context) }
-        .onChange(of: context.meta) { home.update(context: context) }
+        .onChange(of: context.permissions) { updateContext() }
+        .onChange(of: context.meta) { updateContext() }
         .sheet(isPresented: $showsAccount) {
             AccountSettingsView(
                 context: context,
@@ -80,11 +84,27 @@ struct MainTabs: View {
 
     func open(_ destination: HomeDestination) {
         switch destination {
-        case .review, .myReviews, .approvals: selection = .reviews
+        case .review(let id):
+            reviewsPath = [.review(id)]
+            selection = .reviews
+        case .myReviews:
+            reviewsPath = []
+            var filter = ReviewFilter(scope: .mine)
+            filter.appID = queue.filter.appID
+            Task { await queue.apply(filter) }
+            selection = .reviews
+        case .approvals:
+            reviewsPath = [.approvals]
+            selection = .reviews
         case .conversation, .unreadConversations: selection = .support
         case .ratings, .sales: selection = .numbers
         case .notifications: showsNotifications = true
         }
+    }
+
+    private func updateContext() {
+        home.update(context: context)
+        queue.update(context: context)
     }
 
     private func placeholder(_ title: String) -> some View {

@@ -74,6 +74,12 @@ public final class APIClient: Sendable {
 
     /// Sends the request with all of the rules above and returns the raw answer of a 2xx status.
     public func send(_ request: APIRequest) async throws -> (Data, HTTPURLResponse) {
+        try await send(request, passing: [])
+    }
+
+    /// Like `send`, but answers with a status in `passing` (for example 422 of the quality gate) come back instead of
+    /// being thrown, so the caller can read their body.
+    public func send(_ request: APIRequest, passing: Set<Int>) async throws -> (Data, HTTPURLResponse) {
         var token = try await tokens?.accessToken()
         var refreshed = false
         var rateLimitRetries = 0
@@ -100,6 +106,8 @@ public final class APIClient: Sendable {
             }
             switch response.statusCode {
             case 200..<300:
+                return (data, response)
+            case let status where passing.contains(status):
                 return (data, response)
             case 401 where tokens != nil && !refreshed:
                 refreshed = true

@@ -23,7 +23,7 @@ public struct StaleLabel: View {
         }
     }
 
-    public static func text(for date: Date, now: Date, isOffline: Bool) -> String {
+    nonisolated public static func text(for date: Date, now: Date, isOffline: Bool) -> String {
         let age = date.formatted(.relative(presentation: .named, unitsStyle: .abbreviated))
         let since = now.timeIntervalSince(date) < 60 ? L("just now") : age
         return isOffline ? L("Offline · as of %@", since) : L("As of %@", since)

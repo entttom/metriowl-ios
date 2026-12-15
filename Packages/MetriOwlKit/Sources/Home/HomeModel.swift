@@ -15,12 +15,6 @@ public enum HomeDestination: Hashable, Sendable {
     case notifications
 }
 
-public struct AppChoice: Codable, Equatable, Identifiable, Sendable {
-    public var id: String
-    public var name: String
-    public var platforms: [String]?
-}
-
 /// "Today": cache first, then the instance (design.md, decision 8).
 @MainActor
 @Observable
@@ -123,7 +117,7 @@ public final class HomeModel {
             failed = false
         } catch APIError.sessionEnded {
             await context.endSession()
-        } catch APIError.forbidden, APIError.notFound where selectedAppID != nil {
+        } catch APIError.forbidden where selectedAppID != nil, APIError.notFound where selectedAppID != nil {
             lost = true
         } catch APIError.offline, APIError.unreachable {
             isOffline = true
