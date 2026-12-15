@@ -9,6 +9,28 @@ Swift 6, SwiftUI, iOS and iPadOS 26 or later, Xcode 26. Works with any MetriOwl 
 
 [Deutsch](README.de.md)
 
+## Build and check
+
+Requirements: Xcode 26 or later, [XcodeGen](https://github.com/yonaskolb/XcodeGen) (`brew install xcodegen`).
+
+```bash
+make open     # generate MetriOwl.xcodeproj from project.yml and open it
+make check    # what CI runs: generated files up to date, build, all tests on an iPhone simulator
+```
+
+`make check` creates a simulator named "MetriOwl Test iPhone" on the newest iOS runtime and shuts it down afterwards.
+
+## Layout
+
+| Path | Content |
+|---|---|
+| `App/` | The app target: entry point, assets, Info.plist |
+| `Widgets/`, `NotificationService/` | Widget extension and notification service extension (decrypts notifications) |
+| `Packages/MetriOwlKit/` | `Core` (API client, sign-in, keychain, cache, push decryption), `Strings` (English and German), `DesignSystem`, one module per area, `AppShell` |
+| `Contract/` | Copies of the shared contract from the server repository (`docs/mobile/`): operation list, push test vectors, colours, owl |
+| `Localization/translations.json` | German text for every key; `scripts/l10n.py` builds the string catalog from it |
+| `scripts/` | Generators (`operations.py`, `colors.py`, `l10n.py`) and `test.sh` |
+
 ## Specifications
 
 The behaviour of both apps is specified in the server repository, not here:

@@ -1,0 +1,541 @@
+[
+  {
+    "id": "meta_get",
+    "path": "/v1/meta",
+    "write": false,
+    "method": "GET",
+    "paginated": false
+  },
+  {
+    "id": "permissions_me_get",
+    "path": "/v1/permissions/me",
+    "write": false,
+    "method": "GET",
+    "paginated": false
+  },
+  {
+    "id": "devices_self_get",
+    "path": "/v1/devices/self",
+    "write": false,
+    "method": "GET",
+    "paginated": false
+  },
+  {
+    "id": "devices_self_update",
+    "path": "/v1/devices/self",
+    "write": true,
+    "method": "PATCH",
+    "paginated": false
+  },
+  {
+    "id": "devices_self_sign_out",
+    "path": "/v1/devices/self",
+    "write": true,
+    "method": "DELETE",
+    "paginated": false
+  },
+  {
+    "id": "devices_self_push_set",
+    "path": "/v1/devices/self/push",
+    "write": true,
+    "method": "PUT",
+    "paginated": false
+  },
+  {
+    "id": "devices_self_push_delete",
+    "path": "/v1/devices/self/push",
+    "write": true,
+    "method": "DELETE",
+    "paginated": false
+  },
+  {
+    "id": "home_summary_get",
+    "path": "/v1/home/summary",
+    "write": false,
+    "method": "GET",
+    "paginated": false
+  },
+  {
+    "id": "apps_app_list",
+    "path": "/v1/apps",
+    "write": false,
+    "method": "GET",
+    "paginated": true
+  },
+  {
+    "id": "reviews_queue_list",
+    "path": "/v1/reviews/queue",
+    "write": false,
+    "method": "GET",
+    "paginated": true
+  },
+  {
+    "id": "reviews_queue_summary",
+    "path": "/v1/reviews/summary",
+    "write": false,
+    "method": "GET",
+    "paginated": false
+  },
+  {
+    "id": "reviews_views_list",
+    "path": "/v1/views",
+    "write": false,
+    "method": "GET",
+    "paginated": true
+  },
+  {
+    "id": "reviews_labels_list",
+    "path": "/v1/labels",
+    "write": false,
+    "method": "GET",
+    "paginated": true
+  },
+  {
+    "id": "reviews_review_get",
+    "path": "/v1/reviews/:id",
+    "write": false,
+    "method": "GET",
+    "paginated": false
+  },
+  {
+    "id": "reviews_review_context_get",
+    "path": "/v1/reviews/:id/context",
+    "write": false,
+    "method": "GET",
+    "paginated": false
+  },
+  {
+    "id": "reviews_review_journey_get",
+    "path": "/v1/reviews/:id/journey",
+    "write": false,
+    "method": "GET",
+    "paginated": false
+  },
+  {
+    "id": "reviews_review_similar_list",
+    "path": "/v1/reviews/:id/similar",
+    "write": false,
+    "method": "GET",
+    "paginated": false
+  },
+  {
+    "id": "reviews_review_translate",
+    "path": "/v1/reviews/:id/translate",
+    "write": true,
+    "method": "POST",
+    "paginated": false
+  },
+  {
+    "id": "reviews_review_claim",
+    "path": "/v1/reviews/:id/claim",
+    "write": true,
+    "method": "POST",
+    "paginated": false
+  },
+  {
+    "id": "reviews_review_release",
+    "path": "/v1/reviews/:id/release",
+    "write": true,
+    "method": "POST",
+    "paginated": false
+  },
+  {
+    "id": "reviews_review_snooze",
+    "path": "/v1/reviews/:id/snooze",
+    "write": true,
+    "method": "POST",
+    "paginated": false
+  },
+  {
+    "id": "reviews_review_unsnooze",
+    "path": "/v1/reviews/:id/unsnooze",
+    "write": true,
+    "method": "POST",
+    "paginated": false
+  },
+  {
+    "id": "reviews_review_status_set",
+    "path": "/v1/reviews/:id/status",
+    "write": true,
+    "method": "POST",
+    "paginated": false
+  },
+  {
+    "id": "reviews_review_reopen",
+    "path": "/v1/reviews/:id/reopen",
+    "write": true,
+    "method": "POST",
+    "paginated": false
+  },
+  {
+    "id": "reviews_review_priority_set",
+    "path": "/v1/reviews/:id/priority",
+    "write": true,
+    "method": "POST",
+    "paginated": false
+  },
+  {
+    "id": "reviews_review_label_set",
+    "path": "/v1/reviews/:id/labels",
+    "write": true,
+    "method": "POST",
+    "paginated": false
+  },
+  {
+    "id": "reviews_review_note_add",
+    "path": "/v1/reviews/:id/internal-notes",
+    "write": true,
+    "method": "POST",
+    "paginated": false
+  },
+  {
+    "id": "reviews_review_templates_list",
+    "path": "/v1/reviews/:id/templates",
+    "write": false,
+    "method": "GET",
+    "paginated": false
+  },
+  {
+    "id": "reviews_draft_template_create",
+    "path": "/v1/reviews/:id/drafts/template",
+    "write": true,
+    "method": "POST",
+    "paginated": false
+  },
+  {
+    "id": "reviews_draft_create",
+    "path": "/v1/reviews/:id/drafts",
+    "write": true,
+    "method": "POST",
+    "paginated": false
+  },
+  {
+    "id": "reviews_draft_ai_create",
+    "path": "/v1/reviews/:id/drafts/ai",
+    "write": true,
+    "method": "POST",
+    "paginated": false
+  },
+  {
+    "id": "reviews_draft_backtranslate",
+    "path": "/v1/reviews/:id/drafts/:draft_id/backtranslate",
+    "write": true,
+    "method": "POST",
+    "paginated": false
+  },
+  {
+    "id": "reviews_draft_quality_gate_get",
+    "path": "/v1/reviews/:id/drafts/:draft_id/quality-gate",
+    "write": false,
+    "method": "GET",
+    "paginated": false
+  },
+  {
+    "id": "reviews_draft_publish",
+    "path": "/v1/reviews/:id/drafts/:draft_id/publish",
+    "write": true,
+    "method": "POST",
+    "paginated": false
+  },
+  {
+    "id": "reviews_draft_delete",
+    "path": "/v1/reviews/:id/drafts/:draft_id",
+    "write": true,
+    "method": "DELETE",
+    "paginated": false
+  },
+  {
+    "id": "reviews_approvals_list",
+    "path": "/v1/approvals",
+    "write": false,
+    "method": "GET",
+    "paginated": true
+  },
+  {
+    "id": "reviews_approval_approve",
+    "path": "/v1/approvals/:draft_id/approve",
+    "write": true,
+    "method": "POST",
+    "paginated": false
+  },
+  {
+    "id": "support_conversations_list",
+    "path": "/v1/support/conversations",
+    "write": false,
+    "method": "GET",
+    "paginated": true
+  },
+  {
+    "id": "support_counts_get",
+    "path": "/v1/support/counts",
+    "write": false,
+    "method": "GET",
+    "paginated": false
+  },
+  {
+    "id": "support_conversation_get",
+    "path": "/v1/support/conversations/:id",
+    "write": false,
+    "method": "GET",
+    "paginated": false
+  },
+  {
+    "id": "support_conversation_messages_list",
+    "path": "/v1/support/conversations/:id/messages",
+    "write": false,
+    "method": "GET",
+    "paginated": true
+  },
+  {
+    "id": "support_conversation_read",
+    "path": "/v1/support/conversations/:id/read",
+    "write": true,
+    "method": "PUT",
+    "paginated": false
+  },
+  {
+    "id": "support_attachment_download",
+    "path": "/v1/support/attachments/:id",
+    "write": false,
+    "method": "GET",
+    "paginated": false
+  },
+  {
+    "id": "support_attachment_upload",
+    "path": "/v1/support/attachments",
+    "write": true,
+    "method": "POST",
+    "paginated": false
+  },
+  {
+    "id": "support_reply_send",
+    "path": "/v1/support/conversations/:id/replies",
+    "write": true,
+    "method": "POST",
+    "paginated": false
+  },
+  {
+    "id": "support_note_add",
+    "path": "/v1/support/conversations/:id/notes",
+    "write": true,
+    "method": "POST",
+    "paginated": false
+  },
+  {
+    "id": "support_conversation_status_set",
+    "path": "/v1/support/conversations/:id/status",
+    "write": true,
+    "method": "PUT",
+    "paginated": false
+  },
+  {
+    "id": "support_conversation_assign",
+    "path": "/v1/support/conversations/:id/assignee",
+    "write": true,
+    "method": "PUT",
+    "paginated": false
+  },
+  {
+    "id": "support_templates_list",
+    "path": "/v1/support/templates",
+    "write": false,
+    "method": "GET",
+    "paginated": false
+  },
+  {
+    "id": "support_draft_create",
+    "path": "/v1/support/conversations/:id/draft",
+    "write": true,
+    "method": "POST",
+    "paginated": false
+  },
+  {
+    "id": "support_translate",
+    "path": "/v1/support/conversations/:id/translate",
+    "write": true,
+    "method": "POST",
+    "paginated": false
+  },
+  {
+    "id": "support_settings_get",
+    "path": "/v1/support/settings",
+    "write": false,
+    "method": "GET",
+    "paginated": false
+  },
+  {
+    "id": "support_apps_list",
+    "path": "/v1/support/apps",
+    "write": false,
+    "method": "GET",
+    "paginated": false
+  },
+  {
+    "id": "insights_overview_get",
+    "path": "/v1/insights/overview",
+    "write": false,
+    "method": "GET",
+    "paginated": false
+  },
+  {
+    "id": "insights_rating_distribution_get",
+    "path": "/v1/insights/apps/:app_id/rating-distribution",
+    "write": false,
+    "method": "GET",
+    "paginated": false
+  },
+  {
+    "id": "intelligence_releases_get",
+    "path": "/v1/intelligence/releases",
+    "write": false,
+    "method": "GET",
+    "paginated": false
+  },
+  {
+    "id": "intelligence_anomaly_list",
+    "path": "/v1/intelligence/anomalies",
+    "write": false,
+    "method": "GET",
+    "paginated": true
+  },
+  {
+    "id": "intelligence_anomaly_acknowledge",
+    "path": "/v1/intelligence/anomalies/:id/acknowledge",
+    "write": true,
+    "method": "POST",
+    "paginated": false
+  },
+  {
+    "id": "sales_overview_get",
+    "path": "/v1/sales/overview",
+    "write": false,
+    "method": "GET",
+    "paginated": false
+  },
+  {
+    "id": "sales_apps_list",
+    "path": "/v1/sales/apps",
+    "write": false,
+    "method": "GET",
+    "paginated": true
+  },
+  {
+    "id": "sales_countries_list",
+    "path": "/v1/sales/countries",
+    "write": false,
+    "method": "GET",
+    "paginated": true
+  },
+  {
+    "id": "sales_products_list",
+    "path": "/v1/sales/products",
+    "write": false,
+    "method": "GET",
+    "paginated": true
+  },
+  {
+    "id": "sales_subscriptions_get",
+    "path": "/v1/sales/subscriptions",
+    "write": false,
+    "method": "GET",
+    "paginated": false
+  },
+  {
+    "id": "sales_insights_list",
+    "path": "/v1/sales/insights",
+    "write": false,
+    "method": "GET",
+    "paginated": true
+  },
+  {
+    "id": "sales_insight_get",
+    "path": "/v1/sales/insights/:id",
+    "write": false,
+    "method": "GET",
+    "paginated": false
+  },
+  {
+    "id": "sales_insight_acknowledge",
+    "path": "/v1/sales/insights/:id/acknowledge",
+    "write": true,
+    "method": "POST",
+    "paginated": false
+  },
+  {
+    "id": "sales_goal_progress_get",
+    "path": "/v1/sales/goals/progress",
+    "write": false,
+    "method": "GET",
+    "paginated": false
+  },
+  {
+    "id": "usage_app_overview_get",
+    "path": "/v1/usage/apps/:app_id/overview",
+    "write": false,
+    "method": "GET",
+    "paginated": false
+  },
+  {
+    "id": "usage_app_versions_get",
+    "path": "/v1/usage/apps/:app_id/versions",
+    "write": false,
+    "method": "GET",
+    "paginated": false
+  },
+  {
+    "id": "usage_app_errors_list",
+    "path": "/v1/usage/apps/:app_id/errors",
+    "write": false,
+    "method": "GET",
+    "paginated": false
+  },
+  {
+    "id": "dashboards_currency_get",
+    "path": "/v1/dashboards/currency",
+    "write": false,
+    "method": "GET",
+    "paginated": false
+  },
+  {
+    "id": "notifications_inbox_list",
+    "path": "/v1/notifications",
+    "write": false,
+    "method": "GET",
+    "paginated": true
+  },
+  {
+    "id": "notifications_inbox_summary_get",
+    "path": "/v1/notifications/summary",
+    "write": false,
+    "method": "GET",
+    "paginated": false
+  },
+  {
+    "id": "notifications_inbox_read",
+    "path": "/v1/notifications/:id/read",
+    "write": true,
+    "method": "POST",
+    "paginated": false
+  },
+  {
+    "id": "notifications_inbox_read_all",
+    "path": "/v1/notifications/read-all",
+    "write": true,
+    "method": "POST",
+    "paginated": false
+  },
+  {
+    "id": "notifications_settings_get",
+    "path": "/v1/notifications/settings",
+    "write": false,
+    "method": "GET",
+    "paginated": false
+  },
+  {
+    "id": "notifications_settings_update",
+    "path": "/v1/notifications/settings",
+    "write": true,
+    "method": "PATCH",
+    "paginated": false
+  }
+]

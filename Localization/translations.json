@@ -1,0 +1,23 @@
+{
+  "As of %@": "Stand: %@",
+  "Automatic": "Automatisch",
+  "Dark": "Dunkel",
+  "Light": "Hell",
+  "Numbers": "Zahlen",
+  "Offline · as of %@": "Offline · Stand: %@",
+  "Reviews": "Reviews",
+  "Search": "Suche",
+  "Someone else changed this at the same time. Reload and try again.": "Jemand anderes hat das gleichzeitig geändert. Lade neu und versuche es noch einmal.",
+  "Something went wrong on your MetriOwl instance. Try again later.": "Auf deiner MetriOwl-Instanz ist etwas schiefgelaufen. Versuche es später noch einmal.",
+  "Support": "Support",
+  "The certificate of your MetriOwl instance couldn't be verified.": "Das Zertifikat deiner MetriOwl-Instanz konnte nicht geprüft werden.",
+  "This device was signed out. Sign in again to continue.": "Dieses Gerät wurde abgemeldet. Melde dich erneut an, um weiterzumachen.",
+  "This item no longer exists or you no longer have access to it.": "Das gibt es nicht mehr, oder du hast keinen Zugriff mehr darauf.",
+  "Today": "Heute",
+  "You don't have permission to do this.": "Dafür fehlt dir die Berechtigung.",
+  "You're offline. Connect to the internet and try again.": "Du bist offline. Verbinde dich mit dem Internet und versuche es noch einmal.",
+  "Your MetriOwl instance can't be reached right now. Try again in a moment.": "Deine MetriOwl-Instanz ist gerade nicht erreichbar. Versuche es gleich noch einmal.",
+  "Your MetriOwl instance is busy. Try again in a minute.": "Deine MetriOwl-Instanz ist gerade ausgelastet. Versuche es in einer Minute noch einmal.",
+  "Your MetriOwl instance rejected this action.": "Deine MetriOwl-Instanz hat diese Aktion abgelehnt.",
+  "just now": "gerade eben"
+}

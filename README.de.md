@@ -21,6 +21,29 @@ Das Verhalten beider Apps ist im Server-Repository festgelegt, nicht hier:
 - Gemeinsame Vertragsdateien (Operationsliste, Push-Testvektoren, Gestaltungsvorgaben): `docs/mobile/` im
   Server-Repository
 
+## Bauen und prüfen
+
+Voraussetzungen: Xcode 26 oder neuer, [XcodeGen](https://github.com/yonaskolb/XcodeGen) (`brew install xcodegen`).
+
+```bash
+make open     # MetriOwl.xcodeproj aus project.yml erzeugen und öffnen
+make check    # was die CI prüft: erzeugte Dateien aktuell, Build, alle Tests auf einem iPhone-Simulator
+```
+
+`make check` legt einen Simulator „MetriOwl Test iPhone“ mit der neuesten iOS-Version an und fährt ihn danach wieder
+herunter.
+
+## Aufbau
+
+| Pfad | Inhalt |
+|---|---|
+| `App/` | App-Ziel: Einstieg, Assets, Info.plist |
+| `Widgets/`, `NotificationService/` | Widget-Erweiterung und Erweiterung für Mitteilungen (entschlüsselt die Mitteilungen) |
+| `Packages/MetriOwlKit/` | `Core` (API-Client, Anmeldung, Schlüsselbund, Cache, Push-Entschlüsselung), `Strings` (Englisch und Deutsch), `DesignSystem`, je ein Modul pro Bereich, `AppShell` |
+| `Contract/` | Kopien des gemeinsamen Vertrags aus dem Server-Repository (`docs/mobile/`): Operationsliste, Testvektoren für Push, Farben, Eule |
+| `Localization/translations.json` | Deutscher Text zu jedem Schlüssel; `scripts/l10n.py` baut daraus den String-Katalog |
+| `scripts/` | Generatoren (`operations.py`, `colors.py`, `l10n.py`) und `test.sh` |
+
 ## Regeln für dieses Repository
 
 - **Keine Geheimnisse im Repository.** Signaturschlüssel, Store-Zugangsdaten, Relay-Schlüssel, API-Tokens und Adressen

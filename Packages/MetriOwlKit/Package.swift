@@ -1,0 +1,58 @@
+// swift-tools-version: 6.2
+
+import PackageDescription
+
+// One local package, one module per layer and area (design.md, decision 3):
+//   Core          API client, sign-in, keychain, push decryption, cache, capabilities. No UI.
+//   Strings       The string catalog (English and German) shared by the app and its extensions.
+//   DesignSystem  Colours, rings, trend lines, the owl, "as of" labels, appearance setting.
+//   Connect, Home, Reviews, Support, Metrics, Search, Settings, Notifications   one module per area.
+//   AppShell      Navigation (tabs, sidebar), launch animation, app lock; ties the areas together.
+let strictSwift: [SwiftSetting] = [
+    .enableUpcomingFeature("ExistentialAny"),
+]
+
+let package = Package(
+    name: "MetriOwlKit",
+    defaultLocalization: "en",
+    platforms: [.iOS(.v26)],
+    products: [
+        .library(name: "Core", targets: ["Core"]),
+        .library(name: "Strings", targets: ["Strings"]),
+        .library(name: "DesignSystem", targets: ["DesignSystem"]),
+        .library(name: "AppShell", targets: ["AppShell"]),
+    ],
+    targets: [
+        .target(name: "Core", dependencies: ["Strings"], swiftSettings: strictSwift),
+        .target(name: "Strings", resources: [.process("Resources")], swiftSettings: strictSwift),
+        .target(
+            name: "DesignSystem",
+            dependencies: ["Core", "Strings"],
+            swiftSettings: strictSwift),
+        .target(name: "Connect", dependencies: ["Core", "Strings", "DesignSystem"], swiftSettings: strictSwift),
+        .target(name: "Home", dependencies: ["Core", "Strings", "DesignSystem"], swiftSettings: strictSwift),
+        .target(name: "Reviews", dependencies: ["Core", "Strings", "DesignSystem"], swiftSettings: strictSwift),
+        .target(name: "Support", dependencies: ["Core", "Strings", "DesignSystem"], swiftSettings: strictSwift),
+        .target(name: "Metrics", dependencies: ["Core", "Strings", "DesignSystem"], swiftSettings: strictSwift),
+        .target(name: "Search", dependencies: ["Core", "Strings", "DesignSystem"], swiftSettings: strictSwift),
+        .target(name: "Notifications", dependencies: ["Core", "Strings", "DesignSystem"], swiftSettings: strictSwift),
+        .target(
+            name: "Settings",
+            dependencies: ["Core", "Strings", "DesignSystem", "Notifications"],
+            swiftSettings: strictSwift),
+        .target(
+            name: "AppShell",
+            dependencies: [
+                "Core", "Strings", "DesignSystem", "Connect", "Home", "Reviews", "Support", "Metrics", "Search",
+                "Settings", "Notifications",
+            ],
+            swiftSettings: strictSwift),
+        .testTarget(
+            name: "CoreTests",
+            dependencies: ["Core"],
+            swiftSettings: strictSwift),
+        .testTarget(name: "StringsTests", dependencies: ["Strings"], swiftSettings: strictSwift),
+        .testTarget(name: "DesignSystemTests", dependencies: ["DesignSystem"], swiftSettings: strictSwift),
+        .testTarget(name: "AppShellTests", dependencies: ["AppShell"], swiftSettings: strictSwift),
+    ]
+)
