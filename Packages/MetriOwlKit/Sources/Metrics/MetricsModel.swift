@@ -251,14 +251,15 @@ public final class MetricsModel {
                     query: ["period": period, "app_id": plan.appFilter ? plan.appID : nil, "locale": language]))
         }
         async let distribution: RatingDistribution? = when(plan.ratings && plan.distribution) {
-            await distribution(client: client, appIDs: plan.appID.map { [$0] } ?? plan.appIDs, period: period, errors: errors)
+            await Self.distribution(
+                client: client, appIDs: plan.appID.map { [$0] } ?? plan.appIDs, period: period, errors: errors)
         }
         async let releases: ReleasesAnswer? = when(plan.anomalies) { await get(APIRequest(.intelligenceReleasesGet)) }
         async let anomalies: [ReviewAnomaly]? = when(plan.anomalies) {
             await get(APIRequest(.intelligenceAnomalyList, query: ["state": "open", "appId": plan.appID, "locale": language]))
         }
         async let usage: UsageBlock? = when(plan.usage) {
-            await usage(client: client, appID: plan.appID, appIDs: plan.appIDs, range: range, errors: errors)
+            await Self.usage(client: client, appID: plan.appID, appIDs: plan.appIDs, range: range, errors: errors)
         }
 
         var value = MetricsSnapshot()
