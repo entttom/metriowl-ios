@@ -38,6 +38,17 @@ public enum Format {
     /// `2026-11-25` as a short date.
     public static func day(_ isoDay: String?) -> String? {
         guard let isoDay, let date = try? Date(isoDay + "T12:00:00Z", strategy: .iso8601) else { return nil }
-        return date.formatted(.dateTime.day().month(.abbreviated).locale(locale))
+        return reportDay(date)
+    }
+
+    static var reportCalendar: Calendar {
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = .gmt
+        return calendar
+    }
+
+    /// The report day identifies a calendar date, not the viewer's local time of day.
+    static func reportDay(_ date: Date) -> String {
+        date.formatted(Date.FormatStyle(calendar: reportCalendar, timeZone: .gmt).day().month(.abbreviated).locale(locale))
     }
 }

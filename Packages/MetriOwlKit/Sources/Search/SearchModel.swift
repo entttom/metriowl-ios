@@ -17,17 +17,24 @@ public enum SearchDestination: Hashable, Sendable {
 @MainActor
 @Observable
 public final class SearchModel {
-    public var text = ""
+    public var text = "" {
+        didSet {
+            if oldValue != text { reset() }
+        }
+    }
     public private(set) var reviews: [ReviewItem] = []
     public private(set) var conversations: [SupportConversation] = []
     public private(set) var apps: [AppChoice] = []
     public private(set) var isSearching = false
     public private(set) var isOffline = false
+    public private(set) var searchFailed = false
     /// The text the shown results belong to.
     public private(set) var searched: String?
 
     private(set) var context: AccountContext
     private var allApps: [AppChoice] = []
+    private var appsLoadedAt: Date?
+    private var searchID = UUID()
 
     /// Shorter texts are not sent (the instance needs two characters for conversations, too).
     public static let minimumLength = 2
@@ -37,7 +44,18 @@ public final class SearchModel {
         allApps = context.cache.read([AppChoice].self, account: context.account.id, key: "apps")?.value ?? []
     }
 
-    public func update(context: AccountContext) { self.context = context }
+    public func update(context: AccountContext) {
+        let supportBefore = searchesConversations
+        let accountBefore = self.context.account.id
+        if self.context.permissions != context.permissions || accountBefore != context.account.id { appsLoadedAt = nil }
+        self.context = context
+        if accountBefore != context.account.id {
+            allApps = context.cache.read([AppChoice].self, account: context.account.id, key: "apps")?.value ?? []
+            reset()
+        } else if supportBefore != searchesConversations {
+            reset()
+        }
+    }
 
     /// Conversations only where the instance can search them and the person may read support (spec "Instanz ohne
     /// Support-Suche": no empty group).
@@ -46,40 +64,57 @@ public final class SearchModel {
     public var hasResults: Bool { !reviews.isEmpty || !conversations.isEmpty || !apps.isEmpty }
 
     /// Searched, nothing found (spec "Nichts gefunden").
-    public var foundNothing: Bool { searched != nil && !hasResults && !isSearching && !isOffline }
+    public var foundNothing: Bool { searched != nil && !hasResults && !isSearching && !isOffline && !searchFailed }
+
+    private func reset() {
+        searchID = UUID()
+        reviews = []
+        conversations = []
+        apps = []
+        searched = nil
+        isOffline = false
+        searchFailed = false
+        isSearching = false
+    }
 
     public func search(_ raw: String) async {
+        reset()
+        let id = searchID
         let query = raw.trimmingCharacters(in: .whitespacesAndNewlines)
-        guard query.count >= Self.minimumLength else {
-            reviews = []
-            conversations = []
-            apps = []
-            searched = nil
-            isOffline = false
-            return
-        }
+        guard query.count >= Self.minimumLength, !Task.isCancelled else { return }
         isSearching = true
-        defer { isSearching = false }
+        defer { if searchID == id { isSearching = false } }
         let client = context.client
         let withConversations = searchesConversations
         async let foundReviews = Self.reviews(client: client, query: query)
         async let foundConversations = withConversations ? Self.conversations(client: client, query: query) : .success([])
-        await loadAppsIfNeeded()
-        let matchingApps = Self.apps(allApps, matching: query)
-        let (reviewResult, conversationResult) = await (foundReviews, foundConversations)
-        // A newer text was typed meanwhile: its search shows its own results.
-        guard query == text.trimmingCharacters(in: .whitespacesAndNewlines) || text.isEmpty else { return }
+        // Avoid reloading every page on each letter, while still refreshing stale app names/access.
+        let cachedApps = appsLoadedAt.map { Date.now.timeIntervalSince($0) < 60 } == true ? allApps : nil
+        async let foundApps = Self.loadApps(client: client, cached: cachedApps)
+        let (reviewResult, conversationResult, appResult) = await (foundReviews, foundConversations, foundApps)
+        // A cancellation or a newer input (including clearing the search) invalidates all of these answers.
+        guard searchID == id, !Task.isCancelled else { return }
         switch (reviewResult, conversationResult) {
         case (.failure(APIError.sessionEnded), _), (_, .failure(APIError.sessionEnded)):
             await context.endSession()
             return
         default: break
         }
-        let failures: [any Error] = [reviewResult.failure, conversationResult.failure].compactMap { $0 }
+        if case .failure(APIError.sessionEnded) = appResult {
+            await context.endSession()
+            return
+        }
+        if case .success(let choices) = appResult, cachedApps == nil {
+            allApps = choices
+            appsLoadedAt = .now
+            context.cache.write(choices, account: context.account.id, key: "apps")
+        }
+        let failures: [any Error] = [reviewResult.failure, conversationResult.failure, appResult.failure].compactMap { $0 }
         isOffline = failures.contains(where: Self.isOffline)
+        searchFailed = failures.contains { !Self.isOffline($0) }
         reviews = (try? reviewResult.get()) ?? []
         conversations = (try? conversationResult.get()) ?? []
-        apps = matchingApps
+        apps = Self.apps(allApps, matching: query)
         searched = query
     }
 
@@ -94,12 +129,10 @@ public final class SearchModel {
         }
     }
 
-    func loadAppsIfNeeded() async {
-        guard allApps.isEmpty,
-            let page: Page<AppChoice> = try? await context.client.page(APIRequest(.appsAppList, query: ["limit": "100"]))
-        else { return }
-        allApps = page.data
-        context.cache.write(page.data, account: context.account.id, key: "apps")
+    nonisolated static func loadApps(client: APIClient, cached: [AppChoice]?) async -> Result<[AppChoice], any Error> {
+        if let cached { return .success(cached) }
+        do { return .success(try await client.appChoices()) }
+        catch { return .failure(error) }
     }
 
     nonisolated static func reviews(client: APIClient, query: String) async -> Result<[ReviewItem], any Error> {

@@ -4646,6 +4646,23 @@
         }
       }
     },
+    "Search could not be completed.": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Suche konnte nicht abgeschlossen werden."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Search could not be completed."
+          }
+        }
+      }
+    },
     "Search needs a connection to your instance.": {
       "extractionState": "manual",
       "localizations": {
@@ -4676,6 +4693,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "Search reviews"
+          }
+        }
+      }
+    },
+    "Searching…": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Suche läuft…"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Searching…"
           }
         }
       }
@@ -5050,6 +5084,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "Snoozed until tomorrow"
+          }
+        }
+      }
+    },
+    "Some search results could not be loaded.": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Einige Suchergebnisse konnten nicht geladen werden."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Some search results could not be loaded."
           }
         }
       }

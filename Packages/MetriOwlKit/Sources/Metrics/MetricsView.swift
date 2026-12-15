@@ -11,6 +11,11 @@ public struct MetricsView: View {
     let openReviews: (_ rating: Int, _ appID: String?) -> Void
     @State private var salesMetric: SalesMetric = .proceeds
 
+    private struct RefreshKey: Equatable {
+        let foreground: Int
+        let financialAccess: Bool
+    }
+
     public init(model: MetricsModel, reloadTrigger: Int, openReviews: @escaping (Int, String?) -> Void) {
         self.model = model
         self.reloadTrigger = reloadTrigger
@@ -67,7 +72,7 @@ public struct MetricsView: View {
             }
         }
         .refreshable { await model.load() }
-        .task(id: reloadTrigger) { await model.load() }
+        .task(id: RefreshKey(foreground: reloadTrigger, financialAccess: model.mayShowAmounts)) { await model.load() }
         .onChange(of: model.mayShowAmounts) {
             if !model.salesMetrics.contains(salesMetric) { salesMetric = .unitsSold }
         }
@@ -106,6 +111,7 @@ struct FigureHeader: View {
     let title: String
     let figure: KeyFigure?
     let caption: String?
+    @Environment(\.dynamicTypeSize) private var typeSize
 
     var body: some View {
         VStack(alignment: .leading, spacing: 4) {
@@ -113,7 +119,10 @@ struct FigureHeader: View {
                 .font(.subheadline.weight(.semibold))
                 .foregroundStyle(Palette.muted)
             if let figure {
-                HStack(alignment: .firstTextBaseline, spacing: 8) {
+                let layout = typeSize.isAccessibilitySize
+                    ? AnyLayout(VStackLayout(alignment: .leading, spacing: 4))
+                    : AnyLayout(HStackLayout(alignment: .firstTextBaseline, spacing: 8))
+                layout {
                     Text(figure.value)
                         .font(.title.weight(.semibold).monospacedDigit())
                     if let change = figure.change {
