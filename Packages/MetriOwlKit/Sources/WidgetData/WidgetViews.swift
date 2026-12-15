@@ -10,12 +10,21 @@ import WidgetKit
 public struct MetriOwlWidgetView: View {
     let kind: WidgetKind
     let snapshot: WidgetSnapshot
-    @Environment(\.widgetFamily) private var family
+    /// Set only by the reference images, which render outside WidgetKit (where the family can't be set).
+    let fixedFamily: WidgetFamily?
+    @Environment(\.widgetFamily) private var systemFamily
 
     public init(kind: WidgetKind, snapshot: WidgetSnapshot) {
+        self.init(kind: kind, snapshot: snapshot, family: nil)
+    }
+
+    init(kind: WidgetKind, snapshot: WidgetSnapshot, family: WidgetFamily?) {
         self.kind = kind
         self.snapshot = snapshot
+        self.fixedFamily = family
     }
+
+    var family: WidgetFamily { fixedFamily ?? systemFamily }
 
     var figures: WidgetFigures { WidgetFigures(snapshot) }
 
@@ -227,12 +236,12 @@ struct RatingWidget: View {
                 .widgetAccentable()
                 .accessibilityElement(children: .ignore)
                 .accessibilityLabel(L("Average rating %@ of 5", figures.ratingText ?? "–"))
-                HStack {
+                // Change and stand one above the other: side by side the stand gets cut off.
+                VStack(alignment: .leading, spacing: 0) {
                     if let change = Format.signed(figures.ratingChange) {
                         Text(change).font(.caption.weight(.semibold))
                             .foregroundStyle((figures.ratingChange ?? 0) >= 0 ? Palette.success : Palette.danger)
                     }
-                    Spacer(minLength: 0)
                     StandLabel(figures: figures)
                 }
             }
@@ -257,10 +266,15 @@ struct OpenWidget: View {
             }
         default:
             VStack(alignment: .leading, spacing: 6) {
-                HStack {
+                if family == .systemMedium {
+                    HStack(spacing: 8) {
+                        WidgetHeader(title: L("Open"), app: figures.snapshot.appName)
+                        Spacer(minLength: 0)
+                        StandLabel(figures: figures)
+                    }
+                } else {
+                    // A small widget has no room for both in one line.
                     WidgetHeader(title: L("Open"), app: figures.snapshot.appName)
-                    Spacer(minLength: 0)
-                    StandLabel(figures: figures)
                 }
                 if figures.allDone {
                     Spacer(minLength: 0)
@@ -275,6 +289,10 @@ struct OpenWidget: View {
                     }
                 } else {
                     counts
+                }
+                if family != .systemMedium {
+                    Spacer(minLength: 0)
+                    StandLabel(figures: figures)
                 }
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)

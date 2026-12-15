@@ -267,6 +267,13 @@ enum WidgetFixtures {
         #expect(stand.contains("09:30") || stand.contains("9:30"))
     }
 
+    /// An older stand names day and month but no year, so it fits the corner of a small widget.
+    @Test func olderStandLeavesOutTheYear() throws {
+        let stand = try #require(WidgetFigures(.preview).stand(locale: Locale(identifier: "de_DE")))
+        #expect(stand.contains("14"))
+        #expect(!stand.contains("2026"))
+    }
+
     @Test func shortcutAnswerProtectsAmounts() throws {
         let withAmount = try figures().snapshot
         #expect(YesterdayEarningsIntent.answer(withAmount).contains("155"))

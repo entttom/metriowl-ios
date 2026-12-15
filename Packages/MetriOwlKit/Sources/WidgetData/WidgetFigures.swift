@@ -136,8 +136,8 @@ public struct WidgetFigures: Equatable, Sendable {
         var style = Date.FormatStyle(date: .omitted, time: .shortened)
         style.locale = locale
         if !Calendar.current.isDateInToday(fetchedAt) {
-            style = Date.FormatStyle(date: .abbreviated, time: .shortened)
-            style.locale = locale
+            // Day and month without the year: the corner of a small widget has room for little more.
+            style = Date.FormatStyle(locale: locale).day().month(.abbreviated).hour().minute()
         }
         return L("As of %@", fetchedAt.formatted(style))
     }
