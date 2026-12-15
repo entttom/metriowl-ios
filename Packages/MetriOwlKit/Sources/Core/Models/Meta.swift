@@ -18,6 +18,12 @@ public struct Meta: Codable, Equatable, Sendable {
         public var formats: [String]
         public var maxBytes: Int
         public var maxImagesPerReply: Int
+
+        public init(formats: [String], maxBytes: Int, maxImagesPerReply: Int) {
+            self.formats = formats
+            self.maxBytes = maxBytes
+            self.maxImagesPerReply = maxImagesPerReply
+        }
     }
 
     public init(

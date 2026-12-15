@@ -1,0 +1,20 @@
+{
+  "synthetic": true,
+  "operation": "support_translate",
+  "request": {
+    "method": "POST",
+    "path": "/api/v1/support/conversations/c1/translate",
+    "query": {},
+    "body": {
+      "text": "…",
+      "target": "de"
+    }
+  },
+  "status": 200,
+  "response": {
+    "data": {
+      "text": "Seit dem Update funktioniert die Synchronisierung nicht mehr.",
+      "target": "de"
+    }
+  }
+}

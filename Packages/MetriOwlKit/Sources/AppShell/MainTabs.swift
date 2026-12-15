@@ -4,6 +4,7 @@ import Home
 import Reviews
 import Settings
 import Strings
+import Support
 import SwiftUI
 
 /// The four areas in this order plus search as its own tab at the edge (design.md, decision 5). On the iPad the
@@ -22,6 +23,8 @@ struct MainTabs: View {
     @State private var home: HomeModel
     @State private var queue: QueueModel
     @State private var reviewsPath: [ReviewsRoute] = []
+    @State private var inbox: InboxModel
+    @State private var supportPath: [SupportRoute] = []
 
     init(context: AccountContext, model: AppModel, appearance: Binding<Appearance>) {
         self.context = context
@@ -29,6 +32,7 @@ struct MainTabs: View {
         self._appearance = appearance
         self._home = State(initialValue: HomeModel(context: context))
         self._queue = State(initialValue: QueueModel(context: context))
+        self._inbox = State(initialValue: InboxModel(context: context))
     }
 
     var body: some View {
@@ -46,8 +50,9 @@ struct MainTabs: View {
             }
             .accessibilityIdentifier("tab.reviews")
             Tab(L("Support"), systemImage: "bubble.left.and.bubble.right", value: AppTab.support) {
-                NavigationStack { placeholder(L("Support")) }
+                SupportRoot(inbox: inbox, path: $supportPath, reloadTrigger: model.foregroundCount)
             }
+            .badge(inbox.badge)
             .accessibilityIdentifier("tab.support")
             Tab(L("Numbers"), systemImage: "chart.xyaxis.line", value: AppTab.numbers) {
                 NavigationStack { placeholder(L("Numbers")) }
@@ -60,6 +65,7 @@ struct MainTabs: View {
         .tabViewStyle(.sidebarAdaptable)
         .onChange(of: context.permissions) { updateContext() }
         .onChange(of: context.meta) { updateContext() }
+        .task(id: model.foregroundCount) { await inbox.refreshBadge() }
         .sheet(isPresented: $showsAccount) {
             AccountSettingsView(
                 context: context,
@@ -96,7 +102,18 @@ struct MainTabs: View {
         case .approvals:
             reviewsPath = [.approvals]
             selection = .reviews
-        case .conversation, .unreadConversations: selection = .support
+        case .conversation(let id):
+            supportPath = [.conversation(id)]
+            selection = .support
+        case .unreadConversations:
+            supportPath = []
+            if inbox.tracksUnread {
+                var filter = InboxFilter()
+                filter.unreadOnly = true
+                filter.appID = inbox.filter.appID
+                Task { await inbox.apply(filter) }
+            }
+            selection = .support
         case .ratings, .sales: selection = .numbers
         case .notifications: showsNotifications = true
         }
@@ -105,6 +122,7 @@ struct MainTabs: View {
     private func updateContext() {
         home.update(context: context)
         queue.update(context: context)
+        inbox.update(context: context)
     }
 
     private func placeholder(_ title: String) -> some View {

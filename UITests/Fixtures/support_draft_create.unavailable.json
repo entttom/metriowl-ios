@@ -1,0 +1,16 @@
+{
+  "synthetic": true,
+  "operation": "support_draft_create",
+  "request": {
+    "method": "POST",
+    "path": "/api/v1/support/conversations/c1/draft",
+    "query": {},
+    "body": null
+  },
+  "status": 409,
+  "response": {
+    "error": "ai_unavailable",
+    "detail": "AI is not set up for this workspace.",
+    "reason": "not_configured"
+  }
+}

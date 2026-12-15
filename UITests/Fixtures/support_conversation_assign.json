@@ -1,0 +1,44 @@
+{
+  "synthetic": true,
+  "operation": "support_conversation_assign",
+  "request": {
+    "method": "PUT",
+    "path": "/api/v1/support/conversations/c1/assignee",
+    "query": {},
+    "body": {
+      "assignee_id": "2ee3c313-b699-4535-a0a8-0f6bf5afca88"
+    }
+  },
+  "status": 200,
+  "response": {
+    "data": {
+      "id": "c1",
+      "appId": "a1",
+      "appName": "Pulse Fitness",
+      "category": "problem",
+      "subject": "Sync stopped",
+      "status": "open",
+      "assigneeId": "2ee3c313-b699-4535-a0a8-0f6bf5afca88",
+      "rating": null,
+      "knownIssueId": null,
+      "closeMessageOnResolve": false,
+      "lastMessageAt": "2026-12-15T08:00:00Z",
+      "lastTeamMessageAt": null,
+      "userReadAt": null,
+      "createdAt": "2026-12-14T19:00:00Z",
+      "updatedAt": "2026-12-15T08:00:00Z",
+      "unread": false,
+      "installation": {
+        "id": "i1",
+        "installationId": "8F0A2C",
+        "appId": "a1",
+        "platform": "ios",
+        "locale": "de-AT",
+        "blocked": false,
+        "blockedAt": null,
+        "lastSeenAt": "2026-12-15T08:01:00Z",
+        "createdAt": "2026-11-02T10:00:00Z"
+      }
+    }
+  }
+}

@@ -170,4 +170,5 @@ schemes:
         - package: MetriOwlKit/AppShellTests
         - package: MetriOwlKit/HomeTests
         - package: MetriOwlKit/ReviewsTests
+        - package: MetriOwlKit/SupportTests
         - name: MetriOwlUITests

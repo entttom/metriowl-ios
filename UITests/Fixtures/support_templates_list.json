@@ -1,0 +1,22 @@
+{
+  "synthetic": true,
+  "operation": "support_templates_list",
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/support/templates",
+    "query": {
+      "app_id": "a1"
+    },
+    "body": null
+  },
+  "status": 200,
+  "response": {
+    "data": [
+      {
+        "id": "t1",
+        "name": "Update hint",
+        "body": "Please update to the newest version and try again."
+      }
+    ]
+  }
+}

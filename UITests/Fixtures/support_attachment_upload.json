@@ -1,0 +1,19 @@
+{
+  "synthetic": true,
+  "operation": "support_attachment_upload",
+  "request": {
+    "method": "POST",
+    "path": "/api/v1/support/attachments",
+    "query": {},
+    "body": null
+  },
+  "status": 201,
+  "response": {
+    "data": {
+      "id": "up1",
+      "contentType": "image/jpeg",
+      "size": 120000,
+      "expiresAt": "2026-12-15T09:05:00Z"
+    }
+  }
+}

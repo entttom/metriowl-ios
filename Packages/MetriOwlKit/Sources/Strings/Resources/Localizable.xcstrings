@@ -168,6 +168,23 @@
         }
       }
     },
+    "AI is not set up for this workspace.": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "KI ist in diesem Arbeitsbereich nicht eingerichtet."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AI is not set up for this workspace."
+          }
+        }
+      }
+    },
     "Account": {
       "extractionState": "manual",
       "localizations": {
@@ -372,6 +389,23 @@
         }
       }
     },
+    "All conversations": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alle Konversationen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "All conversations"
+          }
+        }
+      }
+    },
     "All data of this account will be deleted from this device.": {
       "extractionState": "manual",
       "localizations": {
@@ -491,6 +525,23 @@
         }
       }
     },
+    "Any category": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alle Kategorien"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Any category"
+          }
+        }
+      }
+    },
     "Any label": {
       "extractionState": "manual",
       "localizations": {
@@ -521,6 +572,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "Any language"
+          }
+        }
+      }
+    },
+    "Any platform": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alle Plattformen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Any platform"
           }
         }
       }
@@ -729,6 +797,23 @@
         }
       }
     },
+    "Assigned to %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zugewiesen an %@"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Assigned to %@"
+          }
+        }
+      }
+    },
     "Assigned to %@. You can read this review but not change it.": {
       "extractionState": "manual",
       "localizations": {
@@ -793,6 +878,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "Assignment removed"
+          }
+        }
+      }
+    },
+    "Attach image": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bild anhängen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Attach image"
           }
         }
       }
@@ -899,6 +1001,23 @@
         }
       }
     },
+    "Block, delete and announcements are in the web.": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sperren, Löschen und Ankündigungen gibt es im Web."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Block, delete and announcements are in the web."
+          }
+        }
+      }
+    },
     "Blocked": {
       "extractionState": "manual",
       "localizations": {
@@ -916,6 +1035,40 @@
         }
       }
     },
+    "Bug": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fehler"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bug"
+          }
+        }
+      }
+    },
+    "Camera": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kamera"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Camera"
+          }
+        }
+      }
+    },
     "Cancel": {
       "extractionState": "manual",
       "localizations": {
@@ -929,6 +1082,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "Cancel"
+          }
+        }
+      }
+    },
+    "Category": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kategorie"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Category"
           }
         }
       }
@@ -1052,6 +1222,23 @@
         }
       }
     },
+    "Conversation": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Konversation"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conversation"
+          }
+        }
+      }
+    },
     "Couldn't do that": {
       "extractionState": "manual",
       "localizations": {
@@ -1082,6 +1269,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "Couldn't load Today"
+          }
+        }
+      }
+    },
+    "Couldn't load conversations": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Konversationen konnten nicht geladen werden"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't load conversations"
           }
         }
       }
@@ -1133,6 +1337,40 @@
           "stringUnit": {
             "state": "translated",
             "value": "Demo"
+          }
+        }
+      }
+    },
+    "Device": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gerät"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Device"
+          }
+        }
+      }
+    },
+    "Diagnostics": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Diagnose"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Diagnostics"
           }
         }
       }
@@ -1222,6 +1460,23 @@
         }
       }
     },
+    "Earlier messages": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Frühere Nachrichten"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Earlier messages"
+          }
+        }
+      }
+    },
     "Earnings on %@": {
       "extractionState": "manual",
       "localizations": {
@@ -1307,6 +1562,40 @@
         }
       }
     },
+    "Error": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fehler"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Error"
+          }
+        }
+      }
+    },
+    "Errors": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fehler"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Errors"
+          }
+        }
+      }
+    },
     "Filter": {
       "extractionState": "manual",
       "localizations": {
@@ -1358,6 +1647,23 @@
         }
       }
     },
+    "Idea": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Idee"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Idea"
+          }
+        }
+      }
+    },
     "Ignore": {
       "extractionState": "manual",
       "localizations": {
@@ -1388,6 +1694,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ignored"
+          }
+        }
+      }
+    },
+    "Image": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bild"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Image"
           }
         }
       }
@@ -1426,6 +1749,23 @@
         }
       }
     },
+    "In-app support is not set up": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In-App-Support ist nicht eingerichtet"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In-app support is not set up"
+          }
+        }
+      }
+    },
     "Instance": {
       "extractionState": "manual",
       "localizations": {
@@ -1460,6 +1800,40 @@
         }
       }
     },
+    "Internal note": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Interne Notiz"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Internal note"
+          }
+        }
+      }
+    },
+    "Internal note added.": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Interne Notiz angelegt."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Internal note added."
+          }
+        }
+      }
+    },
     "Internal notes": {
       "extractionState": "manual",
       "localizations": {
@@ -1473,6 +1847,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "Internal notes"
+          }
+        }
+      }
+    },
+    "It may have been deleted in the web.": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sie wurde vielleicht im Web gelöscht."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "It may have been deleted in the web."
           }
         }
       }
@@ -1562,6 +1953,23 @@
         }
       }
     },
+    "Last events": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Letzte Ereignisse"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Last events"
+          }
+        }
+      }
+    },
     "Light": {
       "extractionState": "manual",
       "localizations": {
@@ -1596,6 +2004,40 @@
         }
       }
     },
+    "Mark as resolved": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Als gelöst markieren"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mark as resolved"
+          }
+        }
+      }
+    },
+    "Mark as waiting for user": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Auf Nutzer warten"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mark as waiting for user"
+          }
+        }
+      }
+    },
     "Marked as done": {
       "extractionState": "manual",
       "localizations": {
@@ -1609,6 +2051,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "Marked as done"
+          }
+        }
+      }
+    },
+    "Message": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nachricht"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Message"
           }
         }
       }
@@ -1698,6 +2157,23 @@
         }
       }
     },
+    "No access to the camera": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kein Zugriff auf die Kamera"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No access to the camera"
+          }
+        }
+      }
+    },
     "No answer is waiting for your approval.": {
       "extractionState": "manual",
       "localizations": {
@@ -1728,6 +2204,74 @@
           "stringUnit": {
             "state": "translated",
             "value": "No connection"
+          }
+        }
+      }
+    },
+    "No conversations": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keine Konversationen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No conversations"
+          }
+        }
+      }
+    },
+    "No errors reported.": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keine Fehler gemeldet."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No errors reported."
+          }
+        }
+      }
+    },
+    "No events in this session.": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keine Ereignisse in dieser Sitzung."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No events in this session."
+          }
+        }
+      }
+    },
+    "No matching conversations": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keine passenden Konversationen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No matching conversations"
           }
         }
       }
@@ -1868,6 +2412,23 @@
         }
       }
     },
+    "Nothing is waiting here.": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hier wartet nichts."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nothing is waiting here."
+          }
+        }
+      }
+    },
     "Nothing to approve": {
       "extractionState": "manual",
       "localizations": {
@@ -1953,6 +2514,23 @@
         }
       }
     },
+    "Only your team sees notes. The user gets nothing.": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Notizen sieht nur dein Team. Der Nutzer erhält nichts."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Only your team sees notes. The user gets nothing."
+          }
+        }
+      }
+    },
     "Open": {
       "extractionState": "manual",
       "localizations": {
@@ -1970,6 +2548,23 @@
         }
       }
     },
+    "Open Settings": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Einstellungen öffnen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open Settings"
+          }
+        }
+      }
+    },
     "Open in the web": {
       "extractionState": "manual",
       "localizations": {
@@ -1983,6 +2578,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "Open in the web"
+          }
+        }
+      }
+    },
+    "Other": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Andere"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Other"
           }
         }
       }
@@ -2038,6 +2650,40 @@
         }
       }
     },
+    "Photo library": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mediathek"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Photo library"
+          }
+        }
+      }
+    },
+    "Platform": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plattform"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Platform"
+          }
+        }
+      }
+    },
     "Priority": {
       "extractionState": "manual",
       "localizations": {
@@ -2085,6 +2731,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "Priority raised automatically"
+          }
+        }
+      }
+    },
+    "Problem": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Problem"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Problem"
           }
         }
       }
@@ -2259,6 +2922,23 @@
         }
       }
     },
+    "Question": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Frage"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Question"
+          }
+        }
+      }
+    },
     "Rating": {
       "extractionState": "manual",
       "localizations": {
@@ -2310,6 +2990,40 @@
         }
       }
     },
+    "Remove assignment": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zuweisung aufheben"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remove assignment"
+          }
+        }
+      }
+    },
+    "Remove image": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bild entfernen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remove image"
+          }
+        }
+      }
+    },
     "Reopen": {
       "extractionState": "manual",
       "localizations": {
@@ -2344,6 +3058,57 @@
         }
       }
     },
+    "Reply": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Antwort"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reply"
+          }
+        }
+      }
+    },
+    "Reply aids": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Antworthilfen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reply aids"
+          }
+        }
+      }
+    },
+    "Reply to the user": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Antwort an den Nutzer"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reply to the user"
+          }
+        }
+      }
+    },
     "Require unlock": {
       "extractionState": "manual",
       "localizations": {
@@ -2357,6 +3122,40 @@
           "stringUnit": {
             "state": "translated",
             "value": "Require unlock"
+          }
+        }
+      }
+    },
+    "Resolve": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lösen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Resolve"
+          }
+        }
+      }
+    },
+    "Resolved": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gelöst"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Resolved"
           }
         }
       }
@@ -2531,6 +3330,23 @@
         }
       }
     },
+    "Search conversations": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Konversationen durchsuchen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Search conversations"
+          }
+        }
+      }
+    },
     "Search reviews": {
       "extractionState": "manual",
       "localizations": {
@@ -2565,6 +3381,57 @@
         }
       }
     },
+    "Send": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Senden"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Send"
+          }
+        }
+      }
+    },
+    "Sent and resolved.": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gesendet und gelöst."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sent and resolved."
+          }
+        }
+      }
+    },
+    "Sent. The conversation is waiting for the user.": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gesendet. Die Konversation wartet auf den Nutzer."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sent. The conversation is waiting for the user."
+          }
+        }
+      }
+    },
     "Sent. The store is still processing the answer.": {
       "extractionState": "manual",
       "localizations": {
@@ -2595,6 +3462,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "Set a device passcode in Settings to use the app lock."
+          }
+        }
+      }
+    },
+    "Set up in the web": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Im Web einrichten"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Set up in the web"
           }
         }
       }
@@ -3007,6 +3891,23 @@
         }
       }
     },
+    "System": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "System"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "System"
+          }
+        }
+      }
+    },
     "Template": {
       "extractionState": "manual",
       "localizations": {
@@ -3075,6 +3976,23 @@
         }
       }
     },
+    "The user did not agree to send diagnostics. Only platform and version are known.": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Der Nutzer hat der Diagnose nicht zugestimmt. Bekannt sind nur Plattform und Version."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The user did not agree to send diagnostics. Only platform and version are known."
+          }
+        }
+      }
+    },
     "This address can't be reached. Check it and try again.": {
       "extractionState": "manual",
       "localizations": {
@@ -3109,6 +4027,23 @@
         }
       }
     },
+    "This conversation no longer exists": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Diese Konversation gibt es nicht mehr"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This conversation no longer exists"
+          }
+        }
+      }
+    },
     "This device was signed out. Sign in again to continue.": {
       "extractionState": "manual",
       "localizations": {
@@ -3122,6 +4057,40 @@
           "stringUnit": {
             "state": "translated",
             "value": "This device was signed out. Sign in again to continue."
+          }
+        }
+      }
+    },
+    "This file is not an image the app can attach.": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Diese Datei ist kein Bild, das die App anhängen kann."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This file is not an image the app can attach."
+          }
+        }
+      }
+    },
+    "This image stays too large even when reduced.": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dieses Bild bleibt auch verkleinert zu groß."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This image stays too large even when reduced."
           }
         }
       }
@@ -3228,6 +4197,23 @@
         }
       }
     },
+    "To take a photo for a reply, allow MetriOwl to use the camera in the Settings app.": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Um ein Foto für eine Antwort aufzunehmen, erlaube MetriOwl in der Einstellungen-App den Zugriff auf die Kamera."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "To take a photo for a reply, allow MetriOwl to use the camera in the Settings app."
+          }
+        }
+      }
+    },
     "Today": {
       "extractionState": "manual",
       "localizations": {
@@ -3292,6 +4278,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "Translate"
+          }
+        }
+      }
+    },
+    "Translate for the user": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Für den Nutzer übersetzen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Translate for the user"
           }
         }
       }
@@ -3432,6 +4435,23 @@
         }
       }
     },
+    "Unread": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ungelesen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unread"
+          }
+        }
+      }
+    },
     "Unread conversations": {
       "extractionState": "manual",
       "localizations": {
@@ -3466,6 +4486,23 @@
         }
       }
     },
+    "Usage of this installation in the web": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nutzung dieser Installation im Web"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Usage of this installation in the web"
+          }
+        }
+      }
+    },
     "Use Passcode": {
       "extractionState": "manual",
       "localizations": {
@@ -3483,6 +4520,23 @@
         }
       }
     },
+    "Use again": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wieder verwenden"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Use again"
+          }
+        }
+      }
+    },
     "Use another address": {
       "extractionState": "manual",
       "localizations": {
@@ -3496,6 +4550,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "Use another address"
+          }
+        }
+      }
+    },
+    "Version": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Version"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Version"
           }
         }
       }
@@ -3551,6 +4622,23 @@
         }
       }
     },
+    "Waiting for user": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wartet auf Nutzer"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Waiting for user"
+          }
+        }
+      }
+    },
     "Warning": {
       "extractionState": "manual",
       "localizations": {
@@ -3564,6 +4652,40 @@
           "stringUnit": {
             "state": "translated",
             "value": "Warning"
+          }
+        }
+      }
+    },
+    "Web": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Web"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Web"
+          }
+        }
+      }
+    },
+    "With in-app support, people write to you from inside your app, and you answer here. Set it up in the web.": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mit In-App-Support schreiben dir Menschen direkt aus deiner App, und du antwortest hier. Eingerichtet wird er im Web."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "With in-app support, people write to you from inside your app, and you answer here. Set it up in the web."
           }
         }
       }
@@ -3602,6 +4724,23 @@
         }
       }
     },
+    "Write": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Schreiben"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Write"
+          }
+        }
+      }
+    },
     "Write an answer…": {
       "extractionState": "manual",
       "localizations": {
@@ -3615,6 +4754,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "Write an answer…"
+          }
+        }
+      }
+    },
+    "You": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Du"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You"
           }
         }
       }
@@ -3768,6 +4924,40 @@
           "stringUnit": {
             "state": "translated",
             "value": "Your answer"
+          }
+        }
+      }
+    },
+    "Your instance accepts no image format the app can send.": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deine Instanz nimmt kein Bildformat an, das die App senden kann."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your instance accepts no image format the app can send."
+          }
+        }
+      }
+    },
+    "Your text": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dein Text"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your text"
           }
         }
       }

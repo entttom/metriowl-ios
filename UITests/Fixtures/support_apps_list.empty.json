@@ -1,0 +1,14 @@
+{
+  "synthetic": true,
+  "operation": "support_apps_list",
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/support/apps",
+    "query": {},
+    "body": null
+  },
+  "status": 200,
+  "response": {
+    "data": []
+  }
+}

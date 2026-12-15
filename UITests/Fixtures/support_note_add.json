@@ -1,0 +1,26 @@
+{
+  "synthetic": true,
+  "operation": "support_note_add",
+  "request": {
+    "method": "POST",
+    "path": "/api/v1/support/conversations/c1/notes",
+    "query": {},
+    "body": {
+      "body": "Check the logs"
+    }
+  },
+  "status": 201,
+  "response": {
+    "data": {
+      "id": "m7",
+      "authorKind": "team",
+      "authorUserId": "2ee3c313-b699-4535-a0a8-0f6bf5afca88",
+      "body": "Check the logs",
+      "internal": true,
+      "diagnostics": {},
+      "appStateJson": null,
+      "attachments": [],
+      "createdAt": "2026-12-15T08:06:00Z"
+    }
+  }
+}

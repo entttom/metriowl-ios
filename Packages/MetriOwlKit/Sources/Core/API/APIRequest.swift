@@ -9,6 +9,8 @@ public struct APIRequest: Sendable {
     /// Sent with every write. Created once per request, so a retry after a timeout or `Retry-After` reuses it and the
     /// instance answers with the first result instead of doing the action twice (docs/API.md, "Wiederholbare Anlage").
     public var idempotencyKey: String?
+    /// Type of `body`: JSON unless the operation takes raw bytes (an image upload).
+    public var contentType = "application/json"
 
     public init(
         _ operation: Operation,
@@ -28,6 +30,12 @@ public struct APIRequest: Sendable {
         throws
     {
         self.init(operation, path: path, query: query, body: try JSONCoding.encoder.encode(json))
+    }
+
+    /// Raw bytes of the given type as the body (for example `image/jpeg`).
+    public init(_ operation: Operation, path: [String: String] = [:], bytes: Data, contentType: String) {
+        self.init(operation, path: path, body: bytes)
+        self.contentType = contentType
     }
 
     /// The path with its `:name` placeholders filled in, below `/api`.

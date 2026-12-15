@@ -1,0 +1,16 @@
+{
+  "synthetic": true,
+  "operation": "support_draft_create",
+  "request": {
+    "method": "POST",
+    "path": "/api/v1/support/conversations/c1/draft",
+    "query": {},
+    "body": null
+  },
+  "status": 200,
+  "response": {
+    "data": {
+      "text": "Thanks for the details! Please update to 3.4.2, which fixes the sync."
+    }
+  }
+}

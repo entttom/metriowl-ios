@@ -1,0 +1,151 @@
+{
+  "synthetic": true,
+  "operation": "support_conversation_messages_list",
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/support/conversations/c1/messages",
+    "query": {
+      "limit": 20
+    },
+    "body": null
+  },
+  "status": 200,
+  "response": {
+    "data": [
+      {
+        "id": "m5",
+        "authorKind": "user",
+        "authorUserId": null,
+        "body": "The sync stopped working after the update.",
+        "internal": false,
+        "diagnostics": {
+          "platform": "ios",
+          "appVersion": "3.4.1",
+          "appBuild": "341",
+          "firstVersion": "3.0",
+          "osName": "iOS",
+          "osVersion": "26.1",
+          "isDebug": false,
+          "lastSeenAt": "2026-12-15T08:01:00Z",
+          "deviceModel": "iPhone16,2",
+          "featureState": {
+            "sync": true
+          },
+          "featureStateAt": null,
+          "recentEvents": [
+            {
+              "name": "sync_started",
+              "at": "2026-12-15T07:58:40Z"
+            },
+            {
+              "name": "sync_failed",
+              "at": "2026-12-15T07:58:52Z"
+            }
+          ],
+          "recentErrors": [
+            {
+              "id": "e1",
+              "errorType": "SyncError",
+              "message": "Timeout after 30 s",
+              "severity": "error",
+              "kind": "handled",
+              "appVersion": "3.4.1",
+              "occurredAt": "2026-12-15T07:58:52Z"
+            }
+          ]
+        },
+        "appStateJson": null,
+        "attachments": [
+          {
+            "id": "att1",
+            "contentType": "image/jpeg",
+            "bytes": 48211,
+            "width": 1179,
+            "height": 2556
+          }
+        ],
+        "createdAt": "2026-12-15T08:00:00Z"
+      },
+      {
+        "id": "m4",
+        "authorKind": "team",
+        "authorUserId": "2ee3c313-b699-4535-a0a8-0f6bf5afca88",
+        "body": "Probably the token refresh bug from 3.4.0.",
+        "internal": true,
+        "diagnostics": {},
+        "appStateJson": null,
+        "attachments": [],
+        "createdAt": "2026-12-15T07:59:40Z"
+      },
+      {
+        "id": "m3",
+        "authorKind": "team",
+        "authorUserId": "2ee3c313-b699-4535-a0a8-0f6bf5afca88",
+        "body": "Thanks! Could you send a screenshot of the error?",
+        "internal": false,
+        "diagnostics": {},
+        "appStateJson": null,
+        "attachments": [],
+        "createdAt": "2026-12-15T07:59:30Z"
+      },
+      {
+        "id": "m2",
+        "authorKind": "system",
+        "authorUserId": null,
+        "body": "We usually answer within a few hours.",
+        "internal": false,
+        "diagnostics": {},
+        "appStateJson": null,
+        "attachments": [],
+        "createdAt": "2026-12-15T07:59:01Z"
+      },
+      {
+        "id": "m1",
+        "authorKind": "user",
+        "authorUserId": null,
+        "body": "Since the update the sync does not work any more.",
+        "internal": false,
+        "diagnostics": {
+          "platform": "ios",
+          "appVersion": "3.4.1",
+          "appBuild": "341",
+          "firstVersion": "3.0",
+          "osName": "iOS",
+          "osVersion": "26.1",
+          "isDebug": false,
+          "lastSeenAt": "2026-12-15T08:01:00Z",
+          "deviceModel": "iPhone16,2",
+          "featureState": {
+            "sync": true
+          },
+          "featureStateAt": null,
+          "recentEvents": [
+            {
+              "name": "sync_started",
+              "at": "2026-12-15T07:58:40Z"
+            },
+            {
+              "name": "sync_failed",
+              "at": "2026-12-15T07:58:52Z"
+            }
+          ],
+          "recentErrors": [
+            {
+              "id": "e1",
+              "errorType": "SyncError",
+              "message": "Timeout after 30 s",
+              "severity": "error",
+              "kind": "handled",
+              "appVersion": "3.4.1",
+              "occurredAt": "2026-12-15T07:58:52Z"
+            }
+          ]
+        },
+        "appStateJson": null,
+        "attachments": [],
+        "createdAt": "2026-12-15T07:59:00Z"
+      }
+    ],
+    "nextCursor": null
+  }
+}

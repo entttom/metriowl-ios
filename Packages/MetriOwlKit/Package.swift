@@ -56,5 +56,6 @@ let package = Package(
         .testTarget(name: "AppShellTests", dependencies: ["AppShell"], swiftSettings: strictSwift),
         .testTarget(name: "HomeTests", dependencies: ["Home", "Core"], swiftSettings: strictSwift),
         .testTarget(name: "ReviewsTests", dependencies: ["Reviews", "Core"], swiftSettings: strictSwift),
+        .testTarget(name: "SupportTests", dependencies: ["Support", "Core"], swiftSettings: strictSwift),
     ]
 )
