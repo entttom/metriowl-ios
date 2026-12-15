@@ -8,8 +8,12 @@ enum MockApp {
         .joined(separator: ":")
 
     @MainActor
-    static func launch(signedIn: Bool, variants: [String: String] = [:], signIn: String? = nil, language: String = "en") -> XCUIApplication {
+    static func launch(
+        signedIn: Bool, variants: [String: String] = [:], signIn: String? = nil, language: String = "en",
+        environment: [String: String] = [:]
+    ) -> XCUIApplication {
         let app = XCUIApplication()
+        for (key, value) in environment { app.launchEnvironment[key] = value }
         app.launchEnvironment["METRIOWL_MOCK_DIR"] = mockDirectory
         if signedIn { app.launchEnvironment["METRIOWL_MOCK_SIGNED_IN"] = "1" }
         if let signIn { app.launchEnvironment["METRIOWL_MOCK_SIGN_IN"] = signIn }
@@ -76,7 +80,8 @@ final class ConnectUITests: XCTestCase {
         XCTAssertTrue(app.buttons["today.account"].waitForExistence(timeout: 10))
         app.buttons["today.account"].tap()
         let signOut = app.buttons["settings.signOut"]
-        XCTAssertTrue(signOut.waitForExistence(timeout: 5))
+        // Further down the list since the sections for widgets and MetriOwl came in.
+        XCTAssertTrue(app.navigationBars["Account"].waitForExistence(timeout: 5))
         XCTAssertTrue(app.scrolledTo(signOut))
         signOut.tap()
         // The button of the confirmation, not the one in the settings list.

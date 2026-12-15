@@ -216,6 +216,15 @@ enum SupportFixtures {
         #expect(!model.isUnread(model.items[0]))
     }
 
+    /// Spec mobile/app-notifications, "Zugriff entzogen": the conversation of an app the person lost access to.
+    @Test func chatWithoutAccessIsExplained() async {
+        let transport = Recorder()
+        transport.answer(.supportConversationGet, .init(status: 403, body: #"{"error":"forbidden"}"#))
+        let model = SupportFixtures.chat(transport)
+        await model.load()
+        #expect(model.notFound)
+    }
+
     @Test func nothingSetUpExplainsSupport() async {
         let transport = Recorder(variants: ["support_apps_list": "empty", "support_conversations_list": "empty"])
         let model = InboxModel(context: SupportFixtures.context(transport: transport), defaults: SupportFixtures.defaults())

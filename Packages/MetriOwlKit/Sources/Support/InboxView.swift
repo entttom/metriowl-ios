@@ -7,16 +7,19 @@ import SwiftUI
 public struct InboxView: View {
     @Bindable var model: InboxModel
     let reloadTrigger: Int
+    /// Set in a split view: the chosen item shows beside the list.
+    var selection: Binding<SupportRoute?>?
     @State private var searchText = ""
     @Environment(\.openURL) private var openURL
 
-    public init(model: InboxModel, reloadTrigger: Int) {
+    public init(model: InboxModel, reloadTrigger: Int, selection: Binding<SupportRoute?>? = nil) {
         self.model = model
         self.reloadTrigger = reloadTrigger
+        self.selection = selection
     }
 
     public var body: some View {
-        List {
+        SelectableList(selection: selection) {
             if model.isOffline || model.showsAge, let fetchedAt = model.fetchedAt {
                 StaleLabel(fetchedAt, isOffline: model.isOffline)
                     .listRowBackground(Color.clear)

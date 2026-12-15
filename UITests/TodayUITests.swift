@@ -85,7 +85,7 @@ final class TodayUITests: XCTestCase {
         app.buttons["today.account"].tap()
         XCTAssertTrue(app.staticTexts.containing(NSPredicate(format: "label CONTAINS 'Demo Workspace'")).firstMatch
             .waitForExistence(timeout: 5))
-        XCTAssertTrue(app.buttons["settings.signOut"].exists)
+        XCTAssertTrue(app.scrolledTo(app.buttons["settings.signOut"]))
     }
 }
 

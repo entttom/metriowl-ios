@@ -2,6 +2,7 @@ import Core
 import DesignSystem
 import Home
 import Metrics
+import Notifications
 import Reviews
 import Search
 import Settings
@@ -29,6 +30,7 @@ struct MainTabs: View {
     @State private var supportPath: [SupportRoute] = []
     @State private var metrics: MetricsModel
     @State private var search: SearchModel
+    @State private var notificationInbox: NotificationInboxModel
 
     init(context: AccountContext, model: AppModel, appearance: Binding<Appearance>) {
         self.context = context
@@ -39,6 +41,7 @@ struct MainTabs: View {
         self._inbox = State(initialValue: InboxModel(context: context))
         self._metrics = State(initialValue: MetricsModel(context: context))
         self._search = State(initialValue: SearchModel(context: context))
+        self._notificationInbox = State(initialValue: NotificationInboxModel(context: context))
     }
 
     var body: some View {
@@ -71,9 +74,29 @@ struct MainTabs: View {
             }
         }
         .tabViewStyle(.sidebarAdaptable)
+        .focusedSceneValue(\.tabSelection, $selection)
+        .focusedSceneValue(\.showsNotifications, $showsNotifications)
         .onChange(of: context.permissions) { updateContext() }
         .onChange(of: context.meta) { updateContext() }
-        .task(id: model.foregroundCount) { await inbox.refreshBadge() }
+        .task(id: model.foregroundCount) {
+            await inbox.refreshBadge()
+            await model.notifications.refreshBadge()
+        }
+        .task(id: context.account.id) {
+            notificationInbox.changed = { [home, notifications = model.notifications] in
+                await notifications.refreshBadge()
+                await home.load()
+            }
+            await model.notifications.setUp(context)
+            await model.notifications.refreshBadge()
+        }
+        .onChange(of: context.permissions) { model.notifications.updateActions(context) }
+        // A tapped notification opens its item, but only once the app lock is open (spec "App-Sperre aktiv").
+        .task(id: RouteTrigger(route: model.pendingRoute, locked: model.lock.isEnabled && model.lock.isLocked)) {
+            guard let route = model.pendingRoute, !(model.lock.isEnabled && model.lock.isLocked) else { return }
+            model.pendingRoute = nil
+            openRoute(route)
+        }
         .sheet(isPresented: $showsAccount) {
             AccountSettingsView(
                 context: context,
@@ -86,13 +109,19 @@ struct MainTabs: View {
                     set: { model.lock.grace = AppLock.Grace(rawValue: $0) ?? .immediately }),
                 lockGraceOptions: AppLock.Grace.allCases.map { ($0.rawValue, $0.title) },
                 lockAvailable: AppLock.isAvailable,
+                notifications: model.notifications,
                 signOut: {
                     showsAccount = false
                     await model.signOut()
                 })
         }
         .sheet(isPresented: $showsNotifications) {
-            NavigationStack { placeholder(L("Notifications")) }
+            NavigationStack {
+                NotificationInboxView(model: notificationInbox, coordinator: model.notifications) { route in
+                    showsNotifications = false
+                    openRoute(route)
+                }
+            }
         }
     }
 
@@ -127,6 +156,28 @@ struct MainTabs: View {
         }
     }
 
+    /// Where a notification leads (spec mobile/app-notifications, "Sprung zum Gegenstand"). A review or chat that is
+    /// gone or no longer accessible explains that on its own screen and offers the way back to its list.
+    func openRoute(_ route: NotificationRoute) {
+        showsAccount = false
+        switch route {
+        case .review(let id): open(.review(id))
+        case .approvals: open(.approvals)
+        case .conversation(let id): open(.conversation(id))
+        case .numbers: selection = .numbers
+        case .inbox: showsNotifications = true
+        case .reviews:
+            reviewsPath = []
+            selection = .reviews
+        case .support:
+            supportPath = []
+            selection = .support
+        case .appNumbers(let id):
+            Task { await metrics.select(app: id) }
+            selection = .numbers
+        }
+    }
+
     /// From a star rating in "Numbers" to the reviews with that rating (spec mobile/app-metrics).
     func openReviews(rating: Int, appID: String?) {
         reviewsPath = []
@@ -156,7 +207,9 @@ struct MainTabs: View {
         search.update(context: context)
     }
 
-    private func placeholder(_ title: String) -> some View {
-        Text(title).navigationTitle(title)
-    }
+}
+
+struct RouteTrigger: Equatable {
+    let route: NotificationRoute?
+    let locked: Bool
 }

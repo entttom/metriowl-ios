@@ -137,6 +137,91 @@
         }
       }
     },
+    "%@: %@ (%@ compared with the day before).": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@: %2$@ (%3$@ im Vergleich zum Vortag)."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@: %@ (%@ compared with the day before)."
+          }
+        }
+      }
+    },
+    "%@: %@ units sold.": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@: %2$@ verkaufte Einheiten."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@: %@ units sold."
+          }
+        }
+      }
+    },
+    "%d approvals": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%d Freigaben"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%d approvals"
+          }
+        }
+      }
+    },
+    "%d reviews": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%d Reviews"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%d reviews"
+          }
+        }
+      }
+    },
+    "%d support": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%d Support"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%d support"
+          }
+        }
+      }
+    },
     "%lld days": {
       "extractionState": "manual",
       "localizations": {
@@ -294,6 +379,23 @@
         }
       }
     },
+    "30 days": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "30 Tage"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "30 days"
+          }
+        }
+      }
+    },
     "7 days": {
       "extractionState": "manual",
       "localizations": {
@@ -324,6 +426,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "AI draft"
+          }
+        }
+      }
+    },
+    "AI draft ready": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "KI-Entwurf fertig"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AI draft ready"
           }
         }
       }
@@ -991,6 +1110,57 @@
         }
       }
     },
+    "Applies to every device and browser of yours, like in the web.": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gilt für alle deine Geräte und Browser, wie im Web."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Applies to every device and browser of yours, like in the web."
+          }
+        }
+      }
+    },
+    "Approval": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Freigabe"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Approval"
+          }
+        }
+      }
+    },
+    "Approval required": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Freigabe erforderlich"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Approval required"
+          }
+        }
+      }
+    },
     "Approvals": {
       "extractionState": "manual",
       "localizations": {
@@ -1055,6 +1225,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "Apps"
+          }
+        }
+      }
+    },
+    "Apps that are switched off send you no notifications.": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ausgeschaltete Apps schicken dir keine Mitteilungen."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apps that are switched off send you no notifications."
           }
         }
       }
@@ -1178,6 +1365,23 @@
         }
       }
     },
+    "Assignment": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zuweisung"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Assignment"
+          }
+        }
+      }
+    },
     "Assignment removed": {
       "extractionState": "manual",
       "localizations": {
@@ -1242,6 +1446,40 @@
           "stringUnit": {
             "state": "translated",
             "value": "Average rating"
+          }
+        }
+      }
+    },
+    "Average rating %@ of 5": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Durchschnittliche Bewertung %@ von 5"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Average rating %@ of 5"
+          }
+        }
+      }
+    },
+    "Average rating of the last 30 days.": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Durchschnittliche Bewertung der letzten 30 Tage."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Average rating of the last 30 days."
           }
         }
       }
@@ -1552,6 +1790,40 @@
         }
       }
     },
+    "Choose a conversation": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Konversation wählen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose a conversation"
+          }
+        }
+      }
+    },
+    "Choose a review": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Review wählen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose a review"
+          }
+        }
+      }
+    },
     "Choose app": {
       "extractionState": "manual",
       "localizations": {
@@ -1569,6 +1841,23 @@
         }
       }
     },
+    "Choose the app again": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "App neu wählen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose the app again"
+          }
+        }
+      }
+    },
     "Claim": {
       "extractionState": "manual",
       "localizations": {
@@ -1582,6 +1871,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "Claim"
+          }
+        }
+      }
+    },
+    "Claim the most urgent review": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dringendstes Review übernehmen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Claim the most urgent review"
           }
         }
       }
@@ -1688,6 +1994,23 @@
         }
       }
     },
+    "Couldn't approve the answer": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Antwort konnte nicht freigegeben werden"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't approve the answer"
+          }
+        }
+      }
+    },
     "Couldn't do that": {
       "extractionState": "manual",
       "localizations": {
@@ -1752,6 +2075,57 @@
           "stringUnit": {
             "state": "translated",
             "value": "Couldn't load reviews"
+          }
+        }
+      }
+    },
+    "Couldn't mark as read": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Konnte nicht als gelesen markiert werden"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't mark as read"
+          }
+        }
+      }
+    },
+    "Couldn't take over the review": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Review konnte nicht übernommen werden"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't take over the review"
+          }
+        }
+      }
+    },
+    "Count on the app icon": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zahl am App-Symbol"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Count on the app icon"
           }
         }
       }
@@ -1854,6 +2228,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "Dark"
+          }
+        }
+      }
+    },
+    "Data import failing": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Datenabruf gestört"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Data import failing"
           }
         }
       }
@@ -2113,6 +2504,57 @@
         }
       }
     },
+    "Earnings": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Umsatz"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Earnings"
+          }
+        }
+      }
+    },
+    "Earnings %@: %@.": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Umsatz %1$@: %2$@."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Earnings %@: %@."
+          }
+        }
+      }
+    },
+    "Earnings of the last day with the trend of 14 days and the monthly goal.": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Umsatz des letzten Tages mit dem Verlauf von 14 Tagen und dem Monatsziel."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Earnings of the last day with the trend of 14 days and the monthly goal."
+          }
+        }
+      }
+    },
     "Earnings on %@": {
       "extractionState": "manual",
       "localizations": {
@@ -2181,6 +2623,23 @@
         }
       }
     },
+    "Email": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "E-Mail"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Email"
+          }
+        }
+      }
+    },
     "Enter the address of your MetriOwl instance.": {
       "extractionState": "manual",
       "localizations": {
@@ -2228,6 +2687,57 @@
           "stringUnit": {
             "state": "translated",
             "value": "Errors"
+          }
+        }
+      }
+    },
+    "Escalation": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eskalation"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Escalation"
+          }
+        }
+      }
+    },
+    "Events": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ereignisse"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Events"
+          }
+        }
+      }
+    },
+    "Everything that waits, with the three most urgent entries.": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alles, was wartet, mit den drei dringendsten Einträgen."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Everything that waits, with the three most urgent entries."
           }
         }
       }
@@ -2317,6 +2827,23 @@
         }
       }
     },
+    "From": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Von"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "From"
+          }
+        }
+      }
+    },
     "From %@ to %@, highest %@, lowest %@, %lld values": {
       "extractionState": "manual",
       "localizations": {
@@ -2334,6 +2861,23 @@
         }
       }
     },
+    "Go": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gehe zu"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Go"
+          }
+        }
+      }
+    },
     "Goals, alert rules, the currency, sales sources and dashboards can only be changed in the web.": {
       "extractionState": "manual",
       "localizations": {
@@ -2347,6 +2891,40 @@
           "stringUnit": {
             "state": "translated",
             "value": "Goals, alert rules, the currency, sales sources and dashboards can only be changed in the web."
+          }
+        }
+      }
+    },
+    "Help and Feedback": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hilfe und Feedback"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Help and Feedback"
+          }
+        }
+      }
+    },
+    "Hide amounts when locked": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Beträge bei gesperrtem Gerät verbergen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hide amounts when locked"
           }
         }
       }
@@ -2504,6 +3082,23 @@
         }
       }
     },
+    "Inbox": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Posteingang"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Inbox"
+          }
+        }
+      }
+    },
     "Installs dropped noticeably": {
       "extractionState": "manual",
       "localizations": {
@@ -2623,19 +3218,19 @@
         }
       }
     },
-    "It may have been deleted in the web.": {
+    "It may have been deleted in the web, or you no longer have access to its app.": {
       "extractionState": "manual",
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sie wurde vielleicht im Web gelöscht."
+            "value": "Sie wurde vielleicht im Web gelöscht, oder du hast keinen Zugriff mehr auf die App."
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "It may have been deleted in the web."
+            "value": "It may have been deleted in the web, or you no longer have access to its app."
           }
         }
       }
@@ -2708,6 +3303,23 @@
         }
       }
     },
+    "Last 14 days": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Letzte 14 Tage"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Last 14 days"
+          }
+        }
+      }
+    },
     "Last 30 days": {
       "extractionState": "manual",
       "localizations": {
@@ -2776,6 +3388,40 @@
         }
       }
     },
+    "Mark All as Read": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alle als gelesen markieren"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mark All as Read"
+          }
+        }
+      }
+    },
+    "Mark as Read": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Als gelesen markieren"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mark as Read"
+          }
+        }
+      }
+    },
     "Mark as resolved": {
       "extractionState": "manual",
       "localizations": {
@@ -2827,6 +3473,23 @@
         }
       }
     },
+    "Mention": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Erwähnung"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mention"
+          }
+        }
+      }
+    },
     "Message": {
       "extractionState": "manual",
       "localizations": {
@@ -2840,6 +3503,57 @@
           "stringUnit": {
             "state": "translated",
             "value": "Message"
+          }
+        }
+      }
+    },
+    "Messages here go to the makers of MetriOwl, not to your team.": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nachrichten hier gehen an die Hersteller von MetriOwl, nicht an dein Team."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Messages here go to the makers of MetriOwl, not to your team."
+          }
+        }
+      }
+    },
+    "MetriOwl": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "MetriOwl"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "MetriOwl"
+          }
+        }
+      }
+    },
+    "MetriOwl can't reach your instance right now.": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "MetriOwl erreicht deine Instanz gerade nicht."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "MetriOwl can't reach your instance right now."
           }
         }
       }
@@ -2878,6 +3592,23 @@
         }
       }
     },
+    "MetriOwl reports how the app is used, without content, names or the address of your instance, to its makers, never to your team. Help and Feedback also goes to the makers.": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "MetriOwl meldet seinen Herstellern, wie die App genutzt wird, ohne Inhalte, Namen oder die Adresse deiner Instanz und nie an dein Team. Auch „Hilfe und Feedback“ geht an die Hersteller."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "MetriOwl reports how the app is used, without content, names or the address of your instance, to its makers, never to your team. Help and Feedback also goes to the makers."
+          }
+        }
+      }
+    },
     "Monthly goal": {
       "extractionState": "manual",
       "localizations": {
@@ -2891,6 +3622,40 @@
           "stringUnit": {
             "state": "translated",
             "value": "Monthly goal"
+          }
+        }
+      }
+    },
+    "Monthly goal %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Monatsziel %@"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Monthly goal %@"
+          }
+        }
+      }
+    },
+    "More": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mehr"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "More"
           }
         }
       }
@@ -2942,6 +3707,40 @@
           "stringUnit": {
             "state": "translated",
             "value": "New"
+          }
+        }
+      }
+    },
+    "New notification from MetriOwl": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Neue Mitteilung von MetriOwl"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "New notification from MetriOwl"
+          }
+        }
+      }
+    },
+    "New review": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Neues Review"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "New review"
           }
         }
       }
@@ -3201,6 +4000,40 @@
         }
       }
     },
+    "No notifications": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keine Mitteilungen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No notifications"
+          }
+        }
+      }
+    },
+    "No numbers yet": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Noch keine Zahlen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No numbers yet"
+          }
+        }
+      }
+    },
     "No open anomalies.": {
       "extractionState": "manual",
       "localizations": {
@@ -3214,6 +4047,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "No open anomalies."
+          }
+        }
+      }
+    },
+    "No push notifications during quiet hours, on all your devices.": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Während der Ruhezeit keine Push-Mitteilungen, auf allen deinen Geräten."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No push notifications during quiet hours, on all your devices."
           }
         }
       }
@@ -3248,6 +4098,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "No review is waiting here."
+          }
+        }
+      }
+    },
+    "No sales data yet.": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Noch keine Verkaufsdaten."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No sales data yet."
           }
         }
       }
@@ -3422,6 +4289,23 @@
         }
       }
     },
+    "Notification Settings": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Einstellungen für Mitteilungen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Notification Settings"
+          }
+        }
+      }
+    },
     "Notifications": {
       "extractionState": "manual",
       "localizations": {
@@ -3435,6 +4319,57 @@
           "stringUnit": {
             "state": "translated",
             "value": "Notifications"
+          }
+        }
+      }
+    },
+    "Notifications are off for MetriOwl on this device. Your inbox still has every entry.": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mitteilungen sind für MetriOwl auf diesem Gerät ausgeschaltet. Dein Posteingang enthält trotzdem jeden Eintrag."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Notifications are off for MetriOwl on this device. Your inbox still has every entry."
+          }
+        }
+      }
+    },
+    "Notifications couldn't be loaded": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mitteilungen konnten nicht geladen werden"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Notifications couldn't be loaded"
+          }
+        }
+      }
+    },
+    "Notifications from your team's MetriOwl": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mitteilungen aus dem MetriOwl deines Teams"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Notifications from your team's MetriOwl"
           }
         }
       }
@@ -3469,6 +4404,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "OK"
+          }
+        }
+      }
+    },
+    "Off": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aus"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Off"
           }
         }
       }
@@ -3524,6 +4476,40 @@
         }
       }
     },
+    "Open MetriOwl once.": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Öffne MetriOwl einmal."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open MetriOwl once."
+          }
+        }
+      }
+    },
+    "Open Reviews": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Offene Reviews"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open Reviews"
+          }
+        }
+      }
+    },
     "Open Settings": {
       "extractionState": "manual",
       "localizations": {
@@ -3554,6 +4540,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "Open in the web"
+          }
+        }
+      }
+    },
+    "Open reviews, waiting approvals and unread support.": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Offene Reviews, wartende Freigaben und ungelesener Support."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open reviews, waiting approvals and unread support."
           }
         }
       }
@@ -4000,6 +5003,23 @@
         }
       }
     },
+    "Publishing error": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Veröffentlichungsfehler"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Publishing error"
+          }
+        }
+      }
+    },
     "Publishing failed": {
       "extractionState": "manual",
       "localizations": {
@@ -4013,6 +5033,57 @@
           "stringUnit": {
             "state": "translated",
             "value": "Publishing failed"
+          }
+        }
+      }
+    },
+    "Push notification": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Push-Mitteilung"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Push notification"
+          }
+        }
+      }
+    },
+    "Push notifications": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Push-Mitteilungen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Push notifications"
+          }
+        }
+      }
+    },
+    "Push notifications are switched off for you.": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Push-Mitteilungen sind für dich ausgeschaltet."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Push notifications are switched off for you."
           }
         }
       }
@@ -4064,6 +5135,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "Question"
+          }
+        }
+      }
+    },
+    "Quiet hours": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ruhezeit"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quiet hours"
           }
         }
       }
@@ -4272,6 +5360,23 @@
         }
       }
     },
+    "Report": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bericht"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Report"
+          }
+        }
+      }
+    },
     "Require unlock": {
       "extractionState": "manual",
       "localizations": {
@@ -4319,6 +5424,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "Resolved"
+          }
+        }
+      }
+    },
+    "Respond": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Antworten"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Respond"
           }
         }
       }
@@ -4442,6 +5564,23 @@
         }
       }
     },
+    "Reviews that need you": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reviews, die dich brauchen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reviews that need you"
+          }
+        }
+      }
+    },
     "Reviews, conversations, apps": {
       "extractionState": "manual",
       "localizations": {
@@ -4493,6 +5632,40 @@
         }
       }
     },
+    "SLA breached": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "SLA überschritten"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "SLA breached"
+          }
+        }
+      }
+    },
+    "SLA warning": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "SLA-Warnung"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "SLA warning"
+          }
+        }
+      }
+    },
     "Sales": {
       "extractionState": "manual",
       "localizations": {
@@ -4506,6 +5679,40 @@
           "stringUnit": {
             "state": "translated",
             "value": "Sales"
+          }
+        }
+      }
+    },
+    "Sales alert": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Umsatz-Hinweis"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sales alert"
+          }
+        }
+      }
+    },
+    "Sales alerts and reports, as your team set them up.": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Umsatz-Hinweise und Berichte, so wie dein Team sie eingerichtet hat."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sales alerts and reports, as your team set them up."
           }
         }
       }
@@ -4833,6 +6040,23 @@
         }
       }
     },
+    "Share anonymous usage": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anonyme Nutzung teilen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Share anonymous usage"
+          }
+        }
+      }
+    },
     "Show": {
       "extractionState": "manual",
       "localizations": {
@@ -4901,6 +6125,23 @@
         }
       }
     },
+    "Shows how many entries in your inbox need you.": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zeigt, wie viele Einträge im Posteingang dich brauchen."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shows how many entries in your inbox need you."
+          }
+        }
+      }
+    },
     "Shows these reviews": {
       "extractionState": "manual",
       "localizations": {
@@ -4948,6 +6189,40 @@
           "stringUnit": {
             "state": "translated",
             "value": "Sign in"
+          }
+        }
+      }
+    },
+    "Sign in to MetriOwl": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bei MetriOwl anmelden"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sign in to MetriOwl"
+          }
+        }
+      }
+    },
+    "Sign in to MetriOwl first.": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Melde dich zuerst in MetriOwl an."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sign in to MetriOwl first."
           }
         }
       }
@@ -5275,6 +6550,40 @@
         }
       }
     },
+    "Support message": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Support-Nachricht"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Support message"
+          }
+        }
+      }
+    },
+    "Support messages": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Support-Nachrichten"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Support messages"
+          }
+        }
+      }
+    },
     "System": {
       "extractionState": "manual",
       "localizations": {
@@ -5288,6 +6597,40 @@
           "stringUnit": {
             "state": "translated",
             "value": "System"
+          }
+        }
+      }
+    },
+    "Tap to open it.": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zum Öffnen tippen."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tap to open it."
+          }
+        }
+      }
+    },
+    "Telegram": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Telegram"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Telegram"
           }
         }
       }
@@ -5326,6 +6669,23 @@
         }
       }
     },
+    "The answer needs a look before it can be published. Tap to open it.": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Antwort muss vor dem Veröffentlichen geprüft werden. Zum Öffnen tippen."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The answer needs a look before it can be published. Tap to open it."
+          }
+        }
+      }
+    },
     "The certificate of your MetriOwl instance couldn't be verified.": {
       "extractionState": "manual",
       "localizations": {
@@ -5339,6 +6699,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "The certificate of your MetriOwl instance couldn't be verified."
+          }
+        }
+      }
+    },
+    "The demo sends no notifications.": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Demo schickt keine Mitteilungen."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The demo sends no notifications."
           }
         }
       }
@@ -5360,19 +6737,19 @@
         }
       }
     },
-    "The reviewer may have deleted it in the store.": {
+    "The reviewer may have deleted it in the store, or you no longer have access to its app.": {
       "extractionState": "manual",
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Die Person hat sie vielleicht im Store gelöscht."
+            "value": "Die Person hat es vielleicht im Store gelöscht, oder du hast keinen Zugriff mehr auf die App."
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "The reviewer may have deleted it in the store."
+            "value": "The reviewer may have deleted it in the store, or you no longer have access to its app."
           }
         }
       }
@@ -5445,6 +6822,23 @@
         }
       }
     },
+    "Things worth a look": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Was einen Blick wert ist"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Things worth a look"
+          }
+        }
+      }
+    },
     "This address can't be reached. Check it and try again.": {
       "extractionState": "manual",
       "localizations": {
@@ -5492,6 +6886,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "This conversation no longer exists"
+          }
+        }
+      }
+    },
+    "This device": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dieses Gerät"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This device"
           }
         }
       }
@@ -5768,6 +7179,23 @@
         }
       }
     },
+    "Trend alert": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Trendwarnung"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Trend alert"
+          }
+        }
+      }
+    },
     "Try a shorter search text.": {
       "extractionState": "manual",
       "localizations": {
@@ -5870,6 +7298,23 @@
         }
       }
     },
+    "Units sold": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verkaufte Einheiten"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Units sold"
+          }
+        }
+      }
+    },
     "Unlock": {
       "extractionState": "manual",
       "localizations": {
@@ -5934,6 +7379,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "Unread conversations"
+          }
+        }
+      }
+    },
+    "Until": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bis"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Until"
           }
         }
       }
@@ -6193,6 +7655,91 @@
         }
       }
     },
+    "What your instance sends you appears here, also when notifications are off on this device.": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Was deine Instanz dir schickt, steht hier, auch wenn Mitteilungen auf diesem Gerät ausgeschaltet sind."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "What your instance sends you appears here, also when notifications are off on this device."
+          }
+        }
+      }
+    },
+    "When a review is assigned to you or an answer waits for your approval.": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wenn dir ein Review zugewiesen wird oder eine Antwort auf deine Freigabe wartet."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "When a review is assigned to you or an answer waits for your approval."
+          }
+        }
+      }
+    },
+    "When a user of your apps writes to you, with a reply right from the notification.": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wenn dir jemand aus deinen Apps schreibt, mit Antwort direkt aus der Mitteilung."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "When a user of your apps writes to you, with a reply right from the notification."
+          }
+        }
+      }
+    },
+    "Widgets": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Widgets"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Widgets"
+          }
+        }
+      }
+    },
+    "Widgets on the Lock Screen and on a locked device show no amounts unless you switch this off.": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Widgets auf dem Sperrbildschirm und bei gesperrtem Gerät zeigen keine Beträge, solange du das nicht ausschaltest."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Widgets on the Lock Screen and on a locked device show no amounts unless you switch this off."
+          }
+        }
+      }
+    },
     "With in-app support, people write to you from inside your app, and you answer here. Set it up in the web.": {
       "extractionState": "manual",
       "localizations": {
@@ -6278,6 +7825,23 @@
         }
       }
     },
+    "Yesterday": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gestern"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yesterday"
+          }
+        }
+      }
+    },
     "You": {
       "extractionState": "manual",
       "localizations": {
@@ -6308,6 +7872,40 @@
           "stringUnit": {
             "state": "translated",
             "value": "You don't have permission to do this."
+          }
+        }
+      }
+    },
+    "You have no access to amounts. %@: %@ units sold.": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Du hast keinen Zugriff auf Beträge. %1$@: %2$@ verkaufte Einheiten."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You have no access to amounts. %@: %@ units sold."
+          }
+        }
+      }
+    },
+    "You no longer have access to this app.": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Du hast keinen Zugriff mehr auf diese App."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You no longer have access to this app."
           }
         }
       }
@@ -6461,6 +8059,57 @@
           "stringUnit": {
             "state": "translated",
             "value": "Your instance accepts no image format the app can send."
+          }
+        }
+      }
+    },
+    "Your instance decides what reaches you; you can change it in the settings. The content is encrypted for this device only.": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deine Instanz entscheidet, was dich erreicht; du kannst es in den Einstellungen ändern. Der Inhalt ist nur für dieses Gerät verschlüsselt."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your instance decides what reaches you; you can change it in the settings. The content is encrypted for this device only."
+          }
+        }
+      }
+    },
+    "Your instance doesn't send notifications to the app. Its administrator can set this up.": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deine Instanz schickt keine Mitteilungen an die App. Die Administration kann das einrichten."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your instance doesn't send notifications to the app. Its administrator can set this up."
+          }
+        }
+      }
+    },
+    "Your reply wasn't sent": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deine Antwort wurde nicht gesendet"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your reply wasn't sent"
           }
         }
       }

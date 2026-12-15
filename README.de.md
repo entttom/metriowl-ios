@@ -27,11 +27,15 @@ Voraussetzungen: Xcode 26 oder neuer, [XcodeGen](https://github.com/yonaskolb/Xc
 
 ```bash
 make open     # MetriOwl.xcodeproj aus project.yml erzeugen und öffnen
-make check    # was die CI prüft: erzeugte Dateien aktuell, Build, alle Tests auf einem iPhone-Simulator
+make check    # was die CI prüft: erzeugte Dateien aktuell, Build, alle Tests auf einem iPhone- und einem iPad-Simulator
 ```
 
-`make check` legt einen Simulator „MetriOwl Test iPhone“ mit der neuesten iOS-Version an und fährt ihn danach wieder
-herunter.
+`make check` legt die Simulatoren „MetriOwl Test iPhone“ und „MetriOwl Test iPad“ mit der neuesten iOS-Version an und
+fährt sie danach wieder herunter.
+
+Nutzungsanalyse und „Hilfe und Feedback“ nutzen [metriowl-swift](https://github.com/entttom/metriowl-swift) und gehen an
+die eigene MetriOwl-Instanz der Hersteller, nie an die des Teams. Sie bleiben aus, bis `MetriOwlTelemetryKey` und
+`MetriOwlTelemetryHost` (eine https-Adresse) in `project.yml` gesetzt sind.
 
 ## Aufbau
 

@@ -1,0 +1,19 @@
+/* Neutral text of a notification the app could not decrypt. The push relay sends it as aps.alert.loc-key (docs/MOBILE.md). */
+"METRIOWL_NEW_NOTIFICATION" = "New notification from MetriOwl";
+
+/* App Intents: titles and descriptions of shortcuts, the control and the widget setting. */
+"Show Open Reviews" = "Show Open Reviews";
+"Open Support" = "Open Support";
+"Yesterday's Earnings" = "Yesterday's Earnings";
+"Opens MetriOwl at the open reviews." = "Opens MetriOwl at the open reviews.";
+"Opens MetriOwl at the support conversations." = "Opens MetriOwl at the support conversations.";
+"Tells the earnings of the last day." = "Tells the earnings of the last day.";
+"Widget App" = "Widget App";
+"Show all apps or one." = "Show all apps or one.";
+"App" = "App";
+"Leave empty for all apps." = "Leave empty for all apps.";
+"Claim Review" = "Claim Review";
+"Review" = "Review";
+"Open Reviews" = "Open Reviews";
+"Earnings Yesterday" = "Earnings Yesterday";
+"Support" = "Support";

@@ -42,6 +42,13 @@ public final class MockTransport: HTTPTransport, @unchecked Sendable {
             let body = #"{"access_token":"mock-access","refresh_token":"mock-refresh","expires_in":3600,"token_type":"Bearer"}"#
             return (Data(body.utf8), Self.response(url, 200))
         }
+        if url.path == "/v1/addresses", let host = url.host() {
+            // The push relay (docs/MOBILE.md, "POST /v1/addresses"): a fresh address below the relay each time.
+            lock.withLock { log.append("relay_addresses") }
+            let address = "v1.k0.mock-\(UUID().uuidString.lowercased())"
+            let body = #"{"address":"\#(address)","url":"https://\#(host)/v1/push/\#(address)"}"#
+            return (Data(body.utf8), Self.response(url, 201))
+        }
         guard let operation = Self.operation(method: request.httpMethod ?? "GET", path: url.path) else {
             return (Data(#"{"error":"not_found"}"#.utf8), Self.response(url, 404))
         }

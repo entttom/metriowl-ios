@@ -1,7 +1,10 @@
 import Core
 import DesignSystem
+import Notifications
 import Strings
 import SwiftUI
+import Telemetry
+import WidgetKit
 
 /// Account, appearance, app lock, notifications and sign-out. Opened from the account button on "Today".
 public struct AccountSettingsView: View {
@@ -11,14 +14,18 @@ public struct AccountSettingsView: View {
     @Binding var lockGrace: Int
     let lockGraceOptions: [(Int, String)]
     let lockAvailable: Bool
+    let notifications: NotificationsCoordinator
     let signOut: () async -> Void
     @Environment(\.dismiss) private var dismiss
     @State private var confirmSignOut = false
+    @State private var hidesWidgetAmounts = WidgetSettings.hidesAmountsWhenLocked()
     @State private var signingOut = false
+    @State private var showsHelp = false
 
     public init(
         context: AccountContext, appearance: Binding<Appearance>, lockEnabled: Binding<Bool>, lockGrace: Binding<Int>,
-        lockGraceOptions: [(Int, String)], lockAvailable: Bool, signOut: @escaping () async -> Void
+        lockGraceOptions: [(Int, String)], lockAvailable: Bool, notifications: NotificationsCoordinator,
+        signOut: @escaping () async -> Void
     ) {
         self.context = context
         self._appearance = appearance
@@ -26,6 +33,7 @@ public struct AccountSettingsView: View {
         self._lockGrace = lockGrace
         self.lockGraceOptions = lockGraceOptions
         self.lockAvailable = lockAvailable
+        self.notifications = notifications
         self.signOut = signOut
     }
 
@@ -60,6 +68,31 @@ public struct AccountSettingsView: View {
                 }
 
                 Section {
+                    NavigationLink {
+                        NotificationSettingsView(
+                            model: NotificationSettingsModel(context: context), coordinator: notifications)
+                    } label: {
+                        Label(L("Notifications"), systemImage: "bell.badge")
+                    }
+                    .accessibilityIdentifier("settings.notifications")
+                }
+
+                if context.permissions?.hasFinancialAccess == true {
+                    Section {
+                        Toggle(L("Hide amounts when locked"), isOn: $hidesWidgetAmounts)
+                            .accessibilityIdentifier("settings.widgetAmounts")
+                            .onChange(of: hidesWidgetAmounts) { _, value in
+                                WidgetSettings.setHidesAmountsWhenLocked(value)
+                                WidgetCenter.shared.reloadAllTimelines()
+                            }
+                    } header: {
+                        Text(L("Widgets"))
+                    } footer: {
+                        Text(L("Widgets on the Lock Screen and on a locked device show no amounts unless you switch this off."))
+                    }
+                }
+
+                Section {
                     Toggle(L("App lock"), isOn: $lockEnabled)
                         .disabled(!lockAvailable)
                         .accessibilityIdentifier("settings.lock")
@@ -76,6 +109,18 @@ public struct AccountSettingsView: View {
                     Text(lockAvailable
                         ? L("With the app lock on, MetriOwl asks for Face ID, Touch ID or your passcode and hides its content in the app switcher.")
                         : L("Set a device passcode in Settings to use the app lock."))
+                }
+
+                Section {
+                    if Telemetry.shared.isAvailable {
+                        Button(L("Help and Feedback")) { showsHelp = true }
+                            .accessibilityIdentifier("settings.help")
+                    }
+                    TelemetryToggle()
+                } header: {
+                    Text(L("MetriOwl"))
+                } footer: {
+                    Text(L("MetriOwl reports how the app is used, without content, names or the address of your instance, to its makers, never to your team. Help and Feedback also goes to the makers."))
                 }
 
                 Section {
@@ -105,6 +150,9 @@ public struct AccountSettingsView: View {
                 ToolbarItem(placement: .confirmationAction) {
                     Button(L("Done")) { dismiss() }
                 }
+            }
+            .sheet(isPresented: $showsHelp) {
+                HelpAndFeedbackView(onClose: { showsHelp = false })
             }
             .confirmationDialog(L("Sign out of MetriOwl?"), isPresented: $confirmSignOut, titleVisibility: .visible) {
                 Button(L("Sign Out"), role: .destructive) {

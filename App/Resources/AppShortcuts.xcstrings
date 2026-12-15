@@ -1,0 +1,56 @@
+{
+  "sourceLanguage": "en",
+  "version": "1.0",
+  "strings": {
+    "Show open reviews in ${applicationName}": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zeige offene Reviews in ${applicationName}"
+          }
+        }
+      }
+    },
+    "Open reviews in ${applicationName}": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Offene Reviews in ${applicationName}"
+          }
+        }
+      }
+    },
+    "Open support in ${applicationName}": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Öffne den Support in ${applicationName}"
+          }
+        }
+      }
+    },
+    "Yesterday's earnings in ${applicationName}": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Umsatz von gestern in ${applicationName}"
+          }
+        }
+      }
+    },
+    "How much did ${applicationName} earn yesterday": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wie viel hat ${applicationName} gestern eingenommen"
+          }
+        }
+      }
+    }
+  }
+}

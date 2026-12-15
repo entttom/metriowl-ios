@@ -1,0 +1,18 @@
+{
+  "operation": "devices_self_push_set",
+  "request": {
+    "method": "PUT",
+    "path": "/api/v1/devices/self/push",
+    "query": {},
+    "body": null
+  },
+  "status": 200,
+  "response": {
+    "data": {
+      "endpoint": "https://push.metriowl.com/v1/push/v1.k0.mock",
+      "signalEndpoint": null,
+      "signalTopics": []
+    }
+  },
+  "synthetic": true
+}

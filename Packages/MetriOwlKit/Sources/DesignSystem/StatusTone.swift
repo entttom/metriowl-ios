@@ -52,5 +52,6 @@ public struct StatusBadge: View {
             .padding(.horizontal, 8)
             .padding(.vertical, 3)
             .background(tone.background, in: Capsule())
+            .fixedSize()
     }
 }

@@ -89,9 +89,11 @@ public struct HomeView: View {
                 } header: {
                     HStack {
                         Text(title(group.kind))
+                            .font(.footnote.weight(.semibold))
                         Spacer()
                         Text(Format.count(group.count))
                             .monospacedDigit()
+                            .font(.footnote.weight(.semibold))
                             .accessibilityIdentifier("today.\(group.kind.rawValue).count")
                     }
                 }

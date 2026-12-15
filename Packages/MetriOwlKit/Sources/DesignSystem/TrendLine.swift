@@ -42,7 +42,7 @@ public struct Stars: View {
             ForEach(1...5, id: \.self) { index in
                 Image(systemName: index <= rating ? "star.fill" : "star")
                     .font(.caption2)
-                    .foregroundStyle(index <= rating ? Palette.star : Palette.lineStrong)
+                    .foregroundStyle(index <= rating ? Palette.star : Palette.muted)
             }
         }
         .accessibilityElement(children: .ignore)

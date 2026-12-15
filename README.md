@@ -15,10 +15,15 @@ Requirements: Xcode 26 or later, [XcodeGen](https://github.com/yonaskolb/XcodeGe
 
 ```bash
 make open     # generate MetriOwl.xcodeproj from project.yml and open it
-make check    # what CI runs: generated files up to date, build, all tests on an iPhone simulator
+make check    # what CI runs: generated files up to date, build, all tests on an iPhone and an iPad simulator
 ```
 
-`make check` creates a simulator named "MetriOwl Test iPhone" on the newest iOS runtime and shuts it down afterwards.
+`make check` creates the simulators "MetriOwl Test iPhone" and "MetriOwl Test iPad" on the newest iOS runtime and shuts
+them down afterwards.
+
+Usage analytics and "Help and Feedback" use [metriowl-swift](https://github.com/entttom/metriowl-swift) and go to the
+makers' own MetriOwl instance, never to the team's. They stay off until `MetriOwlTelemetryKey` and
+`MetriOwlTelemetryHost` (an https address) are set in `project.yml`.
 
 ## Layout
 

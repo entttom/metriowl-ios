@@ -21,6 +21,12 @@ let package = Package(
         .library(name: "Strings", targets: ["Strings"]),
         .library(name: "DesignSystem", targets: ["DesignSystem"]),
         .library(name: "AppShell", targets: ["AppShell"]),
+        .library(name: "WidgetData", targets: ["WidgetData"]),
+        .library(name: "Telemetry", targets: ["Telemetry"]),
+    ],
+    dependencies: [
+        // The maker's own SDK: usage analytics and "Help and Feedback" (design.md, decision 17).
+        .package(url: "https://github.com/entttom/metriowl-swift", exact: "0.3.0"),
     ],
     targets: [
         .target(name: "Core", dependencies: ["Strings"], swiftSettings: strictSwift),
@@ -38,15 +44,25 @@ let package = Package(
             name: "Search", dependencies: ["Core", "Strings", "DesignSystem", "Reviews", "Support"],
             swiftSettings: strictSwift),
         .target(name: "Notifications", dependencies: ["Core", "Strings", "DesignSystem"], swiftSettings: strictSwift),
+        // Widgets, the control and shortcuts: loading in the widget's process, what each widget shows, the intents.
+        .target(name: "WidgetData", dependencies: ["Core", "Strings", "DesignSystem"], swiftSettings: strictSwift),
+        .target(
+            name: "Telemetry",
+            dependencies: [
+                "Core", "Strings", "DesignSystem",
+                .product(name: "MetriOwl", package: "metriowl-swift"),
+                .product(name: "MetriOwlSupportUI", package: "metriowl-swift"),
+            ],
+            swiftSettings: strictSwift),
         .target(
             name: "Settings",
-            dependencies: ["Core", "Strings", "DesignSystem", "Notifications"],
+            dependencies: ["Core", "Strings", "DesignSystem", "Notifications", "Telemetry"],
             swiftSettings: strictSwift),
         .target(
             name: "AppShell",
             dependencies: [
                 "Core", "Strings", "DesignSystem", "Connect", "Home", "Reviews", "Support", "Metrics", "Search",
-                "Settings", "Notifications",
+                "Settings", "Notifications", "Telemetry",
             ],
             swiftSettings: strictSwift),
         .testTarget(
@@ -61,5 +77,9 @@ let package = Package(
         .testTarget(name: "SupportTests", dependencies: ["Support", "Core"], swiftSettings: strictSwift),
         .testTarget(name: "MetricsTests", dependencies: ["Metrics", "Core", "DesignSystem", "Strings"], swiftSettings: strictSwift),
         .testTarget(name: "SearchTests", dependencies: ["Search", "Core"], swiftSettings: strictSwift),
+        .testTarget(name: "TelemetryTests", dependencies: ["Telemetry", "Core"], swiftSettings: strictSwift),
+        .testTarget(name: "WidgetDataTests", dependencies: ["WidgetData", "Core", "Strings"], swiftSettings: strictSwift),
+        .testTarget(
+            name: "NotificationsTests", dependencies: ["Notifications", "Core", "Strings"], swiftSettings: strictSwift),
     ]
 )

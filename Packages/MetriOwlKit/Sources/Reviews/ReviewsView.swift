@@ -13,15 +13,18 @@ public enum ReviewsRoute: Hashable, Sendable {
 public struct ReviewsView: View {
     @Bindable var model: QueueModel
     let reloadTrigger: Int
+    /// Set in a split view: the chosen item shows beside the list.
+    var selection: Binding<ReviewsRoute?>?
     @State private var searchText = ""
 
-    public init(model: QueueModel, reloadTrigger: Int) {
+    public init(model: QueueModel, reloadTrigger: Int, selection: Binding<ReviewsRoute?>? = nil) {
         self.model = model
         self.reloadTrigger = reloadTrigger
+        self.selection = selection
     }
 
     public var body: some View {
-        List {
+        SelectableList(selection: selection) {
             if model.isOffline || model.showsAge, let fetchedAt = model.fetchedAt {
                 StaleLabel(fetchedAt, isOffline: model.isOffline)
                     .listRowBackground(Color.clear)

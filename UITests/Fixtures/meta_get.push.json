@@ -1,0 +1,40 @@
+{
+  "operation": "meta_get",
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/meta",
+    "query": {},
+    "body": null
+  },
+  "status": 200,
+  "response": {
+    "data": {
+      "version": "1.0.0",
+      "service": "metriowl",
+      "push": {
+        "relay": "https://push.metriowl.com"
+      },
+      "demo": false,
+      "capabilities": [
+        "device-sign-in",
+        "support-reply-aids",
+        "support-reply-images",
+        "support-read-state",
+        "support-search",
+        "home-summary",
+        "support-message-paging",
+        "support-apps",
+        "review-notes",
+        "rating-distribution",
+        "usage-read",
+        "anomaly-acknowledge",
+        "sales-goal-read",
+        "insights-app-filter",
+        "device-push",
+        "refresh-signals"
+      ],
+      "apiLevel": 2
+    }
+  },
+  "synthetic": true
+}

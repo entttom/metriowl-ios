@@ -28,6 +28,10 @@ fi
 cleanup() { xcrun simctl shutdown "$UDID" >/dev/null 2>&1 || true; }
 trap cleanup EXIT
 
+# A fresh install, so the system has not decided about notifications yet (NotificationsUITests checks the real prompt).
+xcrun simctl boot "$UDID" >/dev/null 2>&1 || true
+xcrun simctl uninstall "$UDID" com.metriowl.app >/dev/null 2>&1 || true
+
 SIGNING=()
 if [ -n "${CI:-}" ]; then
   SIGNING=(CODE_SIGN_IDENTITY=- CODE_SIGNING_REQUIRED=NO DEVELOPMENT_TEAM= CODE_SIGN_STYLE=Manual)

@@ -1,0 +1,37 @@
+import XCTest
+
+/// Spec mobile/app-experience: links from widgets and shortcuts, the widget setting for amounts and the switch for
+/// usage analytics.
+final class SystemUITests: XCTestCase {
+    override func setUp() {
+        continueAfterFailure = false
+    }
+
+    /// Scenario "Antippen und Aktionen": a widget opens the app at its area (metriowl://open?route=…).
+    @MainActor
+    func testWidgetLinkOpensTheArea() {
+        let app = MockApp.launch(signedIn: true)
+        XCTAssertTrue(app.staticTexts["today.reviews.count"].waitForExistence(timeout: 10))
+        app.open(URL(string: "metriowl://open?route=reviews")!)
+        XCTAssertTrue(app.buttons["reviews.row"].firstMatch.waitForExistence(timeout: 10))
+        app.open(URL(string: "metriowl://open?route=support")!)
+        XCTAssertTrue(app.tabBars.buttons["Support"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.tabBars.buttons["Support"].isSelected)
+    }
+
+    /// Scenario "Beträge" (switch) and "Nutzungsanalyse der App" (switch, on by default).
+    @MainActor
+    func testSettingsHaveWidgetAmountsAndUsageSwitch() {
+        let app = MockApp.launch(signedIn: true)
+        XCTAssertTrue(app.buttons["today.account"].waitForExistence(timeout: 10))
+        app.buttons["today.account"].tap()
+        let amounts = app.switches["settings.widgetAmounts"]
+        XCTAssertTrue(app.scrolledTo(amounts))
+        XCTAssertEqual(amounts.value as? String, "1")
+        let usage = app.switches["settings.telemetry"]
+        XCTAssertTrue(app.scrolledTo(usage))
+        XCTAssertEqual(usage.value as? String, "1")
+        // Without the maker's instance in the build there is no "Help and Feedback".
+        XCTAssertFalse(app.buttons["settings.help"].exists)
+    }
+}

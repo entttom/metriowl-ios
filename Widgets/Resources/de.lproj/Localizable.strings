@@ -1,0 +1,17 @@
+
+/* App Intents: titles and descriptions of shortcuts, the control and the widget setting. */
+"Show Open Reviews" = "Offene Reviews zeigen";
+"Open Support" = "Support öffnen";
+"Yesterday's Earnings" = "Umsatz gestern";
+"Opens MetriOwl at the open reviews." = "Öffnet MetriOwl bei den offenen Reviews.";
+"Opens MetriOwl at the support conversations." = "Öffnet MetriOwl beim Support.";
+"Tells the earnings of the last day." = "Nennt den Umsatz des letzten Tages.";
+"Widget App" = "App des Widgets";
+"Show all apps or one." = "Alle Apps oder eine zeigen.";
+"App" = "App";
+"Leave empty for all apps." = "Leer lassen für alle Apps.";
+"Claim Review" = "Review übernehmen";
+"Review" = "Review";
+"Open Reviews" = "Offene Reviews";
+"Earnings Yesterday" = "Umsatz gestern";
+"Support" = "Support";

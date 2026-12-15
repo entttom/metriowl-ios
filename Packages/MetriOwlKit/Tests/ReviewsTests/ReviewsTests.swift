@@ -342,6 +342,15 @@ struct FixedToken: AccessTokenProvider {
         #expect(model.notFound)
     }
 
+    /// Spec mobile/app-notifications, "Zugriff entzogen": a notification for an app the person lost access to.
+    @Test func reviewOfAnAppWithoutAccessIsExplained() async {
+        let transport = Recorder()
+        transport.answer(.reviewsReviewGet, .init(status: 403, body: #"{"error":"forbidden"}"#))
+        let model = model(transport: transport)
+        await model.load()
+        #expect(model.notFound)
+    }
+
     @Test func editsUseTheWebRules() async throws {
         let transport = Recorder()
         let model = model(transport: transport)

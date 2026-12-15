@@ -20,19 +20,43 @@ public struct SupportRoot: View {
         self.reloadTrigger = reloadTrigger
     }
 
+    @Environment(\.horizontalSizeClass) private var sizeClass
+
+    /// The open conversation; the same in a split view and in a stack, so it stays when the window changes size.
+    var selection: Binding<SupportRoute?> {
+        Binding(get: { path.first }, set: { path = $0.map { [$0] } ?? [] })
+    }
+
     public var body: some View {
-        NavigationStack(path: $path) {
-            InboxView(model: inbox, reloadTrigger: reloadTrigger)
-                .navigationDestination(for: SupportRoute.self) { route in
-                    switch route {
-                    case .conversation(let id):
-                        ChatView(model: ChatModel(
-                            conversationID: id, context: inbox.context,
-                            onRead: { [inbox] in inbox.markedRead($0) },
-                            onChange: { [inbox] in inbox.changed($0) }))
-                            .id(id)
+        if sizeClass == .regular {
+            // List and chat side by side (scenario "Liste und Chat nebeneinander").
+            NavigationSplitView {
+                InboxView(model: inbox, reloadTrigger: reloadTrigger, selection: selection)
+            } detail: {
+                NavigationStack {
+                    if let route = path.first {
+                        destination(route)
+                    } else {
+                        ContentUnavailableView(L("Choose a conversation"), systemImage: "bubble.left.and.bubble.right")
                     }
                 }
+            }
+        } else {
+            NavigationStack(path: $path) {
+                InboxView(model: inbox, reloadTrigger: reloadTrigger)
+                    .navigationDestination(for: SupportRoute.self) { destination($0) }
+            }
+        }
+    }
+
+    @ViewBuilder func destination(_ route: SupportRoute) -> some View {
+        switch route {
+        case .conversation(let id):
+            ChatView(model: ChatModel(
+                conversationID: id, context: inbox.context,
+                onRead: { [inbox] in inbox.markedRead($0) },
+                onChange: { [inbox] in inbox.changed($0) }))
+                .id(id)
         }
     }
 }

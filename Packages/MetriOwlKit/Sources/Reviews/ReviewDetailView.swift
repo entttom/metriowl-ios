@@ -21,7 +21,7 @@ public struct ReviewDetailView: View {
     public var body: some View {
         Group {
             if model.notFound {
-                EmptyState(L("This review no longer exists"), message: L("The reviewer may have deleted it in the store.")) {
+                EmptyState(L("This review no longer exists"), message: L("The reviewer may have deleted it in the store, or you no longer have access to its app.")) {
                     Button(L("Back to the list")) { dismiss() }
                         .buttonStyle(.borderedProminent)
                 }
@@ -133,6 +133,7 @@ public struct ReviewDetailView: View {
                                 if let rating = example.rating { Stars(rating) }
                                 Text(example.body ?? "").font(.subheadline).lineLimit(3)
                             }
+                            .accessibilityElement(children: .combine)
                         }
                     }
                 }
@@ -150,6 +151,7 @@ public struct ReviewDetailView: View {
                     Spacer()
                     StatusBadge(ReviewLabels.status(review.status), tone: ReviewRow(item: review).tone)
                 }
+                .accessibilityElement(children: .combine)
                 if let title = review.title, !title.isEmpty {
                     Text(title).font(.headline)
                 }
@@ -203,6 +205,7 @@ public struct ReviewDetailView: View {
                 .frame(minHeight: 140)
                 .focused($answerFocused)
                 .accessibilityIdentifier("review.answer")
+                .accessibilityLabel(L("Your answer"))
                 .overlay(alignment: .topLeading) {
                     if model.text.isEmpty {
                         Text(L("Write an answer…"))
@@ -210,6 +213,7 @@ public struct ReviewDetailView: View {
                             .padding(.top, 8)
                             .padding(.leading, 5)
                             .allowsHitTesting(false)
+                            .accessibilityHidden(true)
                     }
                 }
             if let max = detail.responseRules?.maxChars {
@@ -225,7 +229,8 @@ public struct ReviewDetailView: View {
                 }
                 .accessibilityIdentifier("review.backtranslation")
             }
-            HStack(spacing: 12) {
+            // Side by side, below each other in the largest text sizes (spec "Bedienungshilfen").
+            AnswerToolsLayout {
                 if !model.templates.isEmpty {
                     Menu {
                         ForEach(model.templates) { template in
@@ -233,16 +238,22 @@ public struct ReviewDetailView: View {
                         }
                     } label: {
                         Label(L("Template"), systemImage: "text.badge.plus")
+                            .frame(minHeight: 44)
+                            .contentShape(Rectangle())
                     }
                     .accessibilityIdentifier("review.template")
                 }
                 Button { Task { await model.requestAIDraft() } } label: {
                     Label(L("AI draft"), systemImage: "sparkles")
+                            .frame(minHeight: 44)
+                            .contentShape(Rectangle())
                 }
                 .accessibilityIdentifier("review.ai")
                 if model.isForeignLanguage {
                     Button { Task { await model.backtranslate() } } label: {
                         Label(L("Back-translate"), systemImage: "arrow.left.arrow.right")
+                            .frame(minHeight: 44)
+                            .contentShape(Rectangle())
                     }
                     .disabled(model.text.isEmpty)
                 }
@@ -265,6 +276,7 @@ public struct ReviewDetailView: View {
             }
             .buttonStyle(.borderedProminent)
             .disabled(model.text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty || model.isPublishing || model.isOffline)
+            .keyboardShortcut(.return, modifiers: .command)
             .accessibilityIdentifier("review.publish")
             if let reason = model.writesBlockedReason {
                 Text(reason).font(.caption).foregroundStyle(Palette.muted)
@@ -498,6 +510,18 @@ enum HistoryLabels {
         case "draft.created", "review.draft_created": L("Draft saved")
         case "review.note_added": L("Note added")
         default: event.replacingOccurrences(of: "_", with: " ").replacingOccurrences(of: ".", with: ": ")
+        }
+    }
+}
+
+/// The tools under the answer: in a row while they fit, else below each other (large text, narrow windows).
+private struct AnswerToolsLayout<Content: View>: View {
+    @ViewBuilder var content: Content
+
+    var body: some View {
+        ViewThatFits(in: .horizontal) {
+            HStack(spacing: 12) { content }
+            VStack(alignment: .leading, spacing: 4) { content }
         }
     }
 }

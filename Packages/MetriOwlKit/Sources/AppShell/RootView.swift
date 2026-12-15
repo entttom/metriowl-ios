@@ -1,8 +1,10 @@
 import Connect
 import Core
 import DesignSystem
+import Notifications
 import Strings
 import SwiftUI
+import WidgetKit
 
 /// The top of the app: launch, start screen, or the signed-in areas; app lock and the cover in the app switcher.
 public struct RootView: View {
@@ -25,6 +27,10 @@ public struct RootView: View {
                 MainTabs(context: context, model: model, appearance: $appearance)
                     .environment(\.accountContext, context)
             }
+            if case .signedIn = model.phase, model.notifications.showsPrimer {
+                NotificationPrimerView(coordinator: model.notifications)
+                    .transition(.move(edge: .bottom))
+            }
             if case .signedIn = model.phase, model.lock.isEnabled, model.lock.isLocked || scenePhase != .active {
                 LockCover(lock: model.lock, showsUnlock: model.lock.isLocked && scenePhase == .active)
                     .transition(.opacity)
@@ -41,6 +47,9 @@ public struct RootView: View {
             switch new {
             case .background:
                 model.lock.didEnterBackground()
+                // Back on the Home Screen the widgets show what changed in the app (spec mobile/app-widgets,
+                // "Review in der App beantwortet").
+                WidgetCenter.shared.reloadAllTimelines()
             case .active where old == .background || old == .inactive:
                 model.lock.willEnterForeground()
                 if old == .background { Task { await model.returnedToForeground() } }

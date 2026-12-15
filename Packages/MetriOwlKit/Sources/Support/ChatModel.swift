@@ -151,7 +151,7 @@ public final class ChatModel {
             let fresh = try await service.conversation(conversationID)
             show(fresh)
             await markRead()
-        } catch APIError.notFound {
+        } catch APIError.notFound, APIError.forbidden {
             notFound = true
             context.cache.remove(account: context.account.id, key: "support-conversation-\(conversationID)")
             return
@@ -362,6 +362,7 @@ public final class ChatModel {
             pending = request
             try await service.run(request)
             let sent: Notice = mode == .note ? .noteAdded : resolveOnSend ? .resolved : .sent
+            if mode != .note { Usage.record(.supportReplySent) }
             pending = nil
             images = []
             originalText = nil

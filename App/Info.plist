@@ -30,6 +30,14 @@
 				<string>com.metriowl.app</string>
 			</array>
 		</dict>
+		<dict>
+			<key>CFBundleURLName</key>
+			<string>com.metriowl.app.open</string>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>metriowl</string>
+			</array>
+		</dict>
 	</array>
 	<key>CFBundleVersion</key>
 	<string>1</string>
@@ -37,6 +45,10 @@
 	<false/>
 	<key>LSApplicationCategoryType</key>
 	<string>public.app-category.business</string>
+	<key>MetriOwlTelemetryHost</key>
+	<string></string>
+	<key>MetriOwlTelemetryKey</key>
+	<string></string>
 	<key>NSCameraUsageDescription</key>
 	<string>MetriOwl uses the camera to take photos you attach to a support reply.</string>
 	<key>NSFaceIDUsageDescription</key>

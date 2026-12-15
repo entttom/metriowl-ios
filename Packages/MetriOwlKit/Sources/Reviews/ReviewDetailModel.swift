@@ -109,7 +109,8 @@ public final class ReviewDetailModel {
             isOffline = false
             context.cache.write(fresh, account: context.account.id, key: "review-\(reviewID)")
             if text.isEmpty, let draft = fresh.openDraft, draft.status == "draft" { text = draft.body }
-        } catch APIError.notFound {
+        } catch APIError.notFound, APIError.forbidden {
+            // Gone, or the person lost access to its app (spec mobile/app-notifications, "Zugriff entzogen").
             notFound = true
             context.cache.remove(account: context.account.id, key: "review-\(reviewID)")
             return
@@ -246,6 +247,7 @@ public final class ReviewDetailModel {
                 case "awaiting_approval": .awaitingApproval
                 default: .sentToStore
                 }
+                Usage.record(.reviewAnswered)
                 UIFeedback.success()
                 await load()
             case .gate(let found):

@@ -1,6 +1,6 @@
 # make check   everything CI runs: generated files up to date, build, all unit and UI tests on a simulator.
 # make project writes MetriOwl.xcodeproj (XcodeGen); make open opens it.
-.PHONY: project open check generated test clean
+.PHONY: project open check generated test test-ipad clean
 
 project:
 	xcodegen generate --quiet
@@ -16,7 +16,10 @@ generated:
 test: project
 	scripts/test.sh
 
-check: generated test
+test-ipad: project
+	scripts/test-ipad.sh
+
+check: generated test test-ipad
 
 clean:
 	rm -rf MetriOwl.xcodeproj build DerivedData

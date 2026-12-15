@@ -19,3 +19,8 @@ reached) and `intelligence_anomaly_acknowledge`. Variants: `usage_app_overview_g
 set up), `sales_overview_get.nosource` (no sales source connected). `meta_get.level2` also names `rating-distribution`,
 `usage-read`, `anomaly-acknowledge`, `sales-goal-read` and `insights-app-filter`; without it the app acts as against an
 instance that offers usage only in the web.
+
+Notifications (group 10): `meta_get.push` (a team instance, not the demo, with `device-push` and `refresh-signals`),
+`devices_self_get.push` (push available, no target yet), `devices_self_get.registered` (a target is set) and
+`devices_self_push_set` (the instance accepts the target). The app stands in for the system with
+`METRIOWL_MOCK_NOTIFICATIONS=notDetermined|denied|authorized` and for a team account with `METRIOWL_MOCK_ACCOUNT=team`.

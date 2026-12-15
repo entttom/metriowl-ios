@@ -27,7 +27,7 @@ public struct ChatView: View {
     public var body: some View {
         Group {
             if model.notFound {
-                EmptyState(L("This conversation no longer exists"), message: L("It may have been deleted in the web.")) {
+                EmptyState(L("This conversation no longer exists"), message: L("It may have been deleted in the web, or you no longer have access to its app.")) {
                     Button(L("Back to the list")) { dismiss() }
                         .buttonStyle(.borderedProminent)
                 }
@@ -236,6 +236,8 @@ public struct ChatView: View {
                 .buttonStyle(.borderedProminent)
                 .tint(model.mode == .note ? Palette.warning : Palette.accentSolid)
                 .disabled(!model.canSend)
+                // Spec mobile/app-experience, "Senden per Tastatur".
+                .keyboardShortcut(.return, modifiers: .command)
                 .accessibilityIdentifier("chat.send")
             }
             .buttonStyle(.borderless)

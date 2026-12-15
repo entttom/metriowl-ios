@@ -1,0 +1,15 @@
+{
+  "originHash" : "9562024e5b97747cc03605ba1a48bc963a0e099b1cddfcde018c8059215b6413",
+  "pins" : [
+    {
+      "identity" : "metriowl-swift",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/entttom/metriowl-swift",
+      "state" : {
+        "revision" : "0fbe6151828d4badbe421428a7c5754e8b95f1c3",
+        "version" : "0.3.0"
+      }
+    }
+  ],
+  "version" : 3
+}
