@@ -2,8 +2,10 @@ import XCTest
 
 /// Starts the app against the recorded demo answers in Contract/mock (no network, no keychain).
 enum MockApp {
-    static let mockDirectory = URL(filePath: #filePath).deletingLastPathComponent().deletingLastPathComponent()
-        .appending(path: "Contract/mock").path
+    static let root = URL(filePath: #filePath).deletingLastPathComponent().deletingLastPathComponent()
+    /// Synthetic variants first, then the recorded demo answers.
+    static let mockDirectory = [root.appending(path: "UITests/Fixtures").path, root.appending(path: "Contract/mock").path]
+        .joined(separator: ":")
 
     @MainActor
     static func launch(signedIn: Bool, variants: [String: String] = [:], signIn: String? = nil, language: String = "en") -> XCUIApplication {
@@ -37,6 +39,7 @@ final class ConnectUITests: XCTestCase {
         app.buttons["connect.signIn"].tap()
         XCTAssertTrue(app.staticTexts["today.workspace"].waitForExistence(timeout: 10))
         XCTAssertEqual(app.staticTexts["today.workspace"].label, "Demo Workspace")
+        XCTAssertTrue(app.staticTexts["today.reviews.count"].waitForExistence(timeout: 10))
     }
 
     @MainActor

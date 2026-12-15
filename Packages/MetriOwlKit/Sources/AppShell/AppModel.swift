@@ -17,6 +17,8 @@ public final class AppModel {
     public private(set) var phase: Phase = .launching
     /// A message for an alert (connect link while signed in, for example).
     public var alert: String?
+    /// Counts returns to the foreground; screens reload when it changes (spec app-home, "Rückkehr in die App").
+    public private(set) var foregroundCount = 0
     public let connect: ConnectModel
     public let accounts: AccountService
     public let lock: AppLock
@@ -95,6 +97,7 @@ public final class AppModel {
 
     /// Back in the foreground: finish a postponed sign-out, read capabilities once a day, permissions every time.
     public func returnedToForeground() async {
+        foregroundCount += 1
         await accounts.completePendingSignOut()
         await refresh(force: false)
     }

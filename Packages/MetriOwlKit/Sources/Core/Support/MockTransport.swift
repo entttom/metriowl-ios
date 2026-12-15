@@ -3,19 +3,24 @@ import Foundation
 /// Answers API calls from the recorded demo answers in `Contract/mock` (server repository: `docs/mobile/mock`).
 ///
 /// Used by the UI tests and previews: the app runs against it when it is started with the environment variable
-/// `METRIOWL_MOCK_DIR` (a path on the Mac, which the simulator can read). It never ships data of its own.
+/// `METRIOWL_MOCK_DIR` (paths on the Mac, separated by `:`, which the simulator can read). It never ships data of its own.
 /// Variants: `METRIOWL_MOCK_VARIANTS=reviews_queue_list:empty,home_summary_get:en` picks
 /// `reviews_queue_list.empty.json` instead of `reviews_queue_list.json`.
 public final class MockTransport: HTTPTransport, @unchecked Sendable {
     public static let instance = URL(string: "https://mock.metriowl.test")!
 
-    let directory: URL
+    let directories: [URL]
     let variants: [String: String]
     let lock = NSLock()
     private var log: [String] = []
 
-    public init(directory: URL, variants: [String: String] = [:]) {
-        self.directory = directory
+    public convenience init(directory: URL, variants: [String: String] = [:]) {
+        self.init(directories: [directory], variants: variants)
+    }
+
+    /// Several folders: the first that has a file wins (synthetic variants of the UI tests before the recordings).
+    public init(directories: [URL], variants: [String: String] = [:]) {
+        self.directories = directories
         self.variants = variants
     }
 
@@ -26,7 +31,7 @@ public final class MockTransport: HTTPTransport, @unchecked Sendable {
             let parts = $1.split(separator: ":", maxSplits: 1).map(String.init)
             if parts.count == 2 { $0[parts[0]] = parts[1] }
         }
-        return MockTransport(directory: URL(filePath: path), variants: variants)
+        return MockTransport(directories: path.split(separator: ":").map { URL(filePath: String($0)) }, variants: variants)
     }
 
     public var operations: [String] { lock.withLock { log } }
@@ -43,7 +48,7 @@ public final class MockTransport: HTTPTransport, @unchecked Sendable {
         lock.withLock { log.append(operation.rawValue) }
         var name = operation.rawValue
         if let variant = variants[name] { name += ".\(variant)" }
-        guard let data = try? Data(contentsOf: directory.appending(path: "\(name).json")),
+        guard let data = directories.lazy.compactMap({ try? Data(contentsOf: $0.appending(path: "\(name).json")) }).first,
             let file = try? JSONSerialization.jsonObject(with: data) as? [String: Any],
             let status = file["status"] as? Int
         else {

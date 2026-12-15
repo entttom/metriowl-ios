@@ -17,38 +17,45 @@ struct MainTabs: View {
     @Binding var appearance: Appearance
     @SceneStorage("selectedTab") private var selection: AppTab = .today
     @State private var showsAccount = false
+    @State private var showsNotifications = false
+    @State private var home: HomeModel
+
+    init(context: AccountContext, model: AppModel, appearance: Binding<Appearance>) {
+        self.context = context
+        self.model = model
+        self._appearance = appearance
+        self._home = State(initialValue: HomeModel(context: context))
+    }
 
     var body: some View {
         TabView(selection: $selection) {
             Tab(L("Today"), systemImage: "sun.max", value: AppTab.today) {
                 NavigationStack {
-                    HomeView(context: context)
-                        .toolbar {
-                            ToolbarItem(placement: .topBarTrailing) {
-                                Button {
-                                    showsAccount = true
-                                } label: {
-                                    Label(L("Account"), systemImage: "person.crop.circle")
-                                }
-                                .accessibilityIdentifier("today.account")
-                            }
-                        }
+                    HomeView(
+                        model: home, reloadTrigger: model.foregroundCount, open: open,
+                        showAccount: { showsAccount = true })
                 }
             }
+            .accessibilityIdentifier("tab.today")
             Tab(L("Reviews"), systemImage: "star.bubble", value: AppTab.reviews) {
                 NavigationStack { placeholder(L("Reviews")) }
             }
+            .accessibilityIdentifier("tab.reviews")
             Tab(L("Support"), systemImage: "bubble.left.and.bubble.right", value: AppTab.support) {
                 NavigationStack { placeholder(L("Support")) }
             }
+            .accessibilityIdentifier("tab.support")
             Tab(L("Numbers"), systemImage: "chart.xyaxis.line", value: AppTab.numbers) {
                 NavigationStack { placeholder(L("Numbers")) }
             }
+            .accessibilityIdentifier("tab.numbers")
             Tab(value: AppTab.search, role: .search) {
                 NavigationStack { placeholder(L("Search")) }
             }
         }
         .tabViewStyle(.sidebarAdaptable)
+        .onChange(of: context.permissions) { home.update(context: context) }
+        .onChange(of: context.meta) { home.update(context: context) }
         .sheet(isPresented: $showsAccount) {
             AccountSettingsView(
                 context: context,
@@ -65,6 +72,18 @@ struct MainTabs: View {
                     showsAccount = false
                     await model.signOut()
                 })
+        }
+        .sheet(isPresented: $showsNotifications) {
+            NavigationStack { placeholder(L("Notifications")) }
+        }
+    }
+
+    func open(_ destination: HomeDestination) {
+        switch destination {
+        case .review, .myReviews, .approvals: selection = .reviews
+        case .conversation, .unreadConversations: selection = .support
+        case .ratings, .sales: selection = .numbers
+        case .notifications: showsNotifications = true
         }
     }
 
