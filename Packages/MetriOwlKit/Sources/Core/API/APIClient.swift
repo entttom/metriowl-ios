@@ -119,6 +119,24 @@ public final class APIClient: Sendable {
         }
     }
 
+    /// One request without retries and without mapping the status: for the check of an unknown address, where any
+    /// answer tells something.
+    public func raw(_ request: APIRequest) async throws -> (Data, HTTPURLResponse) {
+        let urlRequest = try makeURLRequest(request, token: nil)
+        do {
+            return try await transport.send(urlRequest)
+        } catch let error as URLError {
+            if error.code == .cancelled { throw CancellationError() }
+            throw APIError.from(urlError: error)
+        } catch let error as APIError {
+            throw error
+        } catch is CancellationError {
+            throw CancellationError()
+        } catch {
+            throw APIError.unreachable
+        }
+    }
+
     func makeURLRequest(_ request: APIRequest, token: String?) throws -> URLRequest {
         guard var components = URLComponents(url: baseURL, resolvingAgainstBaseURL: false) else {
             throw APIError.invalidRequest

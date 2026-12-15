@@ -1,5 +1,7 @@
 import Core
 import DesignSystem
+import Home
+import Settings
 import Strings
 import SwiftUI
 
@@ -10,26 +12,63 @@ public enum AppTab: String, Hashable, CaseIterable, Sendable {
 }
 
 struct MainTabs: View {
+    let context: AccountContext
+    let model: AppModel
+    @Binding var appearance: Appearance
     @SceneStorage("selectedTab") private var selection: AppTab = .today
+    @State private var showsAccount = false
 
     var body: some View {
         TabView(selection: $selection) {
             Tab(L("Today"), systemImage: "sun.max", value: AppTab.today) {
-                NavigationStack { Text(L("Today")).navigationTitle(L("Today")) }
+                NavigationStack {
+                    HomeView(context: context)
+                        .toolbar {
+                            ToolbarItem(placement: .topBarTrailing) {
+                                Button {
+                                    showsAccount = true
+                                } label: {
+                                    Label(L("Account"), systemImage: "person.crop.circle")
+                                }
+                                .accessibilityIdentifier("today.account")
+                            }
+                        }
+                }
             }
             Tab(L("Reviews"), systemImage: "star.bubble", value: AppTab.reviews) {
-                NavigationStack { Text(L("Reviews")).navigationTitle(L("Reviews")) }
+                NavigationStack { placeholder(L("Reviews")) }
             }
             Tab(L("Support"), systemImage: "bubble.left.and.bubble.right", value: AppTab.support) {
-                NavigationStack { Text(L("Support")).navigationTitle(L("Support")) }
+                NavigationStack { placeholder(L("Support")) }
             }
             Tab(L("Numbers"), systemImage: "chart.xyaxis.line", value: AppTab.numbers) {
-                NavigationStack { Text(L("Numbers")).navigationTitle(L("Numbers")) }
+                NavigationStack { placeholder(L("Numbers")) }
             }
             Tab(value: AppTab.search, role: .search) {
-                NavigationStack { Text(L("Search")).navigationTitle(L("Search")) }
+                NavigationStack { placeholder(L("Search")) }
             }
         }
         .tabViewStyle(.sidebarAdaptable)
+        .sheet(isPresented: $showsAccount) {
+            AccountSettingsView(
+                context: context,
+                appearance: $appearance,
+                lockEnabled: Binding(
+                    get: { model.lock.isEnabled },
+                    set: { value in Task { await model.lock.enable(value) } }),
+                lockGrace: Binding(
+                    get: { model.lock.grace.rawValue },
+                    set: { model.lock.grace = AppLock.Grace(rawValue: $0) ?? .immediately }),
+                lockGraceOptions: AppLock.Grace.allCases.map { ($0.rawValue, $0.title) },
+                lockAvailable: AppLock.isAvailable,
+                signOut: {
+                    showsAccount = false
+                    await model.signOut()
+                })
+        }
+    }
+
+    private func placeholder(_ title: String) -> some View {
+        Text(title).navigationTitle(title)
     }
 }

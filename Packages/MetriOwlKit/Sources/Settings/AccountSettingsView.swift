@@ -1,0 +1,140 @@
+import Core
+import DesignSystem
+import Strings
+import SwiftUI
+
+/// Account, appearance, app lock, notifications and sign-out. Opened from the account button on "Today".
+public struct AccountSettingsView: View {
+    let context: AccountContext
+    @Binding var appearance: Appearance
+    @Binding var lockEnabled: Bool
+    @Binding var lockGrace: Int
+    let lockGraceOptions: [(Int, String)]
+    let lockAvailable: Bool
+    let signOut: () async -> Void
+    @Environment(\.dismiss) private var dismiss
+    @State private var confirmSignOut = false
+    @State private var signingOut = false
+
+    public init(
+        context: AccountContext, appearance: Binding<Appearance>, lockEnabled: Binding<Bool>, lockGrace: Binding<Int>,
+        lockGraceOptions: [(Int, String)], lockAvailable: Bool, signOut: @escaping () async -> Void
+    ) {
+        self.context = context
+        self._appearance = appearance
+        self._lockEnabled = lockEnabled
+        self._lockGrace = lockGrace
+        self.lockGraceOptions = lockGraceOptions
+        self.lockAvailable = lockAvailable
+        self.signOut = signOut
+    }
+
+    public var body: some View {
+        NavigationStack {
+            Form {
+                Section {
+                    LabeledContent(L("Workspace"), value: context.account.tenantName)
+                    LabeledContent(L("Signed in as"), value: context.account.userName)
+                    LabeledContent(L("Role"), value: RoleLabel.title(context.account.role))
+                    LabeledContent(L("Instance")) {
+                        Text(InstanceAddress.display(context.account.instance))
+                            .textSelection(.enabled)
+                    }
+                    if context.account.isDemo {
+                        Text(L("This is the demo. Its data is sample data and is reset regularly."))
+                            .font(.footnote)
+                            .foregroundStyle(Palette.muted)
+                    }
+                } header: {
+                    Text(L("Account"))
+                }
+
+                Section(L("Appearance")) {
+                    Picker(L("Appearance"), selection: $appearance) {
+                        ForEach(Appearance.allCases) { option in
+                            Text(option.title).tag(option)
+                        }
+                    }
+                    .pickerStyle(.segmented)
+                    .accessibilityIdentifier("settings.appearance")
+                }
+
+                Section {
+                    Toggle(L("App lock"), isOn: $lockEnabled)
+                        .disabled(!lockAvailable)
+                        .accessibilityIdentifier("settings.lock")
+                    if lockEnabled {
+                        Picker(L("Require unlock"), selection: $lockGrace) {
+                            ForEach(lockGraceOptions, id: \.0) { option in
+                                Text(option.1).tag(option.0)
+                            }
+                        }
+                    }
+                } header: {
+                    Text(L("Security"))
+                } footer: {
+                    Text(lockAvailable
+                        ? L("With the app lock on, MetriOwl asks for Face ID, Touch ID or your passcode and hides its content in the app switcher.")
+                        : L("Set a device passcode in Settings to use the app lock."))
+                }
+
+                Section {
+                    Button(role: .destructive) {
+                        confirmSignOut = true
+                    } label: {
+                        if signingOut {
+                            ProgressView()
+                        } else {
+                            Text(L("Sign Out"))
+                        }
+                    }
+                    .disabled(signingOut)
+                    .accessibilityIdentifier("settings.signOut")
+                } footer: {
+                    Text(L("Signing out removes this device from your instance and deletes all data of the account from this device."))
+                }
+
+                Section {
+                    LabeledContent(L("App version"), value: Self.appVersion)
+                    LabeledContent(L("Instance version"), value: context.meta.version)
+                }
+            }
+            .navigationTitle(L("Account"))
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .confirmationAction) {
+                    Button(L("Done")) { dismiss() }
+                }
+            }
+            .confirmationDialog(L("Sign out of MetriOwl?"), isPresented: $confirmSignOut, titleVisibility: .visible) {
+                Button(L("Sign Out"), role: .destructive) {
+                    signingOut = true
+                    Task {
+                        await signOut()
+                        signingOut = false
+                    }
+                }
+                Button(L("Cancel"), role: .cancel) {}
+            } message: {
+                Text(L("All data of this account will be deleted from this device."))
+            }
+        }
+    }
+
+    static var appVersion: String {
+        let version = Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "–"
+        let build = Bundle.main.object(forInfoDictionaryKey: "CFBundleVersion") as? String ?? "–"
+        return "\(version) (\(build))"
+    }
+}
+
+public enum RoleLabel {
+    public static func title(_ role: String) -> String {
+        switch role {
+        case "admin": L("Admin")
+        case "editor": L("Editor")
+        case "viewer": L("Viewer")
+        default: role
+        }
+    }
+}

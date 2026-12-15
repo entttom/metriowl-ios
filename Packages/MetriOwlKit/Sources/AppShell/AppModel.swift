@@ -1,0 +1,210 @@
+import Connect
+import Core
+import Foundation
+import Observation
+import Strings
+
+/// The state of the app: launching, signed out (start screen) or signed in with exactly one account.
+@MainActor
+@Observable
+public final class AppModel {
+    public enum Phase {
+        case launching
+        case signedOut(notice: String?)
+        case signedIn(AccountContext)
+    }
+
+    public private(set) var phase: Phase = .launching
+    /// A message for an alert (connect link while signed in, for example).
+    public var alert: String?
+    public let connect: ConnectModel
+    public let accounts: AccountService
+    public let lock: AppLock
+
+    let cache: ResponseCache
+    let transport: any HTTPTransport
+    let now: () -> Date
+    private let relay: SessionEndRelay
+
+    /// How often the capabilities of the instance are read again (design.md, decision 15).
+    static let metaMaxAge: TimeInterval = 24 * 60 * 60
+
+    public convenience init(environment: [String: String] = ProcessInfo.processInfo.environment) {
+        if let mock = MockTransport.fromEnvironment(environment) {
+            let root = FileManager.default.temporaryDirectory.appending(path: "metriowl-mock-\(UUID().uuidString)")
+            let store = MemoryCredentialStore(
+                environment["METRIOWL_MOCK_SIGNED_IN"] == "1" ? Self.mockSession() : nil)
+            self.init(
+                store: store, pending: MemoryCredentialStore(), cache: ResponseCache(root: root), transport: mock,
+                lockDefaults: UserDefaults(suiteName: "metriowl-mock-\(UUID().uuidString)") ?? .standard)
+            connect.browserOverride = { url, _ in
+                let state = URLComponents(url: url, resolvingAgainstBaseURL: false)?.queryItems?
+                    .first { $0.name == "state" }?.value ?? ""
+                if environment["METRIOWL_MOCK_SIGN_IN"] == "cancel" { throw CancellationError() }
+                return URL(string: "\(AuthorizationRequest.redirectURI)?code=mock&state=\(state)")!
+            }
+        } else {
+            self.init(
+                store: KeychainCredentialStore(),
+                pending: KeychainCredentialStore(service: "com.metriowl.app.pending-sign-out"),
+                cache: ResponseCache(), transport: URLSessionTransport(), lockDefaults: AppGroup.defaults)
+        }
+    }
+
+    init(
+        store: any CredentialStore, pending: any CredentialStore, cache: ResponseCache, transport: any HTTPTransport,
+        lockDefaults: UserDefaults, now: @escaping () -> Date = { .now }
+    ) {
+        let relay = SessionEndRelay()
+        let accounts = AccountService(
+            store: store, pending: pending, cache: cache, transport: transport,
+            onSessionEnded: { await relay.fire() })
+        self.relay = relay
+        self.accounts = accounts
+        self.cache = cache
+        self.transport = transport
+        self.now = now
+        self.lock = AppLock(defaults: lockDefaults)
+        var signedIn: ((Account, Meta) -> Void)?
+        self.connect = ConnectModel(check: InstanceCheck(transport: transport), accounts: accounts) { account, meta in
+            signedIn?(account, meta)
+        }
+        signedIn = { [weak self] account, meta in self?.didSignIn(account, meta: meta) }
+        relay.handler = { [weak self] in self?.sessionEnded() }
+    }
+
+    // MARK: Launch and return
+
+    public func start() async {
+        await accounts.completePendingSignOut()
+        guard let account = accounts.currentAccount else {
+            phase = .signedOut(notice: nil)
+            return
+        }
+        let meta = cache.read(Meta.self, account: account.id, key: "meta")?.value
+        let permissions = cache.read(PermissionsMe.self, account: account.id, key: "permissions")?.value
+        if let meta {
+            phase = .signedIn(makeContext(account, meta: meta, permissions: permissions))
+            lock.appLaunched()
+            await refresh(force: false)
+        } else {
+            // Signed in, but nothing cached (first launch after an update): read the instance before showing anything.
+            await loadMeta(for: account)
+        }
+    }
+
+    /// Back in the foreground: finish a postponed sign-out, read capabilities once a day, permissions every time.
+    public func returnedToForeground() async {
+        await accounts.completePendingSignOut()
+        await refresh(force: false)
+    }
+
+    func refresh(force: Bool) async {
+        guard case .signedIn(var context) = phase else { return }
+        let account = context.account
+        let fetched = cache.read(Meta.self, account: account.id, key: "meta")?.fetchedAt ?? .distantPast
+        if force || now().timeIntervalSince(fetched) > Self.metaMaxAge {
+            if case .success(let found) = await InstanceCheck(transport: transport).check(address: account.instance) {
+                cache.write(found.meta, account: account.id, key: "meta")
+                context.meta = found.meta
+            }
+        }
+        do {
+            let permissions: PermissionsMe = try await context.client.data(APIRequest(.permissionsMeGet))
+            cache.write(permissions, account: account.id, key: "permissions")
+            context.permissions = permissions
+            if permissions.hasFinancialAccess == false {
+                // Financial access may have been revoked: no amount may stay on the device (spec app-home).
+                cache.stripAmounts(account: account.id)
+            }
+        } catch APIError.sessionEnded {
+            await endSession()
+            return
+        } catch {
+            AppLog.ui.notice("Permissions not refreshed")
+        }
+        guard case .signedIn(let current) = phase, current.account.id == account.id else { return }
+        phase = .signedIn(context)
+    }
+
+    private func loadMeta(for account: Account) async {
+        switch await InstanceCheck(transport: transport).check(address: account.instance) {
+        case .success(let found):
+            cache.write(found.meta, account: account.id, key: "meta")
+            phase = .signedIn(makeContext(account, meta: found.meta, permissions: nil))
+            lock.appLaunched()
+            await refresh(force: false)
+        case .failure:
+            // Offline at the first launch: work with what a current instance offers; refreshed on the next return.
+            let meta = Meta(version: "", apiLevel: 1, capabilities: [.deviceSignIn, .homeSummary])
+            phase = .signedIn(makeContext(account, meta: meta, permissions: nil))
+            lock.appLaunched()
+        }
+    }
+
+    // MARK: Sign-in, sign-out, end of session
+
+    func didSignIn(_ account: Account, meta: Meta) {
+        cache.write(meta, account: account.id, key: "meta")
+        phase = .signedIn(makeContext(account, meta: meta, permissions: nil))
+        Task { await refresh(force: false) }
+    }
+
+    public func signOut() async {
+        phase = .signedOut(notice: nil)
+        connect.back()
+        await accounts.signOut()
+    }
+
+    /// The instance no longer accepts the session (device removed in the web, session ended).
+    func sessionEnded() {
+        cache.deleteAll()
+        connect.back()
+        phase = .signedOut(notice: APIError.sessionEnded.message)
+    }
+
+    func endSession() async {
+        await accounts.endLocally()
+        sessionEnded()
+    }
+
+    private func makeContext(_ account: Account, meta: Meta, permissions: PermissionsMe?) -> AccountContext {
+        AccountContext(
+            account: account, client: accounts.client(for: account), cache: cache, meta: meta,
+            permissions: permissions, endSession: { [weak self] in await self?.endSession() })
+    }
+
+    // MARK: Links
+
+    /// `https://metriowl.com/connect#<address>` from the camera or another app (spec "Verbinden per QR-Code").
+    public func handle(url: URL) async {
+        guard let address = InstanceAddress.fromConnectLink(url) else { return }
+        switch phase {
+        case .signedIn(let context):
+            if context.account.instance != address {
+                alert = L("You're already signed in. Sign out first to connect another instance.")
+            }
+        case .signedOut, .launching:
+            await connect.open(connectLink: address)
+        }
+    }
+
+    static func mockSession() -> StoredSession {
+        StoredSession(
+            account: Account(
+                instance: MockTransport.instance, tenantID: "5bc4371e-7140-4443-be2d-b7e73e1d49d5",
+                tenantName: "Demo Workspace", userID: "2ee3c313-b699-4535-a0a8-0f6bf5afca88", userName: "Alex Berger",
+                role: "admin", isDemo: true),
+            tokens: Tokens(accessToken: "mock-access", refreshToken: "mock-refresh", accessExpiresAt: .distantFuture))
+    }
+}
+
+/// Lets the session manager, created before the model, reach it.
+@MainActor
+final class SessionEndRelay: Sendable {
+    var handler: (() -> Void)?
+
+    nonisolated func fire() async {
+        await MainActor.run { handler?() }
+    }
+}

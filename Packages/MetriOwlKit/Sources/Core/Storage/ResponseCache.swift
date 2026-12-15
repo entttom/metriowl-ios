@@ -78,6 +78,20 @@ public final class ResponseCache: Sendable {
         try? FileManager.default.removeItem(at: root.appendingPathComponent("accounts", isDirectory: true))
     }
 
+    /// After financial access was revoked: the start page keeps its counts but loses every amount, and cached sales
+    /// answers (keys starting with `sales`) are deleted (spec mobile/app-home, "Umsatz nur mit Finanzzugriff").
+    public func stripAmounts(account: String) {
+        let files = (try? FileManager.default.contentsOfDirectory(at: folder(account), includingPropertiesForKeys: nil)) ?? []
+        for url in files {
+            let key = url.deletingPathExtension().lastPathComponent
+            if key.hasPrefix("sales") {
+                try? FileManager.default.removeItem(at: url)
+            } else if key.hasPrefix("home"), let cached = read(HomeSummary.self, account: account, key: key) {
+                write(cached.value.withoutAmounts(), account: account, key: key, at: cached.fetchedAt)
+            }
+        }
+    }
+
     public func isExcludedFromBackup(account: String) -> Bool {
         (try? folder(account).resourceValues(forKeys: [.isExcludedFromBackupKey]).isExcludedFromBackup) ?? false
     }
