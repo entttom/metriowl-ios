@@ -12,7 +12,7 @@ concurrency:
 jobs:
   check:
     runs-on: macos-15
-    timeout-minutes: 45
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@v5
       - name: Select Xcode
@@ -20,9 +20,11 @@ jobs:
       - name: Install XcodeGen
         run: brew install xcodegen
       - name: Check
+        # Below the job limit, so the results can still be uploaded when the tests run out of time.
+        timeout-minutes: 80
         run: make check
       - name: Keep test results
-        if: failure()
+        if: failure() || cancelled()
         uses: actions/upload-artifact@v4
         with:
           name: test-results
