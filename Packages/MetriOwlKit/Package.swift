@@ -26,7 +26,7 @@ let package = Package(
     ],
     dependencies: [
         // The maker's own SDK: usage analytics and "Help and Feedback" (design.md, decision 17).
-        .package(url: "https://github.com/entttom/metriowl-swift", exact: "0.3.0"),
+        .package(url: "https://github.com/entttom/metriowl-swift", exact: "0.3.1"),
     ],
     targets: [
         .target(name: "Core", dependencies: ["Strings"], swiftSettings: strictSwift),
