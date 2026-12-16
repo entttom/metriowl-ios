@@ -1,9 +1,12 @@
 name: CI
 
+# Pushes to main are checked locally with `make check` before they go up; the CI runs on pull requests,
+# once a week on main (the only check with the oldest supported Xcode) and when started by hand.
 on:
-  push:
-    branches: [main]
   pull_request:
+  schedule:
+    - cron: "0 3 * * 0" # Sunday 03:00 UTC
+  workflow_dispatch:
 
 concurrency:
   group: ci-${{ github.ref }}
