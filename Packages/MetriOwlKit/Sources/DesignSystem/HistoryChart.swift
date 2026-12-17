@@ -90,7 +90,7 @@ public struct HistoryChart: View {
         .chartXAxis {
             AxisMarks(values: .automatic(desiredCount: 4)) {
                 AxisGridLine().foregroundStyle(Palette.line)
-                AxisValueLabel(format: .dateTime.day().month(.abbreviated))
+                AxisValueLabel(format: .dateTime.day().month(.abbreviated).locale(Format.locale))
             }
         }
         .chartYAxis {

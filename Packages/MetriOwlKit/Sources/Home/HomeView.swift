@@ -176,7 +176,7 @@ public struct HomeView: View {
     private var ratingRing: some View {
         let rating = model.summary?.rating
         return VStack(spacing: 8) {
-            Ring(fraction: rating?.average.map { $0 / 5 }) {
+            Ring(fraction: rating?.average.map { $0 / 5 }, launchSlot: 0) {
                 RingValue(Format.rating(rating?.average), unit: L("of 5"))
             }
             .frame(maxWidth: 140)
@@ -199,7 +199,7 @@ public struct HomeView: View {
         VStack(spacing: 8) {
             switch model.rightRing {
             case .goal(let share, let achieved, let goal):
-                Ring(fraction: share) { RingValue(Format.percent(share), unit: L("of goal")) }
+                Ring(fraction: share, launchSlot: 1) { RingValue(Format.percent(share), unit: L("of goal")) }
                     .frame(maxWidth: 140)
                 Text(L("Monthly goal"))
                     .font(.subheadline.weight(.semibold))
@@ -210,7 +210,7 @@ public struct HomeView: View {
                         .foregroundStyle(Palette.textSecondary)
                 }
             case .responseRate(let rate):
-                Ring(fraction: rate) { RingValue(Format.percent(rate), unit: L("answered")) }
+                Ring(fraction: rate, launchSlot: 1) { RingValue(Format.percent(rate), unit: L("answered")) }
                     .frame(maxWidth: 140)
                 Text(L("Response rate"))
                     .font(.subheadline.weight(.semibold))

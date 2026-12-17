@@ -11,6 +11,7 @@ public struct RootView: View {
     @State private var model: AppModel
     @AppStorage(Appearance.storageKey, store: AppGroup.defaults) private var appearance = Appearance.automatic
     @Environment(\.scenePhase) private var scenePhase
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     public init(model: AppModel) {
         _model = State(initialValue: model)
@@ -26,16 +27,37 @@ public struct RootView: View {
             case .signedIn(let context):
                 MainTabs(context: context, model: model, appearance: $appearance)
                     .environment(\.accountContext, context)
+                    // Under the lock the content stays loaded (each area keeps its state) but is not drawn.
+                    .opacity(LockCover.covers(lock: model.lock, active: scenePhase == .active) ? 0 : 1)
+                    .accessibilityHidden(LockCover.covers(lock: model.lock, active: scenePhase == .active))
             }
             if case .signedIn = model.phase, model.notifications.showsPrimer {
                 NotificationPrimerView(coordinator: model.notifications)
                     .transition(.move(edge: .bottom))
             }
-            if case .signedIn = model.phase, model.lock.isEnabled, model.lock.isLocked || scenePhase != .active {
+            if case .signedIn = model.phase, LockCover.covers(lock: model.lock, active: scenePhase == .active) {
                 LockCover(lock: model.lock, showsUnlock: model.lock.isLocked && scenePhase == .active)
                     .transition(.opacity)
             }
+            if let style = model.launchStyle {
+                LaunchAnimationView(style: style, targets: launchTargets) { model.finishLaunch() }
+            }
+            if model.isMock, let played = model.launchPlayed {
+                // For the UI tests only: what the cold start showed and when "Today" had its rings.
+                Text("\(played.rawValue) \(model.firstContentAfter.map { String(format: "%.3f", $0) } ?? "-")")
+                    .font(.caption2)
+                    .opacity(0.01)
+                    .allowsHitTesting(false)
+                    .accessibilityIdentifier("launch.played")
+            }
         }
+        .environment(
+            \.launchRingReporter,
+            LaunchRingReporter { [model] slot, circle, fraction in
+                model.launchRing(slot, circle: circle, fraction: fraction)
+            }
+        )
+        .onAppear { model.beginLaunch(reduceMotion: reduceMotion) }
         .tint(Palette.accent)
         .preferredColorScheme(appearance.colorScheme)
         .task { await model.start() }
@@ -68,15 +90,24 @@ public struct RootView: View {
     }
 }
 
-/// Same picture as the launch screen: the owl with closed eyes on the page background.
+/// Same picture as the launch screen: the owl with closed eyes in the middle of the screen, not of the safe area.
 struct LaunchCover: View {
     var body: some View {
         ZStack {
-            Palette.background.ignoresSafeArea()
+            Palette.background
             OwlView(eyesOpen: false)
-                .frame(width: 120, height: 120)
+                .frame(width: LaunchFrame.tileSide, height: LaunchFrame.tileSide)
                 .accessibilityHidden(true)
         }
+        .ignoresSafeArea()
+    }
+}
+
+extension RootView {
+    /// Both rings of "Today", once laid out; otherwise the owl only opens its eyes.
+    var launchTargets: [LaunchFrame.Target] {
+        guard let left = model.launchTargets[0], let right = model.launchTargets[1] else { return [] }
+        return [left, right]
     }
 }
 
@@ -84,6 +115,12 @@ struct LaunchCover: View {
 struct LockCover: View {
     let lock: AppLock
     let showsUnlock: Bool
+
+    /// Spec mobile/app-connection, "App-Übersicht": with the lock on, the content is hidden as soon as the app is no
+    /// longer active, so the system's snapshot for the app switcher shows only the owl.
+    static func covers(lock: AppLock, active: Bool) -> Bool {
+        lock.isEnabled && (lock.isLocked || !active)
+    }
 
     var body: some View {
         ZStack {
@@ -102,6 +139,9 @@ struct LockCover: View {
                 }
             }
         }
+        // VoiceOver stays on the cover; the content below it is not read out.
+        .accessibilityElement(children: .contain)
+        .accessibilityAddTraits(.isModal)
         .task(id: showsUnlock) {
             if showsUnlock { await lock.unlock() }
         }

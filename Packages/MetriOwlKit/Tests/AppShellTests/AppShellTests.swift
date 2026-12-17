@@ -1,5 +1,7 @@
 @testable import AppShell
 @testable import Core
+import CoreGraphics
+import DesignSystem
 import Foundation
 import Testing
 
@@ -78,6 +80,83 @@ import Testing
         let stored = try #require(cache.read(HomeSummary.self, account: account.id, key: "home")?.value)
         #expect(!stored.hasAmounts)
     }
+
+    // MARK: Launch animation (spec mobile/app-experience, "Startanimation")
+
+    @Test func coldStartPlaysTheAnimationOnce() async {
+        let (model, _) = model(signedIn: true)
+        model.beginLaunch(reduceMotion: false)
+        #expect(model.launchStyle == .full)
+        #expect(model.launchPlayed == .full)
+        model.finishLaunch()
+        // A second window or the return from the background: no animation.
+        model.beginLaunch(reduceMotion: false)
+        #expect(model.launchStyle == nil)
+    }
+
+    @Test func reduceMotionFades() {
+        let (model, _) = model(signedIn: true)
+        model.beginLaunch(reduceMotion: true)
+        #expect(model.launchStyle == .fade)
+    }
+
+    @Test func widgetLinkOpensWithoutAnimation() async {
+        let (model, _) = model(signedIn: true)
+        await model.handle(url: URL(string: "metriowl://open?route=reviews")!)
+        model.beginLaunch(reduceMotion: false)
+        #expect(model.launchStyle == nil)
+        #expect(model.launchPlayed == LaunchStyle.none)
+    }
+
+    @Test func notificationArrivingDuringTheAnimationEndsIt() async {
+        let (model, _) = model(signedIn: true)
+        await model.start()
+        model.beginLaunch(reduceMotion: false)
+        #expect(model.launchStyle == .full)
+        await model.handleNotificationResponse(action: AppModel.defaultAction, userInfo: [:], text: nil)
+        #expect(model.launchStyle == nil)
+        #expect(model.launchPlayed == LaunchStyle.none)
+    }
+
+    @Test func appLockShowsNoAnimation() {
+        let (model, _) = model(signedIn: true)
+        model.lock.isEnabled = true
+        model.beginLaunch(reduceMotion: false)
+        #expect(model.launchStyle == nil)
+    }
+
+    @Test func ringsOfTodayAreCollectedOnlyWhileTheAnimationRuns() {
+        let (model, _) = model(signedIn: true)
+        model.beginLaunch(reduceMotion: false)
+        model.launchRing(0, circle: CGRect(x: 1, y: 2, width: 3, height: 3), fraction: nil)
+        model.launchRing(0, circle: nil, fraction: 0.5)
+        #expect(model.launchTargets[0] == LaunchFrame.Target(circle: CGRect(x: 1, y: 2, width: 3, height: 3), fraction: 0.5))
+        #expect(model.firstContentAfter != nil)
+        model.finishLaunch()
+        model.launchRing(1, circle: CGRect(x: 1, y: 2, width: 3, height: 3), fraction: 0.5)
+        #expect(model.launchTargets.isEmpty)
+    }
+
+    /// Spec mobile/app-home, "Aktualität": the screens reload when the count changes.
+    @Test func returnAndArrivingNotificationReloadTheScreens() async {
+        let (model, _) = model(signedIn: true)
+        await model.start()
+        let before = model.foregroundCount
+        await model.returnedToForeground()
+        #expect(model.foregroundCount == before + 1)
+        _ = model.notificationArrived(["kind": "review.assigned"])
+        #expect(model.foregroundCount == before + 2)
+    }
+
+    @Test func theAnimationDoesNotHoldBackTheStart() async {
+        // The animation only covers the screen: "Today" is ready as soon as the cache is read, while it runs.
+        let (model, _) = model(signedIn: true)
+        model.beginLaunch(reduceMotion: false)
+        await model.start()
+        guard case .signedIn = model.phase else { Issue.record("expected signed in"); return }
+        #expect(model.launchStyle == .full)
+    }
+
 }
 
 @MainActor
@@ -119,6 +198,17 @@ import Testing
         await lock.enable(true)
         #expect(!lock.isEnabled)
     }
+
+    @Test func appSwitcherShowsNoContentWhileTheLockIsOn() async {
+        let clock = Clock()
+        let lock = lock(clock: clock)
+        #expect(!LockCover.covers(lock: lock, active: false))
+        await lock.enable(true)
+        #expect(!LockCover.covers(lock: lock, active: true))
+        #expect(LockCover.covers(lock: lock, active: false))
+        lock.appLaunched()
+        #expect(LockCover.covers(lock: lock, active: true))
+    }
 }
 
 /// Instance with an editor who lost financial access.
@@ -129,4 +219,5 @@ struct StubTransport: HTTPTransport {
             : #"{"data":{"service":"metriowl","version":"1.0.0","apiLevel":1,"capabilities":["device-sign-in"]}}"#
         return (Data(body.utf8), HTTPURLResponse(url: request.url!, statusCode: 200, httpVersion: nil, headerFields: nil)!)
     }
+
 }

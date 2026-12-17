@@ -6,11 +6,16 @@ import SwiftUI
 /// as digits, so the ring never carries information by colour alone.
 public struct Ring<Center: View>: View {
     var fraction: Double?
+    var launchSlot: Int?
     var center: Center
+    @Environment(\.launchRingReporter) private var launchRingReporter
 
-    /// - Parameter fraction: 0…1 (or more); `nil` draws only the track and a dash in the middle.
-    public init(fraction: Double?, @ViewBuilder center: () -> Center) {
+    /// - Parameters:
+    ///   - fraction: 0…1 (or more); `nil` draws only the track and a dash in the middle.
+    ///   - launchSlot: 0 or 1 for the two rings of "Today", where the eye rings of the launch animation end.
+    public init(fraction: Double?, launchSlot: Int? = nil, @ViewBuilder center: () -> Center) {
         self.fraction = fraction
+        self.launchSlot = launchSlot
         self.center = center()
     }
 
@@ -31,11 +36,21 @@ public struct Ring<Center: View>: View {
                             style: StrokeStyle(lineWidth: line, lineCap: .round))
                         .rotationEffect(.degrees(-90))
                 }
+                // The ring does not grow with the text size, so its value stops growing at xxxLarge (it would turn
+                // into "1…" at the largest sizes); the label under the ring still grows.
                 center
                     .padding(line * 1.2)
                     .minimumScaleFactor(0.5)
+                    .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
             }
             .frame(width: side, height: side)
+            .onGeometryChange(for: CGRect.self, of: { $0.frame(in: .global) }) { circle in
+                if let launchSlot { launchRingReporter?.report(launchSlot, circle: circle, fraction: fraction) }
+            }
+            .onChange(of: fraction) { _, fraction in
+                // The value arrives after the layout (cache read, then network): report it again.
+                if let launchSlot { launchRingReporter?.report(launchSlot, circle: nil, fraction: fraction) }
+            }
             .frame(maxWidth: .infinity, maxHeight: .infinity)
         }
         .aspectRatio(1, contentMode: .fit)

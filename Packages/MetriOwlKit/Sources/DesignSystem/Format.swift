@@ -3,7 +3,7 @@ import Strings
 
 /// Numbers as the web shows them, in the app's language.
 public enum Format {
-    static var locale: Locale { Locale(identifier: Strings.bundle.preferredLocalizations.first ?? "en") }
+    static var locale: Locale { Locale(identifier: Strings.language ?? Strings.bundle.preferredLocalizations.first ?? "en") }
 
     public static func rating(_ value: Double?) -> String? {
         value.map { $0.formatted(.number.precision(.fractionLength(1)).locale(locale)) }

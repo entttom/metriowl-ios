@@ -44,7 +44,7 @@ final class AppDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCent
         _ center: UNUserNotificationCenter, willPresent notification: UNNotification
     ) async -> UNNotificationPresentationOptions {
         let info = Self.strings(notification.request.content.userInfo)
-        let shows = await MainActor.run { self.model.showsBanner(for: info) }
+        let shows = await MainActor.run { self.model.notificationArrived(info) }
         return shows ? [.banner, .list, .sound, .badge] : []
     }
 

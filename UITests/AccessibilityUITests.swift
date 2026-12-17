@@ -27,6 +27,8 @@ final class AccessibilityUITests: XCTestCase {
                     [.tabBar, .navigationBar, .searchField].contains(element.elementType) {
                     return true
                 }
+                // The invisible marker for the launch animation tests exists only in mock launches.
+                if issue.element?.identifier == "launch.played" { return true }
                 let element = issue.element.map { "\($0.elementType.rawValue) '\($0.identifier)' '\($0.label)'" } ?? "-"
                 XCTFail("\(screen): \(issue.compactDescription) at \(element): \(issue.detailedDescription)", file: file, line: line)
                 return true

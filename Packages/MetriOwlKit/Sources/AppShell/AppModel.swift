@@ -1,5 +1,6 @@
 import Connect
 import Core
+import DesignSystem
 import Foundation
 import Notifications
 import Observation
@@ -19,7 +20,8 @@ public final class AppModel {
     public private(set) var phase: Phase = .launching
     /// A message for an alert (connect link while signed in, for example).
     public var alert: String?
-    /// Counts returns to the foreground; screens reload when it changes (spec app-home, "Rückkehr in die App").
+    /// Counts returns to the foreground and notifications arriving while the app is open; screens reload when it
+    /// changes (spec app-home, "Rückkehr in die App" and "Mitteilung trifft ein").
     public private(set) var foregroundCount = 0
     public let connect: ConnectModel
     public let accounts: AccountService
@@ -33,6 +35,24 @@ public final class AppModel {
     let now: () -> Date
     private let relay: SessionEndRelay
 
+    // MARK: Launch animation (spec mobile/app-experience, "Startanimation")
+
+    /// The animation now running; `nil` before it is decided and once it is done.
+    public private(set) var launchStyle: LaunchStyle?
+    /// What the cold start showed (`none` too), for the UI tests.
+    public private(set) var launchPlayed: LaunchStyle?
+    /// Where the rings of "Today" stand while the animation runs (global coordinates).
+    public private(set) var launchTargets: [Int: LaunchFrame.Target] = [:]
+    /// Seconds from the creation of the model until the rings of "Today" were laid out, for the UI tests.
+    public private(set) var firstContentAfter: TimeInterval?
+    private var launchDecided = false
+    /// Mock launch for the UI tests.
+    public private(set) var isMock = false
+    private var opensDestination = false
+    /// `METRIOWL_LAUNCH_ANIMATION=off`: UI tests compare the start with and without the animation.
+    var launchAnimationOff = false
+    private let createdAt = Date()
+
     /// How often the capabilities of the instance are read again (design.md, decision 15).
     static let metaMaxAge: TimeInterval = 24 * 60 * 60
 
@@ -45,6 +65,13 @@ public final class AppModel {
                 environment["METRIOWL_MOCK_SIGNED_IN"] == "1"
                     ? Self.mockSession(demo: environment["METRIOWL_MOCK_ACCOUNT"] != "team") : nil)
             let defaults = UserDefaults(suiteName: "metriowl-mock-\(UUID().uuidString)") ?? .standard
+            // `METRIOWL_MOCK_ROUTE_REQUEST=reviews`: a widget or shortcut asked for this place before the app started.
+            if let text = environment["METRIOWL_MOCK_ROUTE_REQUEST"], let route = NotificationRoute(text: text) {
+                RouteRequests.open(route)
+            }
+            // `METRIOWL_MOCK_LOCK=grant|deny|once`: the app lock is on, and unlocking succeeds, fails, or succeeds once.
+            let mockLock = environment["METRIOWL_MOCK_LOCK"]
+            if mockLock != nil { defaults.set(true, forKey: AppLock.enabledKey) }
             // `METRIOWL_MOCK_NOTIFICATIONS=system` uses the real prompt of the simulator (one UI test checks it).
             let system: any NotificationSystem =
                 environment["METRIOWL_MOCK_NOTIFICATIONS"] == "system"
@@ -53,6 +80,10 @@ public final class AppModel {
             self.init(
                 store: store, pending: MemoryCredentialStore(), cache: ResponseCache(root: root), transport: mock,
                 lockDefaults: defaults,
+                authenticate: mockLock.map { answer -> @MainActor (String) async -> Bool in
+                    let unlock = MockUnlock(answer: answer)
+                    return { _ in unlock.next() }
+                } ?? AppLock.deviceOwnerAuthentication,
                 notifications: NotificationsCoordinator(
                     system: system, state: PushState(defaults: defaults), keys: MemoryPushKeyStore(), transport: mock,
                     environment: "sandbox",
@@ -76,11 +107,15 @@ public final class AppModel {
                     system: SystemNotifications(), transport: transport, environment: Self.pushEnvironment,
                     widgets: SystemWidgetPlacement()))
         }
+        launchAnimationOff = environment["METRIOWL_LAUNCH_ANIMATION"] == "off"
+        isMock = !(environment["METRIOWL_MOCK_DIR"] ?? "").isEmpty
     }
 
     init(
         store: any CredentialStore, pending: any CredentialStore, cache: ResponseCache, transport: any HTTPTransport,
-        lockDefaults: UserDefaults, notifications: NotificationsCoordinator? = nil, now: @escaping () -> Date = { .now }
+        lockDefaults: UserDefaults,
+        authenticate: @escaping @MainActor (String) async -> Bool = AppLock.deviceOwnerAuthentication,
+        notifications: NotificationsCoordinator? = nil, now: @escaping () -> Date = { .now }
     ) {
         let relay = SessionEndRelay()
         let accounts = AccountService(
@@ -91,7 +126,7 @@ public final class AppModel {
         self.cache = cache
         self.transport = transport
         self.now = now
-        self.lock = AppLock(defaults: lockDefaults)
+        self.lock = AppLock(defaults: lockDefaults, authenticate: authenticate)
         self.notifications =
             notifications
             ?? NotificationsCoordinator(
@@ -127,6 +162,46 @@ public final class AppModel {
             await loadMeta(for: account)
         }
         if let route = RouteRequests.take() { openRequested(route) }
+    }
+
+    /// Decides the animation of the cold start, once: at the first appearance of the first window. A later window
+    /// or a return from the background shows none.
+    public func beginLaunch(reduceMotion: Bool) {
+        guard !launchDecided else { return }
+        launchDecided = true
+        let style =
+            launchAnimationOff
+            ? .none
+            : LaunchStyle.decide(
+                reduceMotion: reduceMotion, opensDestination: opensDestination || RouteRequests.isPending(),
+                locked: lock.isEnabled)
+        launchPlayed = style
+        guard style != .none else { return }
+        launchStyle = style
+    }
+
+    /// A notification or widget opened the app: straight to the destination, without the animation.
+    func skipLaunchAnimation() {
+        opensDestination = true
+        guard launchStyle != nil else { return }
+        launchStyle = nil
+        launchPlayed = LaunchStyle.none
+    }
+
+    public func finishLaunch() {
+        launchStyle = nil
+        launchTargets = [:]
+    }
+
+    /// A ring of "Today" reports where it stands and its value.
+    public func launchRing(_ slot: Int, circle: CGRect?, fraction: Double?) {
+        if firstContentAfter == nil, circle != nil { firstContentAfter = Date().timeIntervalSince(createdAt) }
+        guard launchStyle != nil else { return }
+        if let circle {
+            launchTargets[slot] = LaunchFrame.Target(circle: circle, fraction: fraction)
+        } else if launchTargets[slot] != nil {
+            launchTargets[slot]?.fraction = fraction
+        }
     }
 
     func openRequested(_ route: NotificationRoute) {
@@ -250,6 +325,7 @@ public final class AppModel {
             return
         }
         guard action == Self.defaultAction, accounts.currentAccount != nil else { return }
+        skipLaunchAnimation()
         pendingRoute = userInfo[NotificationPresentation.routeKey].flatMap(NotificationRoute.init(text:)) ?? .inbox
     }
 
@@ -257,9 +333,12 @@ public final class AppModel {
     nonisolated public static let defaultAction = "com.apple.UNNotificationDefaultActionIdentifier"
 
     /// A notification arrives while the app is open: no banner for the chat on screen (spec mobile/app-support,
-    /// "Neue Nachrichten im offenen Chat").
-    public func showsBanner(for userInfo: [String: String]) -> Bool {
-        OpenConversation.showsBanner(for: userInfo as [AnyHashable: Any])
+    /// "Neue Nachrichten im offenen Chat"), and the open screens load what it announces (spec mobile/app-home,
+    /// "Mitteilung trifft ein").
+    /// - Returns: whether the system shows the banner.
+    public func notificationArrived(_ userInfo: [String: String]) -> Bool {
+        foregroundCount += 1
+        return OpenConversation.showsBanner(for: userInfo as [AnyHashable: Any])
     }
 
     // MARK: Links
@@ -268,6 +347,7 @@ public final class AppModel {
     public func handle(url: URL) async {
         // A widget, the control or a shortcut (spec mobile/app-widgets, "Antippen und Aktionen").
         if let route = NotificationRoute(url: url) {
+            skipLaunchAnimation()
             if case .signedIn = phase { pendingRoute = route }
             return
         }
@@ -289,6 +369,22 @@ public final class AppModel {
                 tenantName: "Demo Workspace", userID: "2ee3c313-b699-4535-a0a8-0f6bf5afca88", userName: "Alex Berger",
                 role: "admin", isDemo: demo),
             tokens: Tokens(accessToken: "mock-access", refreshToken: "mock-refresh", accessExpiresAt: .distantFuture))
+    }
+}
+
+/// Unlocking in mock launches for the UI tests.
+@MainActor
+final class MockUnlock {
+    let answer: String
+    private var calls = 0
+
+    init(answer: String) {
+        self.answer = answer
+    }
+
+    func next() -> Bool {
+        calls += 1
+        return answer == "grant" || (answer == "once" && calls == 1)
     }
 }
 

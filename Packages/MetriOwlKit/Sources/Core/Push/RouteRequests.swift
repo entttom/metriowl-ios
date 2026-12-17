@@ -15,6 +15,11 @@ public enum RouteRequests {
         }
     }
 
+    /// Whether a widget, the control or a shortcut started the app with a destination (no launch animation then).
+    public static func isPending(defaults: UserDefaults = AppGroup.defaults) -> Bool {
+        defaults.string(forKey: key) != nil
+    }
+
     /// The waiting request, once.
     public static func take(defaults: UserDefaults = AppGroup.defaults) -> NotificationRoute? {
         guard let text = defaults.string(forKey: key) else { return nil }

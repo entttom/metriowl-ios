@@ -57,6 +57,8 @@ struct MainTabs: View {
             Tab(L("Reviews"), systemImage: "star.bubble", value: AppTab.reviews) {
                 ReviewsRoot(queue: queue, path: $reviewsPath, reloadTrigger: model.foregroundCount)
             }
+            // Reviews assigned to the person (spec mobile/app-experience, "Zähler").
+            .badge(home.summary?.reviews?.mine ?? 0)
             .accessibilityIdentifier("tab.reviews")
             Tab(L("Support"), systemImage: "bubble.left.and.bubble.right", value: AppTab.support) {
                 SupportRoot(inbox: inbox, path: $supportPath, reloadTrigger: model.foregroundCount)
