@@ -5,15 +5,7 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 
 DEVICE_NAME="${METRIOWL_TEST_DEVICE:-MetriOwl Test iPhone}"
-RUNTIME=$(xcrun simctl list runtimes -j | python3 -c '
-import json, sys
-runtimes = [r for r in json.load(sys.stdin)["runtimes"] if r["platform"] == "iOS" and r["isAvailable"]]
-runtimes.sort(key=lambda r: [int(x) for x in r["version"].split(".")])
-print(runtimes[-1]["identifier"])')
-DEVICE_TYPE=$(xcrun simctl list devicetypes -j | python3 -c '
-import json, sys
-types = [t["identifier"] for t in json.load(sys.stdin)["devicetypes"] if t["name"].startswith("iPhone") and "Pro" in t["name"] and "Max" not in t["name"]]
-print(sorted(types)[-1])')
+read -r RUNTIME DEVICE_TYPE < <(scripts/simulator.py iphone)
 UDID=$(xcrun simctl list devices -j | python3 -c "
 import json, sys
 for runtime, devices in json.load(sys.stdin)['devices'].items():
