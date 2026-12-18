@@ -63,8 +63,8 @@ targets:
         LSApplicationCategoryType: public.app-category.business
         # Usage analytics and "Help and Feedback" go to the maker's MetriOwl instance (design.md 17). Empty: the app
         # reports nothing and hides "Help and Feedback". The key is public (A-…), like any app key of the SDK.
-        MetriOwlTelemetryKey: ""
-        MetriOwlTelemetryHost: ""
+        MetriOwlTelemetryKey: A-SH-RU2HUNS3WCH4EBKHVVFKZBVJ
+        MetriOwlTelemetryHost: https://app.metriowl.com
         UILaunchScreen:
           UIColorName: LaunchBackground
           UIImageName: LaunchOwl

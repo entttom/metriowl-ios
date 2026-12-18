@@ -32,7 +32,8 @@ final class SystemUITests: XCTestCase {
         let usage = app.switches["settings.telemetry"]
         XCTAssertTrue(app.scrolledTo(usage))
         XCTAssertEqual(usage.value as? String, "1")
-        // Without the maker's instance in the build there is no "Help and Feedback".
-        XCTAssertFalse(app.buttons["settings.help"].exists)
+        // The build has the maker's instance (MetriOwlTelemetryKey and MetriOwlTelemetryHost in project.yml), so
+        // "Help and Feedback" is there; without them the app hides it.
+        XCTAssertTrue(app.scrolledTo(app.buttons["settings.help"]))
     }
 }

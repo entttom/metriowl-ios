@@ -46,9 +46,9 @@
 	<key>LSApplicationCategoryType</key>
 	<string>public.app-category.business</string>
 	<key>MetriOwlTelemetryHost</key>
-	<string></string>
+	<string>https://app.metriowl.com</string>
 	<key>MetriOwlTelemetryKey</key>
-	<string></string>
+	<string>A-SH-RU2HUNS3WCH4EBKHVVFKZBVJ</string>
 	<key>NSCameraUsageDescription</key>
 	<string>MetriOwl uses the camera to take photos you attach to a support reply.</string>
 	<key>NSFaceIDUsageDescription</key>
