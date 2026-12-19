@@ -104,7 +104,7 @@ public struct ConnectView: View {
                 }
                 .frame(maxWidth: .infinity, minHeight: 28)
             }
-            .buttonStyle(.borderedProminent)
+            .buttonStyle(.glassProminent)
             .controlSize(.large)
             .disabled(!model.canContinue)
             .accessibilityIdentifier("connect.continue")
@@ -176,7 +176,7 @@ public struct ConnectView: View {
                 }
                 .frame(maxWidth: .infinity, minHeight: 28)
             }
-            .buttonStyle(.borderedProminent)
+            .buttonStyle(.glassProminent)
             .controlSize(.large)
             .disabled({ if case .signingIn = model.step { true } else { false } }())
             .accessibilityIdentifier("connect.signIn")

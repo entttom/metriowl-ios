@@ -49,7 +49,7 @@ public struct NotificationPrimerView: View {
                     Text(L("Continue"))
                         .frame(maxWidth: .infinity)
                 }
-                .buttonStyle(.borderedProminent)
+                .buttonStyle(.glassProminent)
                 .controlSize(.large)
                 .disabled(busy)
                 .padding(.horizontal, 24)

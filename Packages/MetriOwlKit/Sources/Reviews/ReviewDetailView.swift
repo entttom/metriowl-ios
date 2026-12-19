@@ -11,7 +11,9 @@ public struct ReviewDetailView: View {
     @State private var overrideReason = ""
     @State private var confirmOverride = false
     @FocusState private var answerFocused: Bool
-    @State private var showsContext = true
+    /// nil follows the width: the context column opens by itself only where the review keeps enough room beside it.
+    @State private var showsContext: Bool?
+    @State private var detailWidth: CGFloat = 0
     @State private var isVisible = false
     @Environment(\.horizontalSizeClass) private var sizeClass
     @Environment(\.dismiss) private var dismiss
@@ -26,7 +28,7 @@ public struct ReviewDetailView: View {
             if model.notFound {
                 EmptyState(L("This review no longer exists"), message: L("The reviewer may have deleted it in the store, or you no longer have access to its app.")) {
                     Button(L("Back to the list")) { dismiss() }
-                        .buttonStyle(.borderedProminent)
+                        .buttonStyle(.glassProminent)
                 }
                 .accessibilityIdentifier("review.notFound")
             } else if let detail = model.detail {
@@ -111,11 +113,22 @@ public struct ReviewDetailView: View {
         .listStyle(.insetGrouped)
         .scrollDismissesKeyboard(.interactively)
         // On large screens history and similar reviews stand in a third column (spec "Große Bildschirme").
-        .inspector(isPresented: Binding(get: { sizeClass == .regular && showsContext }, set: { showsContext = $0 })) {
+        .inspector(isPresented: Binding(get: { contextShown }, set: { showsContext = $0 })) {
             List { contextSections(detail) }
                 .listStyle(.insetGrouped)
+                .inspectorColumnWidth(min: 280, ideal: 320, max: 400)
                 .accessibilityIdentifier("review.context")
         }
+        // Measured outside the inspector: the width of the whole detail column, with or without the context.
+        .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { detailWidth = $0 }
+    }
+
+    /// A detail column narrower than this (iPhone Duo unfolded, iPad 11" in landscape) would leave the review a sliver
+    /// beside the context, or the context would cover it.
+    private static let contextMinWidth: CGFloat = 900
+
+    private var contextShown: Bool {
+        sizeClass == .regular && (showsContext ?? (detailWidth >= Self.contextMinWidth))
     }
 
     @ViewBuilder private func contextSections(_ detail: ReviewDetail) -> some View {
@@ -290,7 +303,7 @@ public struct ReviewDetailView: View {
                     Spacer()
                 }
             }
-            .buttonStyle(.borderedProminent)
+            .buttonStyle(.glassProminent)
             .disabled(model.text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty || model.isPublishing || model.isOffline)
             .keyboardShortcut(.return, modifiers: .command)
             .accessibilityIdentifier("review.publish")
@@ -351,7 +364,7 @@ public struct ReviewDetailView: View {
     @ToolbarContentBuilder private var toolbar: some ToolbarContent {
         if sizeClass == .regular {
             ToolbarItem(placement: .topBarTrailing) {
-                Button { showsContext.toggle() } label: { Label(L("Context"), systemImage: "sidebar.trailing") }
+                Button { showsContext = !contextShown } label: { Label(L("Context"), systemImage: "sidebar.trailing") }
                     .accessibilityIdentifier("review.toggleContext")
             }
         }

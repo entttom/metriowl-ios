@@ -570,7 +570,7 @@ struct AnomalyRow: View {
             if let app { Text(app).font(.footnote).foregroundStyle(Palette.muted) }
             if canAcknowledge && !acknowledged {
                 Button(L("Acknowledge")) { Task { await acknowledge() } }
-                    .buttonStyle(.bordered)
+                    .buttonStyle(.glass)
                     .accessibilityIdentifier("metrics.anomaly.acknowledge")
             }
         }

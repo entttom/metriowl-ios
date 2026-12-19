@@ -49,7 +49,7 @@ public struct ApprovalsView: View {
                             Spacer()
                         }
                     }
-                    .buttonStyle(.borderedProminent)
+                    .buttonStyle(.glassProminent)
                     .disabled(model.approving != nil)
                     .accessibilityIdentifier("approvals.approve")
                 }

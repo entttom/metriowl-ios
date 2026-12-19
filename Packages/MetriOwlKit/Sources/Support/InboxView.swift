@@ -82,7 +82,7 @@ public struct InboxView: View {
                     url.append(path: "support")
                     openURL(url)
                 }
-                .buttonStyle(.borderedProminent)
+                .buttonStyle(.glassProminent)
             }
             .listRowSeparator(.hidden)
             .accessibilityIdentifier("support.notSetUp")

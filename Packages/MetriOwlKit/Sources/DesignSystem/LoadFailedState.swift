@@ -19,7 +19,7 @@ public struct LoadFailedState: View {
     public var body: some View {
         EmptyState(Self.heading(for: error, title: title), message: (error ?? .unreachable).message) {
             Button(L("Try again")) { Task { await retry() } }
-                .buttonStyle(.borderedProminent)
+                .buttonStyle(.glassProminent)
                 .accessibilityIdentifier("state.retry")
         }
     }

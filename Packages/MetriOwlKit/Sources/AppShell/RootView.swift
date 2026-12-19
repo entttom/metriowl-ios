@@ -133,7 +133,7 @@ struct LockCover: View {
                     Text(L("MetriOwl is locked"))
                         .font(.title3.weight(.semibold))
                     Button(L("Unlock")) { Task { await lock.unlock() } }
-                        .buttonStyle(.borderedProminent)
+                        .buttonStyle(.glassProminent)
                         .controlSize(.large)
                         .accessibilityIdentifier("lock.unlock")
                 }
