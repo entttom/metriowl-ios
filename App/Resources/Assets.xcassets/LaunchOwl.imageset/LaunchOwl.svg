@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 512 512" role="img" aria-labelledby="title">
+<svg xmlns="http://www.w3.org/2000/svg" width="152" height="152" viewBox="0 0 512 512" role="img" aria-labelledby="title">
   <!-- First frame of the launch animation (eyes closed). Same geometry as owl.svg; the ids name the parts the apps
        animate. Open eyes: pupils become circles (ry 4 -> 23). See README.md, "Startanimation". -->
   <title id="title">MetriOwl</title>

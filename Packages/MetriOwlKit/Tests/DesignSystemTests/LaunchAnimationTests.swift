@@ -24,11 +24,11 @@ import Testing
         #expect(frame.owl == 1)
         #expect(frame.cover == 1)
         #expect(frame.eyes.map(\.openness) == [0, 0])
-        // Tile of 120 pt in the middle of the screen; eyes at 190/322, 274 with radius 60 on the 512 grid.
-        let s = 120.0 / 512
+        // Tile of 152 pt in the middle of the screen; eyes at 190/322, 274 with radius 60 on the 512 grid.
+        let s = 152.0 / 512
         let left = frame.eyes[0].circle
-        #expect(abs(left.midX - (201 - 60 + 190 * s)) < 0.001)
-        #expect(abs(left.midY - (437 - 60 + 274 * s)) < 0.001)
+        #expect(abs(left.midX - (201 - 76 + 190 * s)) < 0.001)
+        #expect(abs(left.midY - (437 - 76 + 274 * s)) < 0.001)
         #expect(abs(left.width - 120 * s) < 0.001)
     }
 

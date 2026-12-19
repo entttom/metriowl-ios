@@ -70,7 +70,7 @@ public struct LaunchFrame: Equatable, Sendable {
     /// Without rings to move to (signed out, nothing loaded yet) the owl only opens its eyes and fades.
     public static let eyesOnlyTotal: TimeInterval = 0.6
     /// The tile of the launch screen, in points.
-    public static let tileSide: CGFloat = 120
+    public static let tileSide: CGFloat = 152
 
     /// Opacity of the tile, the body, the beak and the pupils.
     public var owl: Double
