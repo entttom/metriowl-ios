@@ -14,6 +14,9 @@ public struct PushPayload: Codable, Equatable, Sendable {
     public var reviewId: String?
     public var draftId: String?
     public var conversationId: String?
+    /// Unread notifications of the class action at sending time: the count on the app icon. Missing from older
+    /// instances.
+    public var badge: Int?
     public var sentAt: Date?
 
     public static func decode(_ data: Data) throws -> PushPayload {

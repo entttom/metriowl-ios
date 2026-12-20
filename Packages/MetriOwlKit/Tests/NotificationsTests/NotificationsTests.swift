@@ -329,6 +329,36 @@ enum Fixtures {
         #expect(state.needsRenewal)
     }
 
+    /// Scenario "Neue Mitteilung bei geschlossener App": the icon takes the count the message brings.
+    @Test func countFromTheMessageGoesOnTheIcon() throws {
+        let (file, keys) = try load()
+        for vector in file.vectors {
+            let payload = try PushPayload.decode(Data(vector.plaintext.utf8))
+            let shown = PushContent.fill(content(vector.body), keys: keys, state: Fixtures.state())
+            #expect(shown.badge == payload.badge.map { NSNumber(value: $0) }, "\(vector.name)")
+        }
+        let summary = try #require(file.vectors.first { $0.type == "summary" })
+        let shown = PushContent.fill(content(summary.body), keys: keys, state: Fixtures.state())
+        #expect(shown.badge == 2)
+    }
+
+    /// The person switched the count off on this device: the message leaves the icon alone.
+    @Test func countSwitchedOffLeavesTheIconAlone() throws {
+        let (file, keys) = try load()
+        let summary = try #require(file.vectors.first { $0.type == "summary" })
+        let state = Fixtures.state()
+        state.showsBadge = false
+        #expect(PushContent.fill(content(summary.body), keys: keys, state: state).badge == nil)
+    }
+
+    /// An unreadable message never changes the icon.
+    @Test func unreadableMessageLeavesTheIconAlone() throws {
+        let (file, keys) = try load()
+        for vector in file.unreadable {
+            #expect(PushContent.fill(content(vector.body), keys: keys, state: Fixtures.state()).badge == nil)
+        }
+    }
+
     /// Scenario "Betrag ohne Finanzzugriff": the instance withholds it, the app shows what came.
     @Test func salesAlertWithoutFinancialAccessShowsNoAmount() throws {
         let (file, keys) = try load()

@@ -23,6 +23,8 @@ public enum PushContent {
         content.threadIdentifier = presentation.threadIdentifier
         content.categoryIdentifier = presentation.category.rawValue
         content.targetContentIdentifier = presentation.route.text
+        // The count on the app icon follows the instance even while the app is not running (spec "Zahl am App-Symbol").
+        if let badge = payload.badge, state.showsBadge { content.badge = NSNumber(value: max(badge, 0)) }
         var info = content.userInfo
         info.removeValue(forKey: "e")
         for (key, value) in presentation.userInfo { info[key] = value }
