@@ -188,6 +188,74 @@
         }
       }
     },
+    "%d assigned to me": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%d mir zugewiesen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%d assigned to me"
+          }
+        }
+      }
+    },
+    "%d due today": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%d heute fällig"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%d due today"
+          }
+        }
+      }
+    },
+    "%d open support": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%d Support offen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%d open support"
+          }
+        }
+      }
+    },
+    "%d overdue": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%d überfällig"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%d overdue"
+          }
+        }
+      }
+    },
     "%d reviews": {
       "extractionState": "manual",
       "localizations": {
@@ -218,6 +286,47 @@
           "stringUnit": {
             "state": "translated",
             "value": "%d support"
+          }
+        }
+      }
+    },
+    "%lld apps": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld App"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld Apps"
+                }
+              }
+            }
+          }
+        },
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld app"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld apps"
+                }
+              }
+            }
           }
         }
       }
@@ -276,6 +385,47 @@
           "stringUnit": {
             "state": "translated",
             "value": "%lld of %lld characters"
+          }
+        }
+      }
+    },
+    "%lld reviews": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld Review"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld Reviews"
+                }
+              }
+            }
+          }
+        },
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld review"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld reviews"
+                }
+              }
+            }
           }
         }
       }
@@ -375,23 +525,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "1 star"
-          }
-        }
-      }
-    },
-    "30 days": {
-      "extractionState": "manual",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "30 Tage"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "30 days"
           }
         }
       }
@@ -545,6 +678,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "Active installations (30 days)"
+          }
+        }
+      }
+    },
+    "Active subscriptions": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aktive Abos"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Active subscriptions"
           }
         }
       }
@@ -1059,6 +1209,23 @@
         }
       }
     },
+    "App no longer available": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "App nicht mehr verfügbar"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "App no longer available"
+          }
+        }
+      }
+    },
     "App version": {
       "extractionState": "manual",
       "localizations": {
@@ -1467,19 +1634,19 @@
         }
       }
     },
-    "Average rating of the last 30 days.": {
+    "Average rating over the period you choose, with its trend.": {
       "extractionState": "manual",
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Durchschnittliche Bewertung der letzten 30 Tage."
+            "value": "Durchschnittliche Bewertung über den gewählten Zeitraum, mit Verlauf."
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Average rating of the last 30 days."
+            "value": "Average rating over the period you choose, with its trend."
           }
         }
       }
@@ -2504,6 +2671,23 @@
         }
       }
     },
+    "Due today": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Heute fällig"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Due today"
+          }
+        }
+      }
+    },
     "Earlier messages": {
       "extractionState": "manual",
       "localizations": {
@@ -2555,23 +2739,6 @@
         }
       }
     },
-    "Earnings of the last day with the trend of 14 days and the monthly goal.": {
-      "extractionState": "manual",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Umsatz des letzten Tages mit dem Verlauf von 14 Tagen und dem Monatsziel."
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Earnings of the last day with the trend of 14 days and the monthly goal."
-          }
-        }
-      }
-    },
     "Earnings on %@": {
       "extractionState": "manual",
       "localizations": {
@@ -2585,6 +2752,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "Earnings on %@"
+          }
+        }
+      }
+    },
+    "Earnings or another sales figure over the period you choose, with trend and monthly goal.": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Umsatz oder eine andere Verkaufskennzahl über den gewählten Zeitraum, mit Verlauf und Monatsziel."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Earnings or another sales figure over the period you choose, with trend and monthly goal."
           }
         }
       }
@@ -2759,19 +2943,19 @@
         }
       }
     },
-    "Everything that waits, with the three most urgent entries.": {
+    "Everything that waits, with the most urgent entries.": {
       "extractionState": "manual",
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Alles, was wartet, mit den drei dringendsten Einträgen."
+            "value": "Alles, was wartet, mit den dringendsten Einträgen."
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Everything that waits, with the three most urgent entries."
+            "value": "Everything that waits, with the most urgent entries."
           }
         }
       }
@@ -3133,6 +3317,23 @@
         }
       }
     },
+    "Installs": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Installationen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Installs"
+          }
+        }
+      }
+    },
     "Installs dropped noticeably": {
       "extractionState": "manual",
       "localizations": {
@@ -3354,6 +3555,23 @@
         }
       }
     },
+    "Last %lld days": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Letzte %lld Tage"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Last %lld days"
+          }
+        }
+      }
+    },
     "Last 14 days": {
       "extractionState": "manual",
       "localizations": {
@@ -3435,6 +3653,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "Low"
+          }
+        }
+      }
+    },
+    "MRR": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "MRR"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "MRR"
           }
         }
       }
@@ -4646,6 +4881,23 @@
         }
       }
     },
+    "Open support": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Offener Support"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open support"
+          }
+        }
+      }
+    },
     "Open usage in the web": {
       "extractionState": "manual",
       "localizations": {
@@ -5326,6 +5578,23 @@
         }
       }
     },
+    "Refunds": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rückerstattungen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Refunds"
+          }
+        }
+      }
+    },
     "Release": {
       "extractionState": "manual",
       "localizations": {
@@ -5560,6 +5829,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "Response rate"
+          }
+        }
+      }
+    },
+    "Response rate %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Antwortquote %@"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Response rate %@"
           }
         }
       }
@@ -7162,6 +7448,23 @@
         }
       }
     },
+    "This month": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Laufender Monat"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This month"
+          }
+        }
+      }
+    },
     "This review no longer exists": {
       "extractionState": "manual",
       "localizations": {
@@ -7277,6 +7580,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "Translation"
+          }
+        }
+      }
+    },
+    "Trend": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verlauf"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Trend"
           }
         }
       }

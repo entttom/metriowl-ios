@@ -19,15 +19,16 @@ import WidgetKit
 
     /// Mirrors `supportedFamilies` in Widgets/WidgetsBundle.swift.
     static let families: [WidgetKind: [WidgetFamily]] = [
-        .sales: [.systemSmall, .systemMedium, .accessoryRectangular, .accessoryCircular, .accessoryInline],
-        .rating: [.systemSmall, .accessoryCircular, .accessoryInline],
-        .open: [.systemSmall, .systemMedium, .accessoryInline, .accessoryRectangular],
-        .today: [.systemLarge],
+        .sales: [.systemSmall, .systemMedium, .systemLarge, .accessoryRectangular, .accessoryCircular, .accessoryInline],
+        .rating: [.systemSmall, .systemMedium, .accessoryCircular, .accessoryInline],
+        .open: [.systemSmall, .systemMedium, .systemLarge, .accessoryInline, .accessoryRectangular],
+        .today: [.systemMedium, .systemLarge, .systemExtraLarge],
     ]
 
-    /// Sizes of an iPhone 17 Pro in points.
+    /// Sizes of an iPhone 17 Pro in points; extra large as on an 11-inch iPad.
     static func size(_ family: WidgetFamily) -> CGSize {
         switch family {
+        case .systemExtraLarge: CGSize(width: 715, height: 338)
         case .systemSmall: CGSize(width: 170, height: 170)
         case .systemMedium: CGSize(width: 364, height: 170)
         case .systemLarge: CGSize(width: 364, height: 382)

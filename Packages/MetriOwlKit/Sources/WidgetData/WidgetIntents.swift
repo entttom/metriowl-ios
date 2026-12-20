@@ -8,7 +8,7 @@ import WidgetKit
 /// Lets the app and the widget extension find the intents of this package.
 public struct WidgetDataIntents: AppIntentsPackage {}
 
-// MARK: Choosing an app (spec mobile/app-widgets, "Eine App oder alle")
+// MARK: Choosing apps (spec mobile/app-widgets, "Eine App, mehrere oder alle")
 
 public struct AppChoiceEntity: AppEntity {
     public static let typeDisplayRepresentation: TypeDisplayRepresentation = "App"
@@ -29,8 +29,11 @@ public struct AppChoiceEntity: AppEntity {
 public struct AppChoiceQuery: EntityQuery {
     public init() {}
 
+    /// A chosen app the person no longer has access to stays chosen, so the widget can ask to be set up again
+    /// (scenario "Zugriff entzogen") instead of quietly showing all apps.
     public func entities(for identifiers: [String]) async throws -> [AppChoiceEntity] {
-        Self.all().filter { identifiers.contains($0.id) }
+        let known = Self.all()
+        return identifiers.map { id in known.first { $0.id == id } ?? AppChoiceEntity(id: id, name: L("App no longer available")) }
     }
 
     public func suggestedEntities() async throws -> [AppChoiceEntity] { Self.all() }
@@ -40,18 +43,220 @@ public struct AppChoiceQuery: EntityQuery {
     }
 }
 
-/// The setting of every widget: all apps (no choice) or one.
-public struct WidgetAppIntent: WidgetConfigurationIntent {
-    public static let title: LocalizedStringResource = "Widget App"
-    public static let description = IntentDescription("Show all apps or one.")
+// MARK: Settings of each widget (spec "Einstellungen je Widget")
 
-    @Parameter(title: "App", description: "Leave empty for all apps.")
-    public var app: AppChoiceEntity?
+/// The settings of one widget kind, as the system's widget editing shows them.
+public protocol MetriOwlWidgetIntent: WidgetConfigurationIntent {
+    static var kind: WidgetKind { get }
+    var options: WidgetOptions { get }
+}
+
+/// "Umsatz": apps, metric and period, what is shown next to the value, amounts on a locked device.
+public struct SalesWidgetIntent: MetriOwlWidgetIntent {
+    public static let title: LocalizedStringResource = "Earnings Widget"
+    public static let description = IntentDescription("Choose the apps, the metric, the period and what the widget shows.")
+    public static let kind = WidgetKind.sales
+
+    @Parameter(title: "Apps", description: "Leave empty for all apps.")
+    public var apps: [AppChoiceEntity]?
+
+    @Parameter(title: "Metric", default: .earnings)
+    public var metric: SalesMetricOption
+
+    @Parameter(title: "Period", default: .lastDay)
+    public var period: SalesPeriodOption
+
+    @Parameter(title: "Compare with the period before", default: true)
+    public var showsComparison: Bool
+
+    @Parameter(title: "Show trend", description: "From medium size.", default: true)
+    public var showsTrend: Bool
+
+    @Parameter(title: "Show monthly goal", description: "Only for earnings.", default: true)
+    public var showsGoal: Bool
+
+    @Parameter(title: "Amounts when locked", default: .app)
+    public var lockedAmounts: LockedAmountsOption
+
+    @Parameter(title: "Show time of data", default: true)
+    public var showsStand: Bool
+
+    public static var parameterSummary: some ParameterSummary {
+        When(\.$metric, .equalTo, .earnings) {
+            Summary {
+                \.$apps
+                \.$metric
+                \.$period
+                \.$showsComparison
+                \.$showsTrend
+                \.$showsGoal
+                \.$lockedAmounts
+                \.$showsStand
+            }
+        } otherwise: {
+            Summary {
+                \.$apps
+                \.$metric
+                \.$period
+                \.$showsComparison
+                \.$showsTrend
+                \.$lockedAmounts
+                \.$showsStand
+            }
+        }
+    }
 
     public init() {}
 
-    public init(app: AppChoiceEntity?) {
-        self.app = app
+    public var options: WidgetOptions {
+        WidgetOptions(
+            appIDs: apps?.map(\.id) ?? [], showsStand: showsStand, salesMetric: metric, salesPeriod: period,
+            showsComparison: showsComparison, showsTrend: showsTrend, showsGoal: showsGoal, lockedAmounts: lockedAmounts)
+    }
+}
+
+/// "Bewertung": apps, period, change, number of reviews and response rate.
+public struct RatingWidgetIntent: MetriOwlWidgetIntent {
+    public static let title: LocalizedStringResource = "Rating Widget"
+    public static let description = IntentDescription("Choose the apps, the period and what the widget shows.")
+    public static let kind = WidgetKind.rating
+
+    @Parameter(title: "Apps", description: "Leave empty for all apps.")
+    public var apps: [AppChoiceEntity]?
+
+    @Parameter(title: "Period", default: .thirtyDays)
+    public var period: RatingPeriodOption
+
+    @Parameter(title: "Show change", default: true)
+    public var showsChange: Bool
+
+    @Parameter(title: "Show number of reviews", description: "From medium size.", default: true)
+    public var showsCount: Bool
+
+    @Parameter(title: "Show response rate", description: "From medium size.", default: true)
+    public var showsResponseRate: Bool
+
+    @Parameter(title: "Show time of data", default: true)
+    public var showsStand: Bool
+
+    public static var parameterSummary: some ParameterSummary {
+        Summary {
+            \.$apps
+            \.$period
+            \.$showsChange
+            \.$showsCount
+            \.$showsResponseRate
+            \.$showsStand
+        }
+    }
+
+    public init() {}
+
+    public var options: WidgetOptions {
+        WidgetOptions(
+            appIDs: apps?.map(\.id) ?? [], showsStand: showsStand, ratingPeriod: period, showsRatingChange: showsChange,
+            showsReviewCount: showsCount, showsResponseRate: showsResponseRate)
+    }
+}
+
+/// "Offen": apps and which numbers in which order.
+public struct OpenWidgetIntent: MetriOwlWidgetIntent {
+    public static let title: LocalizedStringResource = "Open Widget"
+    public static let description = IntentDescription("Choose the apps and which numbers the widget shows in which order.")
+    public static let kind = WidgetKind.open
+
+    @Parameter(title: "Apps", description: "Leave empty for all apps.")
+    public var apps: [AppChoiceEntity]?
+
+    @Parameter(
+        title: "Figures", description: "Small shows the first three, medium four, large all.",
+        default: [.openReviews, .approvals, .unreadSupport])
+    public var figures: [OpenFigureOption]
+
+    @Parameter(title: "Show time of data", default: true)
+    public var showsStand: Bool
+
+    public static var parameterSummary: some ParameterSummary {
+        Summary {
+            \.$apps
+            \.$figures
+            \.$showsStand
+        }
+    }
+
+    public init() {}
+
+    public var options: WidgetOptions {
+        WidgetOptions(appIDs: apps?.map(\.id) ?? [], showsStand: showsStand, figures: figures)
+    }
+}
+
+/// "Heute": apps, which entries, which reviews, the numbers of the header, "Claim" and amounts on a locked device.
+public struct TodayWidgetIntent: MetriOwlWidgetIntent {
+    public static let title: LocalizedStringResource = "Today Widget"
+    public static let description = IntentDescription("Choose the apps, the entries and the numbers the widget shows.")
+    public static let kind = WidgetKind.today
+
+    @Parameter(title: "Apps", description: "Leave empty for all apps.")
+    public var apps: [AppChoiceEntity]?
+
+    @Parameter(title: "List reviews", default: true)
+    public var showsReviews: Bool
+
+    @Parameter(title: "List approvals", default: true)
+    public var showsApprovals: Bool
+
+    @Parameter(title: "List support", default: true)
+    public var showsSupport: Bool
+
+    @Parameter(title: "Which reviews", default: .auto)
+    public var reviewScope: ReviewScopeOption
+
+    @Parameter(title: "Figures in the header", default: [.openReviews, .approvals, .unreadSupport])
+    public var figures: [OpenFigureOption]
+
+    @Parameter(title: "Offer Claim", default: true)
+    public var offersClaim: Bool
+
+    @Parameter(title: "Amounts when locked", default: .app)
+    public var lockedAmounts: LockedAmountsOption
+
+    @Parameter(title: "Show time of data", default: true)
+    public var showsStand: Bool
+
+    public static var parameterSummary: some ParameterSummary {
+        When(\.$showsReviews, .equalTo, true) {
+            Summary {
+                \.$apps
+                \.$showsReviews
+                \.$showsApprovals
+                \.$showsSupport
+                \.$reviewScope
+                \.$figures
+                \.$offersClaim
+                \.$lockedAmounts
+                \.$showsStand
+            }
+        } otherwise: {
+            Summary {
+                \.$apps
+                \.$showsReviews
+                \.$showsApprovals
+                \.$showsSupport
+                \.$figures
+                \.$lockedAmounts
+                \.$showsStand
+            }
+        }
+    }
+
+    public init() {}
+
+    public var options: WidgetOptions {
+        WidgetOptions(
+            appIDs: apps?.map(\.id) ?? [], showsStand: showsStand, lockedAmounts: lockedAmounts, figures: figures,
+            showsReviews: showsReviews, showsApprovals: showsApprovals, showsSupport: showsSupport,
+            reviewScope: reviewScope, offersClaim: offersClaim)
     }
 }
 

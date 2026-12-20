@@ -10,8 +10,22 @@
   "%@: %@ (%@ compared with the day before).": "%1$@: %2$@ (%3$@ im Vergleich zum Vortag).",
   "%@: %@ units sold.": "%1$@: %2$@ verkaufte Einheiten.",
   "%d approvals": "%d Freigaben",
+  "%d assigned to me": "%d mir zugewiesen",
+  "%d due today": "%d heute fällig",
+  "%d open support": "%d Support offen",
+  "%d overdue": "%d überfällig",
   "%d reviews": "%d Reviews",
   "%d support": "%d Support",
+  "%lld apps": {
+    "en": {
+      "one": "%lld app",
+      "other": "%lld apps"
+    },
+    "de": {
+      "one": "%lld App",
+      "other": "%lld Apps"
+    }
+  },
   "%lld days": {
     "en": {
       "one": "%lld day",
@@ -23,6 +37,16 @@
     }
   },
   "%lld of %lld characters": "%1$lld von %2$lld Zeichen",
+  "%lld reviews": {
+    "en": {
+      "one": "%lld review",
+      "other": "%lld reviews"
+    },
+    "de": {
+      "one": "%lld Review",
+      "other": "%lld Reviews"
+    }
+  },
   "%lld stars": {
     "en": {
       "one": "%lld star",
@@ -44,7 +68,6 @@
     }
   },
   "1 star": "1 Stern",
-  "30 days": "30 Tage",
   "7 days": "7 Tage",
   "AI draft": "KI-Entwurf",
   "AI draft ready": "KI-Entwurf fertig",
@@ -54,6 +77,7 @@
   "Acknowledged": "Zur Kenntnis genommen",
   "Actions": "Aktionen",
   "Active installations (30 days)": "Aktive Installationen (30 Tage)",
+  "Active subscriptions": "Aktive Abos",
   "Add note": "Notiz hinzufügen",
   "Address of your instance": "Adresse deiner Instanz",
   "Admin": "Admin",
@@ -84,6 +108,7 @@
   "Any status": "Alle Status",
   "App": "App",
   "App lock": "App-Sperre",
+  "App no longer available": "App nicht mehr verfügbar",
   "App version": "App-Version",
   "App versions": "App-Versionen",
   "Appearance": "Darstellung",
@@ -108,7 +133,7 @@
   "Automatic": "Automatisch",
   "Average rating": "Durchschnittliche Bewertung",
   "Average rating %@ of 5": "Durchschnittliche Bewertung %@ von 5",
-  "Average rating of the last 30 days.": "Durchschnittliche Bewertung der letzten 30 Tage.",
+  "Average rating over the period you choose, with its trend.": "Durchschnittliche Bewertung über den gewählten Zeitraum, mit Verlauf.",
   "Awaiting approval": "Wartet auf Freigabe",
   "Back in the queue": "Wieder in der Warteschlange",
   "Back to the list": "Zurück zur Liste",
@@ -169,11 +194,12 @@
   "Downloads rose noticeably": "Downloads deutlich gestiegen",
   "Draft ready": "Entwurf bereit",
   "Draft saved": "Entwurf gespeichert",
+  "Due today": "Heute fällig",
   "Earlier messages": "Frühere Nachrichten",
   "Earnings": "Umsatz",
   "Earnings %@: %@.": "Umsatz %1$@: %2$@.",
-  "Earnings of the last day with the trend of 14 days and the monthly goal.": "Umsatz des letzten Tages mit dem Verlauf von 14 Tagen und dem Monatsziel.",
   "Earnings on %@": "Umsatz am %@",
+  "Earnings or another sales figure over the period you choose, with trend and monthly goal.": "Umsatz oder eine andere Verkaufskennzahl über den gewählten Zeitraum, mit Verlauf und Monatsziel.",
   "Earnings, last day": "Umsatz am letzten Tag",
   "Edit text": "Text bearbeiten",
   "Editor": "Editor",
@@ -184,7 +210,7 @@
   "Errors": "Fehler",
   "Escalation": "Eskalation",
   "Events": "Ereignisse",
-  "Everything that waits, with the three most urgent entries.": "Alles, was wartet, mit den drei dringendsten Einträgen.",
+  "Everything that waits, with the most urgent entries.": "Alles, was wartet, mit den dringendsten Einträgen.",
   "Figure": "Kennzahl",
   "Filter": "Filter",
   "Find reviews and conversations by their text, apps by their name.": "Finde Reviews und Konversationen nach ihrem Text, Apps nach ihrem Namen.",
@@ -206,6 +232,7 @@
   "In the demo, choose “Start your own demo”, then confirm the device.": "Wähle in der Demo „Eigene Demo starten“ und bestätige dann das Gerät.",
   "In-app support is not set up": "In-App-Support ist nicht eingerichtet",
   "Inbox": "Posteingang",
+  "Installs": "Installationen",
   "Installs dropped noticeably": "Installationen deutlich gesunken",
   "Installs rose noticeably": "Installationen deutlich gestiegen",
   "Instance": "Instanz",
@@ -219,11 +246,13 @@
   "Labels": "Labels",
   "Labels assigned automatically": "Labels automatisch vergeben",
   "Language": "Sprache",
+  "Last %lld days": "Letzte %lld Tage",
   "Last 14 days": "Letzte 14 Tage",
   "Last 30 days": "Letzte 30 Tage",
   "Last events": "Letzte Ereignisse",
   "Light": "Hell",
   "Low": "Niedrig",
+  "MRR": "MRR",
   "Manage workspace": "Arbeitsbereich verwalten",
   "Mark All as Read": "Alle als gelesen markieren",
   "Mark as Read": "Als gelesen markieren",
@@ -295,6 +324,7 @@
   "Open Settings": "Einstellungen öffnen",
   "Open in the web": "Im Web öffnen",
   "Open reviews, waiting approvals and unread support.": "Offene Reviews, wartende Freigaben und ungelesener Support.",
+  "Open support": "Offener Support",
   "Open usage in the web": "Nutzung im Web öffnen",
   "Other": "Andere",
   "Other currencies": "Weitere Währungen",
@@ -335,6 +365,7 @@
   "Ratings": "Bewertungen",
   "Ratings lower after version %@": "Bewertungen nach Version %@ schlechter",
   "Reason for the override": "Begründung für die Übersteuerung",
+  "Refunds": "Rückerstattungen",
   "Release": "Zuweisung lösen",
   "Remove assignment": "Zuweisung aufheben",
   "Remove image": "Bild entfernen",
@@ -349,6 +380,7 @@
   "Resolved": "Gelöst",
   "Respond": "Antworten",
   "Response rate": "Antwortquote",
+  "Response rate %@": "Antwortquote %@",
   "Response time almost reached": "Antwortzeit fast erreicht",
   "Response time exceeded": "Antwortzeit überschritten",
   "Revenue": "Umsatz",
@@ -443,6 +475,7 @@
   "This is the demo. Its data is sample data and is reset regularly.": "Das ist die Demo. Ihre Daten sind Beispieldaten und werden regelmäßig zurückgesetzt.",
   "This isn't a valid address. Enter it like metriowl.example.com.": "Das ist keine gültige Adresse. Gib sie so ein: metriowl.example.com.",
   "This item no longer exists or you no longer have access to it.": "Das gibt es nicht mehr, oder du hast keinen Zugriff mehr darauf.",
+  "This month": "Laufender Monat",
   "This review no longer exists": "Diese Bewertung gibt es nicht mehr",
   "To take a photo for a reply, allow MetriOwl to use the camera in the Settings app.": "Um ein Foto für eine Antwort aufzunehmen, erlaube MetriOwl in der Einstellungen-App den Zugriff auf die Kamera.",
   "Today": "Heute",
@@ -450,6 +483,7 @@
   "Translate": "Übersetzen",
   "Translate for the user": "Für den Nutzer übersetzen",
   "Translation": "Übersetzung",
+  "Trend": "Verlauf",
   "Trend alert": "Trendwarnung",
   "Try a shorter search text.": "Versuche einen kürzeren Suchtext.",
   "Try again": "Erneut versuchen",
