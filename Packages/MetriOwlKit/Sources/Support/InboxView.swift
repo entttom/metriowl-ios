@@ -89,6 +89,7 @@ public struct InboxView: View {
         } else if model.filter.isFiltered || model.filter.search != nil {
             EmptyState(L("No matching conversations"), message: L("Change the filters to see more.")) {
                 Button(L("Clear filters")) { Task { await model.apply(InboxFilter(status: model.filter.status)) } }
+                    .buttonStyle(.glass)
             }
             .listRowSeparator(.hidden)
         } else {

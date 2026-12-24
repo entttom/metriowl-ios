@@ -57,8 +57,8 @@ struct MessageBubble: View {
                         time
                         if offersTranslation, translation == nil, message.body?.isEmpty == false {
                             Button(L("Translate"), action: translate)
-                                .font(.caption)
-                                .buttonStyle(.borderless)
+                                .buttonStyle(.glass)
+                                .controlSize(.small)
                                 .accessibilityIdentifier("chat.translate")
                         }
                     }
@@ -110,7 +110,7 @@ struct AttachmentThumbnail: View {
                     .scaledToFill()
             } else {
                 Rectangle()
-                    .fill(Palette.panel3)
+                    .fill(Palette.muted.opacity(0.15))
                     .overlay { Image(systemName: "photo").foregroundStyle(Palette.muted) }
             }
         }

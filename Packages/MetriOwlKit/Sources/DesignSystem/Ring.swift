@@ -73,6 +73,7 @@ public struct RingValue: View {
                 .font(.title.weight(.semibold))
                 .monospacedDigit()
                 .lineLimit(1)
+                .rollingDigits(value)
             if let unit {
                 Text(unit)
                     .font(.caption2)

@@ -22,6 +22,8 @@ public struct MetricsView: View {
             .accessibilityIdentifier("state.retry")
     }
 
+    @Environment(\.dynamicTypeSize) private var textSize
+
     public var body: some View {
         List {
             Section {
@@ -106,8 +108,7 @@ public struct MetricsView: View {
                 }
             }
         } label: {
-            Label(model.selectedApp?.name ?? L("All apps"), systemImage: "square.stack")
-                .labelStyle(.titleAndIcon)
+            AppPickerLabel(model.selectedApp?.name ?? L("All apps"), textSize: textSize)
         }
         .accessibilityIdentifier("metrics.app")
     }
@@ -199,6 +200,8 @@ struct RevenueSection: View {
                     .accessibilityIdentifier("metrics.revenue")
                 if let through = model.dataThrough, through.stale {
                     Label(through.note ?? L("The stores have not delivered newer reports yet."), systemImage: StatusTone.warning.symbol)
+                        .labelStyle(.compact)
+                        .fullRowSeparator()
                         .font(.footnote)
                         .foregroundStyle(StatusTone.warning.color)
                         .accessibilityIdentifier("metrics.stale")
@@ -222,6 +225,7 @@ struct RevenueSection: View {
                             LabeledContent(entry.currency, value: entry.value).monospacedDigit()
                         }
                     }
+                    .tint(Palette.muted)
                 }
                 if let subscribers = model.subscribers {
                     LabeledContent(L("Subscribers"), value: subscribers.count).monospacedDigit()
@@ -311,7 +315,7 @@ struct RevenueBreakdownView: View {
     }
 
     static func countryName(_ code: String) -> String {
-        Locale(identifier: APIClient.appLanguage).localizedString(forRegionCode: code) ?? code
+        CountryName.localized(code)
     }
 
     func load() async {
@@ -404,6 +408,7 @@ struct RatingsSection: View {
                         }
                     }
                 }
+                .tint(Palette.muted)
                 .accessibilityIdentifier("metrics.versions")
             }
         } header: {
@@ -454,6 +459,7 @@ struct UsageSection: View {
                                 LabeledContent(row.version ?? "–", value: Format.percent(row.share) ?? "–").monospacedDigit()
                             }
                         }
+                        .tint(Palette.muted)
                         .accessibilityIdentifier("metrics.usage.versions")
                     }
                     if let errors = usage.errors, !errors.isEmpty {
@@ -468,6 +474,7 @@ struct UsageSection: View {
                                 }
                             }
                         }
+                        .tint(Palette.muted)
                         .accessibilityIdentifier("metrics.usage.errors")
                     }
                 } else {

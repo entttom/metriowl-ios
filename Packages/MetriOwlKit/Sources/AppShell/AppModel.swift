@@ -52,6 +52,12 @@ public final class AppModel {
     /// `METRIOWL_LAUNCH_ANIMATION=off`: UI tests compare the start with and without the animation.
     var launchAnimationOff = false
     private let createdAt = Date()
+    private let settings: UserDefaults
+    static let launchAnimationKey = "launchAnimation"
+    /// The switch in the settings (on by default), read at the next cold start.
+    public var playsLaunchAnimation: Bool {
+        didSet { settings.set(playsLaunchAnimation, forKey: Self.launchAnimationKey) }
+    }
 
     /// How often the capabilities of the instance are read again (design.md, decision 15).
     static let metaMaxAge: TimeInterval = 24 * 60 * 60
@@ -126,6 +132,8 @@ public final class AppModel {
         self.cache = cache
         self.transport = transport
         self.now = now
+        self.settings = lockDefaults
+        self.playsLaunchAnimation = lockDefaults.object(forKey: Self.launchAnimationKey) as? Bool ?? true
         self.lock = AppLock(defaults: lockDefaults, authenticate: authenticate)
         self.notifications =
             notifications
@@ -170,7 +178,7 @@ public final class AppModel {
         guard !launchDecided else { return }
         launchDecided = true
         let style =
-            launchAnimationOff
+            launchAnimationOff || !playsLaunchAnimation
             ? .none
             : LaunchStyle.decide(
                 reduceMotion: reduceMotion, opensDestination: opensDestination || RouteRequests.isPending(),

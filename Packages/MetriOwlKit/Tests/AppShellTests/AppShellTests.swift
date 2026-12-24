@@ -94,6 +94,25 @@ import Testing
         #expect(model.launchStyle == nil)
     }
 
+    @Test func theSwitchInTheSettingsTurnsTheAnimationOffAndSurvivesARestart() {
+        let defaults = UserDefaults(suiteName: "t-\(UUID().uuidString)")!
+        func restarted() -> AppModel {
+            AppModel(
+                store: MemoryCredentialStore(AppModel.mockSession()), pending: MemoryCredentialStore(),
+                cache: ResponseCache(root: FileManager.default.temporaryDirectory.appending(path: "app-\(UUID().uuidString)")),
+                transport: StubTransport(), lockDefaults: defaults)
+        }
+        let first = restarted()
+        #expect(first.playsLaunchAnimation)
+        first.playsLaunchAnimation = false
+
+        let second = restarted()
+        #expect(!second.playsLaunchAnimation)
+        second.beginLaunch(reduceMotion: false)
+        #expect(second.launchStyle == nil)
+        #expect(second.launchPlayed == LaunchStyle.none)
+    }
+
     @Test func reduceMotionFades() {
         let (model, _) = model(signedIn: true)
         model.beginLaunch(reduceMotion: true)

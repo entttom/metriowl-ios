@@ -18,6 +18,7 @@ public struct ChatView: View {
     @State private var zoomed: SupportAttachment?
     @FocusState private var inputFocused: Bool
     @State private var isVisible = false
+    @State private var replyCommand = KeyCommand()
     @Environment(\.horizontalSizeClass) private var sizeClass
     @Environment(\.dismiss) private var dismiss
     @Environment(\.openURL) private var openURL
@@ -51,6 +52,8 @@ public struct ChatView: View {
             if model.detail != nil, model.canWrite { composer }
         }
         .overlay(alignment: .top) { noticeBanner }
+        .animation(.snappy, value: model.notice)
+        .haptics(success: model.notice)
         .navigationTitle(model.detail?.conversation.appName ?? L("Conversation"))
         .navigationBarTitleDisplayMode(.inline)
         .toolbar { toolbar }
@@ -60,8 +63,11 @@ public struct ChatView: View {
             get: { sizeClass != .regular && showsDiagnostics }, set: { showsDiagnostics = $0 })) {
             DiagnosticsView(model: model)
         }
-        .focusedSceneValue(\.startReply, isVisible && model.canWrite ? KeyCommand { inputFocused = true } : nil)
-        .onAppear { isVisible = true }
+        .focusedSceneValue(\.startReply, isVisible && model.canWrite ? replyCommand : nil)
+        .onAppear {
+            replyCommand.action = { inputFocused = true }
+            isVisible = true
+        }
         .onDisappear { isVisible = false }
         .sheet(item: $zoomed) { attachment in ImageViewer(attachment: attachment, model: model) }
         .fullScreenCover(isPresented: $showsCamera) {
@@ -119,7 +125,7 @@ public struct ChatView: View {
                     header(detail)
                     if model.hasEarlier {
                         Button(L("Earlier messages")) { model.showEarlier() }
-                            .font(.subheadline)
+                            .buttonStyle(.glass)
                             .frame(maxWidth: .infinity)
                             .accessibilityIdentifier("chat.earlier")
                     }
@@ -137,6 +143,9 @@ public struct ChatView: View {
                 .padding(.vertical, 12)
             }
             .defaultScrollAnchor(.bottom)
+            // A chat shorter than the screen starts at the top. Aligned to the bottom it ignored the input field, and the
+            // last message lay behind it with nothing to scroll.
+            .defaultScrollAnchor(.top, for: .alignment)
             .scrollDismissesKeyboard(.interactively)
             .refreshable { await model.load() }
             .onChange(of: model.detail?.messages.last?.id) { _, last in
@@ -194,7 +203,8 @@ public struct ChatView: View {
                     }
                     Spacer()
                     Button(L("Use again")) { model.restoreOriginal() }
-                        .font(.caption)
+                        .buttonStyle(.glass)
+                        .controlSize(.small)
                 }
                 .padding(8)
                 .background(Palette.panel3, in: .rect(cornerRadius: 8))
@@ -215,7 +225,7 @@ public struct ChatView: View {
                 for file in files { model.attach(file.data) }
                 return true
             }
-            HStack(spacing: 14) {
+            HStack(spacing: 10) {
                 if model.imageLimits != nil, model.mode == .reply {
                     Menu {
                         Button { showsPhotoPicker = true } label: { Label(L("Photo library"), systemImage: "photo") }
@@ -250,12 +260,13 @@ public struct ChatView: View {
                 }
                 .buttonStyle(.glassProminent)
                 .tint(model.mode == .note ? Palette.warning : Palette.accentSolid)
+                .dimmedWhenDisabled()
                 .disabled(!model.canSend)
                 // Spec mobile/app-experience, "Senden per Tastatur".
                 .keyboardShortcut(.return, modifiers: .command)
                 .accessibilityIdentifier("chat.send")
             }
-            .buttonStyle(.borderless)
+            .buttonStyle(.glass)
             if let reason = model.writesBlockedReason {
                 Text(reason).font(.caption).foregroundStyle(Palette.muted)
                     .accessibilityIdentifier("chat.blocked")

@@ -10,6 +10,7 @@ import WidgetKit
 public struct AccountSettingsView: View {
     let context: AccountContext
     @Binding var appearance: Appearance
+    @Binding var launchAnimation: Bool
     @Binding var lockEnabled: Bool
     @Binding var lockGrace: Int
     let lockGraceOptions: [(Int, String)]
@@ -23,12 +24,14 @@ public struct AccountSettingsView: View {
     @State private var showsHelp = false
 
     public init(
-        context: AccountContext, appearance: Binding<Appearance>, lockEnabled: Binding<Bool>, lockGrace: Binding<Int>,
+        context: AccountContext, appearance: Binding<Appearance>, launchAnimation: Binding<Bool>,
+        lockEnabled: Binding<Bool>, lockGrace: Binding<Int>,
         lockGraceOptions: [(Int, String)], lockAvailable: Bool, notifications: NotificationsCoordinator,
         signOut: @escaping () async -> Void
     ) {
         self.context = context
         self._appearance = appearance
+        self._launchAnimation = launchAnimation
         self._lockEnabled = lockEnabled
         self._lockGrace = lockGrace
         self.lockGraceOptions = lockGraceOptions
@@ -77,6 +80,8 @@ public struct AccountSettingsView: View {
                     }
                     .pickerStyle(.segmented)
                     .accessibilityIdentifier("settings.appearance")
+                    Toggle(L("Launch animation"), isOn: $launchAnimation)
+                        .accessibilityIdentifier("settings.launchAnimation")
                 }
 
                 Section {

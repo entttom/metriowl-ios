@@ -86,7 +86,8 @@ public struct ConnectView: View {
                             .accessibilityIdentifier("connect.problem")
                         if problem.isRetryable {
                             Button(L("Try again")) { Task { await model.retry() } }
-                                .font(.callout.weight(.semibold))
+                                .buttonStyle(.glass)
+                                .controlSize(.large)
                         }
                     }
                 }
@@ -106,6 +107,7 @@ public struct ConnectView: View {
             }
             .buttonStyle(.glassProminent)
             .controlSize(.large)
+            .dimmedWhenDisabled()
             .disabled(!model.canContinue)
             .accessibilityIdentifier("connect.continue")
 
@@ -114,7 +116,8 @@ public struct ConnectView: View {
                     addressFocused = false
                     Task { await model.tryDemo() }
                 }
-                .font(.body.weight(.semibold))
+                .buttonStyle(.glass)
+                .controlSize(.large)
                 .disabled(model.step == .checking)
                 .accessibilityIdentifier("connect.demo")
                 Text(L("Sample data, no server or account needed."))
@@ -178,9 +181,12 @@ public struct ConnectView: View {
             }
             .buttonStyle(.glassProminent)
             .controlSize(.large)
+            .dimmedWhenDisabled()
             .disabled({ if case .signingIn = model.step { true } else { false } }())
             .accessibilityIdentifier("connect.signIn")
             Button(L("Use another address")) { model.back() }
+                .buttonStyle(.glass)
+                .controlSize(.large)
                 .accessibilityIdentifier("connect.back")
         }
     }

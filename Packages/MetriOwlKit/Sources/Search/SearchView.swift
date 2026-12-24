@@ -15,6 +15,12 @@ public struct SearchView: View {
         self.open = open
     }
 
+    @Environment(\.horizontalSizeClass) private var sizeClass
+
+    private var fieldPlacement: SearchFieldPlacement {
+        sizeClass == .regular ? .navigationBarDrawer(displayMode: .always) : .automatic
+    }
+
     public var body: some View {
         List {
             if !model.apps.isEmpty {
@@ -58,7 +64,8 @@ public struct SearchView: View {
         }
         .listStyle(.insetGrouped)
         .navigationTitle(L("Search"))
-        .searchable(text: $model.text, prompt: Text(prompt))
+        // On the iPad the field otherwise shrinks to a second magnifier next to the tab of the same name.
+        .searchable(text: $model.text, placement: fieldPlacement, prompt: Text(prompt))
         .overlay { overlay }
         .task(id: model.text) {
             // Waits for a pause in typing; a new letter cancels this search.

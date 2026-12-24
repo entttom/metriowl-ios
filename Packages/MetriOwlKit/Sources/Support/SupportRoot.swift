@@ -28,8 +28,10 @@ public struct SupportRoot: View {
     }
 
     /// ⌃⌘↓ and ⌃⌘↑ open the next and the previous conversation.
-    var stepper: EntryStepper {
-        EntryStepper { [inbox, path = $path] offset in
+    @State private var stepper = EntryStepper()
+
+    private func connectStepper() {
+        stepper.move = { [inbox, path = $path] offset in
             let ids = inbox.items.map(\.id)
             let current: String? = if case .conversation(let id) = path.wrappedValue.first { id } else { nil }
             if let id = EntryStepper.step(from: current, in: ids, by: offset) { path.wrappedValue = [.conversation(id)] }
@@ -42,6 +44,7 @@ public struct SupportRoot: View {
     public var body: some View {
         columns
             .focusedSceneValue(\.entryStepper, isVisible ? stepper : nil)
+            .onChange(of: ObjectIdentifier(inbox), initial: true) { connectStepper() }
             .onAppear { isVisible = true }
             .onDisappear { isVisible = false }
     }

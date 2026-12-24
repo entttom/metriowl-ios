@@ -77,6 +77,8 @@ public struct ReviewsView: View {
         .refreshable { await model.load() }
         .task(id: reloadTrigger) { await model.load() }
         .overlay(alignment: .bottom) { undoBar }
+        .animation(.snappy, value: model.undo)
+        .haptics(success: model.undo)
         .alert(L("Couldn't do that"), isPresented: Binding(get: { model.message != nil }, set: { if !$0 { model.message = nil } })) {
             Button(L("OK"), role: .cancel) {}
         } message: {
@@ -100,6 +102,7 @@ public struct ReviewsView: View {
         } else if model.filter.isFiltered || model.filter.search != nil {
             EmptyState(L("No matching reviews"), message: L("Change the filters to see more.")) {
                 Button(L("Clear filters")) { Task { await model.apply(ReviewFilter(scope: model.filter.scope)) } }
+                    .buttonStyle(.glass)
             }
             .listRowSeparator(.hidden)
         } else {
@@ -226,11 +229,12 @@ public struct ReviewsView: View {
                     .font(.subheadline.weight(.semibold))
                 Spacer()
                 Button(L("Undo")) { Task { await model.undoLast() } }
-                    .font(.subheadline.weight(.bold))
+                    .buttonStyle(.glass)
                     .accessibilityIdentifier("reviews.undo")
             }
-            .padding(.horizontal, 16)
-            .padding(.vertical, 12)
+            .padding(.leading, 20)
+            .padding(.trailing, 8)
+            .padding(.vertical, 8)
             .background(.regularMaterial, in: .capsule)
             .padding(.horizontal, 16)
             .padding(.bottom, 8)

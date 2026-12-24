@@ -22,8 +22,10 @@ public struct ReviewsRoot: View {
     }
 
     /// ⌃⌘↓ and ⌃⌘↑ open the next and the previous review.
-    var stepper: EntryStepper {
-        EntryStepper { [queue, path = $path] offset in
+    @State private var stepper = EntryStepper()
+
+    private func connectStepper() {
+        stepper.move = { [queue, path = $path] offset in
             let ids = queue.items.map(\.id)
             let current: String? = if case .review(let id) = path.wrappedValue.first { id } else { nil }
             if let id = EntryStepper.step(from: current, in: ids, by: offset) { path.wrappedValue = [.review(id)] }
@@ -36,6 +38,7 @@ public struct ReviewsRoot: View {
     public var body: some View {
         columns
             .focusedSceneValue(\.entryStepper, isVisible ? stepper : nil)
+            .onChange(of: ObjectIdentifier(queue), initial: true) { connectStepper() }
             .onAppear { isVisible = true }
             .onDisappear { isVisible = false }
     }

@@ -50,12 +50,15 @@ public struct ApprovalsView: View {
                         }
                     }
                     .buttonStyle(.glassProminent)
+                    .dimmedWhenDisabled()
                     .disabled(model.approving != nil)
                     .accessibilityIdentifier("approvals.approve")
                 }
             }
         }
         .navigationTitle(L("Approvals"))
+        .haptics(success: model.notice)
+        .haptics(failure: model.message)
         .task { await model.load() }
         .refreshable { await model.load() }
         .alert(L("Couldn't do that"), isPresented: Binding(get: { model.message != nil }, set: { if !$0 { model.message = nil } })) {

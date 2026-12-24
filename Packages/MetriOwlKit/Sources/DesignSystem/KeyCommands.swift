@@ -1,26 +1,24 @@
 import SwiftUI
 
 /// A command the focused screen offers to the menu bar and to keyboard shortcuts (spec mobile/app-experience,
-/// "Tastatur"). A class, so the focused value compares by identity and holds no bare closure.
+/// "Tastatur"). A class, so the focused value compares by identity and holds no bare closure. The screen keeps one
+/// object in `@State` and sets its action when it appears: a new object in every `body` is a changed focused value,
+/// which redraws the menu and can go round in circles.
 @MainActor
 public final class KeyCommand {
-    let action: @MainActor () -> Void
+    public var action: @MainActor () -> Void = {}
 
-    public init(_ action: @escaping @MainActor () -> Void) {
-        self.action = action
-    }
+    public init() {}
 
     public func callAsFunction() { action() }
 }
 
-/// Moves the open entry of a list by one, forwards or back.
+/// Moves the open entry of a list by one, forwards or back. One object per screen, like `KeyCommand`.
 @MainActor
 public final class EntryStepper {
-    let move: @MainActor (Int) -> Void
+    public var move: @MainActor (Int) -> Void = { _ in }
 
-    public init(_ move: @escaping @MainActor (Int) -> Void) {
-        self.move = move
-    }
+    public init() {}
 
     public func next() { move(1) }
     public func previous() { move(-1) }

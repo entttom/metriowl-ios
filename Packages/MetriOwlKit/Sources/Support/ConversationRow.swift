@@ -47,18 +47,19 @@ public struct ConversationRow: View {
                 HStack(spacing: 6) {
                     StatusBadge(SupportLabels.status(item.status), tone: Self.tone(item.status))
                     Text(meta)
-                        .font(.caption2)
+                        .font(.caption)
                         .foregroundStyle(Palette.muted)
                         .lineLimit(1)
-                    Spacer(minLength: 4)
-                    if let assignee {
-                        Label(assignee, systemImage: "person")
-                            .font(.caption)
-                            .foregroundStyle(Palette.textSecondary)
-                            .lineLimit(1)
-                    }
+                }
+                if let assignee {
+                    Label(assignee, systemImage: "person")
+                        .labelStyle(.compact)
+                        .font(.caption)
+                        .foregroundStyle(Palette.textSecondary)
+                        .lineLimit(1)
                 }
             }
+            .fullRowSeparator()
         }
         .padding(.vertical, 4)
         .accessibilityElement(children: .combine)

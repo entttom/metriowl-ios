@@ -17,31 +17,51 @@ public struct HomeView: View {
         self.showAccount = showAccount
     }
 
+    @Environment(\.dynamicTypeSize) private var textSize
+    @State private var hasWideWindow = false
+    private var isWide: Bool { hasWideWindow && !textSize.isAccessibilitySize }
+
     public var body: some View {
-        List {
-            Text(model.workspace)
-                .font(.subheadline)
-                .foregroundStyle(Palette.textSecondary)
-                .listRowBackground(Color.clear)
-                .listRowInsets(EdgeInsets(top: 0, leading: 20, bottom: 0, trailing: 20))
-                .accessibilityIdentifier("today.workspace")
-            if model.isOffline || model.showsAge, let fetchedAt = model.fetchedAt {
-                StaleLabel(fetchedAt, isOffline: model.isOffline)
-                    .listRowBackground(Color.clear)
-                    .accessibilityIdentifier("today.stale")
+        // Beside each other the columns fill an iPad; one list would stretch short lines across the whole width.
+        HStack(spacing: 0) {
+            List {
+                heading
+                if model.summary == nil {
+                    emptyOrLoading
+                } else {
+                    tasks
+                    if !isWide { rings }
+                }
             }
-            if model.summary == nil {
-                emptyOrLoading
-            } else {
-                tasks
-                rings
+            .accessibilityIdentifier("today.list")
+            .refreshable { await model.load() }
+            if isWide, model.summary != nil {
+                List { rings }
+                    .frame(width: 400)
+                    .accessibilityIdentifier("today.rings")
+                    .refreshable { await model.load() }
             }
         }
         .listStyle(.insetGrouped)
+        .background(Color(.systemGroupedBackground))
+        .onGeometryChange(for: Bool.self, of: { $0.size.width >= 900 }) { hasWideWindow = $0 }
         .navigationTitle(model.selectedApp?.name ?? L("Today"))
         .toolbar { toolbar }
-        .refreshable { await model.load() }
         .task(id: reloadTrigger) { await model.load() }
+    }
+
+    @ViewBuilder private var heading: some View {
+        Text(model.workspace)
+            .font(.subheadline)
+            .foregroundStyle(Palette.textSecondary)
+            .listRowBackground(Color.clear)
+            .listRowInsets(EdgeInsets(top: 0, leading: 20, bottom: 0, trailing: 20))
+            .accessibilityIdentifier("today.workspace")
+        if model.isOffline || model.showsAge, let fetchedAt = model.fetchedAt {
+            StaleLabel(fetchedAt, isOffline: model.isOffline)
+                .listRowBackground(Color.clear)
+                .accessibilityIdentifier("today.stale")
+        }
     }
 
     @ViewBuilder private var emptyOrLoading: some View {
@@ -142,34 +162,39 @@ public struct HomeView: View {
                 .accessibilityIdentifier("today.ring.right")
             }
             .padding(.vertical, 8)
+            .fullRowSeparator()
             if let earnings = model.lastDayEarnings {
-                HStack {
-                    VStack(alignment: .leading, spacing: 2) {
-                        Text(earnings.day.map { L("Earnings on %@", $0) } ?? L("Earnings, last day"))
-                            .font(.subheadline)
-                            .foregroundStyle(Palette.textSecondary)
-                        Text(earnings.value)
-                            .font(.title3.weight(.semibold))
-                            .monospacedDigit()
-                            .accessibilityIdentifier("today.earnings")
+                Button { open(.sales) } label: {
+                    HStack {
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text(earnings.day.map { L("Earnings on %@", $0) } ?? L("Earnings, last day"))
+                                .font(.subheadline)
+                                .foregroundStyle(Palette.textSecondary)
+                            Text(earnings.value)
+                                .font(.title3.weight(.semibold))
+                                .monospacedDigit()
+                                .rollingDigits(earnings.value)
+                                .accessibilityIdentifier("today.earnings")
+                        }
+                        Spacer()
+                        if let change = earnings.change {
+                            Text(change)
+                                .font(.subheadline.weight(.semibold))
+                                .monospacedDigit()
+                                .foregroundStyle(change.hasPrefix("−") ? Palette.danger : Palette.success)
+                        }
+                        if let trend = model.summary?.sales?.earnings?.trend, !trend.isEmpty {
+                            TrendLine(points: trend.map { ($0.date, $0.value) })
+                                .frame(width: 80, height: 32)
+                        }
                     }
-                    Spacer()
-                    if let change = earnings.change {
-                        Text(change)
-                            .font(.subheadline.weight(.semibold))
-                            .monospacedDigit()
-                            .foregroundStyle(change.hasPrefix("−") ? Palette.danger : Palette.success)
-                    }
-                    if let trend = model.summary?.sales?.earnings?.trend, !trend.isEmpty {
-                        TrendLine(points: trend.map { ($0.date, $0.value) })
-                            .frame(width: 80, height: 32)
-                    }
+                    .contentShape(.rect)
                 }
-                .contentShape(.rect)
-                .onTapGesture { open(.sales) }
+                .buttonStyle(.plain)
             }
         } header: {
             Text(L("Last 30 days"))
+                .font(.footnote.weight(.semibold))
         }
     }
 
@@ -232,7 +257,7 @@ public struct HomeView: View {
                     }
                 }
             } label: {
-                Label(L("Choose app"), systemImage: "square.stack")
+                AppPickerLabel(model.apps.first { $0.id == model.selectedAppID }?.name ?? L("All apps"), textSize: textSize)
             }
             .accessibilityIdentifier("today.app")
         }

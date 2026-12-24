@@ -1487,7 +1487,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Zugewiesen an %@. Du kannst diese Bewertung lesen, aber nicht ändern."
+            "value": "Zugewiesen an %@. Du kannst dieses Review lesen, aber nicht ändern."
           }
         },
         "en": {
@@ -1991,23 +1991,6 @@
         }
       }
     },
-    "Choose app": {
-      "extractionState": "manual",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "App wählen"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Choose app"
-          }
-        }
-      }
-    },
     "Choose the app again": {
       "extractionState": "manual",
       "localizations": {
@@ -2252,7 +2235,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Bewertungen konnten nicht geladen werden"
+            "value": "Reviews konnten nicht geladen werden"
           }
         },
         "en": {
@@ -2711,7 +2694,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Umsatz"
+            "value": "Einnahmen"
           }
         },
         "en": {
@@ -2728,7 +2711,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Umsatz %1$@: %2$@."
+            "value": "Einnahmen %1$@: %2$@."
           }
         },
         "en": {
@@ -2745,7 +2728,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Umsatz am %@"
+            "value": "Einnahmen am %@"
           }
         },
         "en": {
@@ -2762,7 +2745,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Umsatz oder eine andere Verkaufskennzahl über den gewählten Zeitraum, mit Verlauf und Monatsziel."
+            "value": "Einnahmen oder eine andere Verkaufskennzahl über den gewählten Zeitraum, mit Verlauf und Monatsziel."
           }
         },
         "en": {
@@ -2779,7 +2762,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Umsatz am letzten Tag"
+            "value": "Einnahmen am letzten Tag"
           }
         },
         "en": {
@@ -3623,6 +3606,23 @@
         }
       }
     },
+    "Launch animation": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Startanimation"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Launch animation"
+          }
+        }
+      }
+    },
     "Light": {
       "extractionState": "manual",
       "localizations": {
@@ -3986,7 +3986,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Negative Bewertungen steigen, Verkäufe sinken"
+            "value": "Negative Reviews steigen, Verkäufe sinken"
           }
         },
         "en": {
@@ -4309,7 +4309,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Keine passenden Bewertungen"
+            "value": "Keine passenden Reviews"
           }
         },
         "en": {
@@ -4411,7 +4411,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hier wartet keine Bewertung."
+            "value": "Hier wartet kein Review."
           }
         },
         "en": {
@@ -5210,7 +5210,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Erlös steigt, negative Bewertungen auch"
+            "value": "Erlös steigt, negative Reviews auch"
           }
         },
         "en": {
@@ -5329,7 +5329,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Veröffentlicht. Die Bewertung gilt als beantwortet."
+            "value": "Veröffentlicht. Das Review gilt als beantwortet."
           }
         },
         "en": {
@@ -5907,7 +5907,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Bewertung"
+            "value": "Review"
           }
         },
         "en": {
@@ -6264,7 +6264,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Bewertungen durchsuchen"
+            "value": "Reviews durchsuchen"
           }
         },
         "en": {
@@ -6672,7 +6672,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ähnliche Bewertungen"
+            "value": "Ähnliche Reviews"
           }
         },
         "en": {
@@ -7471,7 +7471,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Diese Bewertung gibt es nicht mehr"
+            "value": "Dieses Review gibt es nicht mehr"
           }
         },
         "en": {

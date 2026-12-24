@@ -103,6 +103,8 @@ struct MainTabs: View {
             AccountSettingsView(
                 context: context,
                 appearance: $appearance,
+                launchAnimation: Binding(
+                    get: { model.playsLaunchAnimation }, set: { model.playsLaunchAnimation = $0 }),
                 lockEnabled: Binding(
                     get: { model.lock.isEnabled },
                     set: { value in Task { await model.lock.enable(value) } }),

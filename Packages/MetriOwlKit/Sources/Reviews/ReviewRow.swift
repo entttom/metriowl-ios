@@ -43,24 +43,30 @@ public struct ReviewRow: View {
                 if item.isOverdue {
                     StatusBadge(L("Overdue"), tone: .critical)
                 }
-                Spacer(minLength: 4)
-                Text(meta)
-                    .font(.caption2)
-                    .foregroundStyle(Palette.muted)
-                    .lineLimit(1)
             }
-            if let assignee = item.assigneeName {
-                Label(assignee, systemImage: "person")
-                    .font(.caption)
-                    .foregroundStyle(Palette.textSecondary)
+            // A line of its own: next to the badges a narrow column cut it down to "4.0.0 ·…".
+            if !meta.isEmpty || item.assigneeName != nil {
+                HStack(spacing: 6) {
+                    Text(meta)
+                        .foregroundStyle(Palette.muted)
+                    Spacer(minLength: 4)
+                    if let assignee = item.assigneeName {
+                        Label(assignee, systemImage: "person")
+                            .labelStyle(.compact)
+                            .foregroundStyle(Palette.textSecondary)
+                    }
+                }
+                .font(.caption)
+                .lineLimit(1)
             }
         }
         .padding(.vertical, 4)
+        .fullRowSeparator()
         .accessibilityElement(children: .combine)
     }
 
     var meta: String {
-        [item.appVersion, item.territory].compactMap { $0 }.joined(separator: " · ")
+        [item.appVersion, item.territory.map { CountryName.localized($0) }].compactMap { $0 }.joined(separator: " · ")
     }
 
     var tone: StatusTone {

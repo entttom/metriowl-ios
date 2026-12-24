@@ -13,8 +13,9 @@ public struct ReviewDetailView: View {
     @FocusState private var answerFocused: Bool
     /// nil follows the width: the context column opens by itself only where the review keeps enough room beside it.
     @State private var showsContext: Bool?
-    @State private var detailWidth: CGFloat = 0
+    @State private var hasRoomForContext = false
     @State private var isVisible = false
+    @State private var replyCommand = KeyCommand()
     @Environment(\.horizontalSizeClass) private var sizeClass
     @Environment(\.dismiss) private var dismiss
     @Environment(\.openURL) private var openURL
@@ -42,7 +43,10 @@ public struct ReviewDetailView: View {
         .navigationBarTitleDisplayMode(.inline)
         .toolbar { toolbar }
         .focusedSceneValue(\.startReply, isVisible && model.canRespond ? replyCommand : nil)
-        .onAppear { isVisible = true }
+        .onAppear {
+            replyCommand.action = { answerFocused = true }
+            isVisible = true
+        }
         .onDisappear { isVisible = false }
         .task { await model.load() }
         .refreshable { await model.load() }
@@ -54,6 +58,7 @@ public struct ReviewDetailView: View {
         } message: {
             Text(model.error ?? "")
         }
+        .modifier(OutcomeFeedback(notice: model.notice, error: model.error))
     }
 
     /// What happened after sending, visible wherever the list is scrolled.
@@ -120,15 +125,16 @@ public struct ReviewDetailView: View {
                 .accessibilityIdentifier("review.context")
         }
         // Measured outside the inspector: the width of the whole detail column, with or without the context.
-        .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { detailWidth = $0 }
+        // Only the answer is state: storing the width itself starts a layout pass for every step of a turn.
+        .onGeometryChange(for: Bool.self) { $0.size.width >= Self.contextMinWidth } action: { hasRoomForContext = $0 }
     }
 
     /// A detail column narrower than this (iPhone Duo unfolded, iPad 11" in landscape) would leave the review a sliver
     /// beside the context, or the context would cover it.
-    private static let contextMinWidth: CGFloat = 900
+    nonisolated private static let contextMinWidth: CGFloat = 900
 
     private var contextShown: Bool {
-        sizeClass == .regular && (showsContext ?? (detailWidth >= Self.contextMinWidth))
+        sizeClass == .regular && (showsContext ?? hasRoomForContext)
     }
 
     @ViewBuilder private func contextSections(_ detail: ReviewDetail) -> some View {
@@ -218,7 +224,7 @@ public struct ReviewDetailView: View {
         var parts: [String] = []
         if let reviewer = review.reviewer { parts.append(reviewer) }
         if let version = review.appVersion { parts.append(L("Version %@", version)) }
-        if let territory = review.territory { parts.append(territory) }
+        if let territory = review.territory { parts.append(CountryName.localized(territory)) }
         if let platform = review.platform { parts.append(platform == "IOS" ? "iOS" : platform.capitalized) }
         if let device = review.device, !device.isEmpty { parts.append(device) }
         if let date = review.reviewDate { parts.append(date.formatted(date: .abbreviated, time: .shortened)) }
@@ -288,7 +294,9 @@ public struct ReviewDetailView: View {
                 }
             }
             .buttonStyle(.borderless)
+            .labelStyle(.compact)
             .font(.subheadline)
+            .fullRowSeparator()
             .disabled(model.busy || model.isOffline)
             Button {
                 answerFocused = false
@@ -304,6 +312,7 @@ public struct ReviewDetailView: View {
                 }
             }
             .buttonStyle(.glassProminent)
+            .dimmedWhenDisabled()
             .disabled(model.text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty || model.isPublishing || model.isOffline)
             .keyboardShortcut(.return, modifiers: .command)
             .accessibilityIdentifier("review.publish")
@@ -358,8 +367,6 @@ public struct ReviewDetailView: View {
     }
 
     // MARK: Toolbar
-
-    private var replyCommand: KeyCommand { KeyCommand { answerFocused = true } }
 
     @ToolbarContentBuilder private var toolbar: some ToolbarContent {
         if sizeClass == .regular {
@@ -557,8 +564,21 @@ private struct AnswerToolsLayout<Content: View>: View {
 
     var body: some View {
         ViewThatFits(in: .horizontal) {
-            HStack(spacing: 12) { content }
+            HStack(spacing: 24) { content }
             VStack(alignment: .leading, spacing: 4) { content }
         }
+    }
+}
+
+/// Motion and haptics for the outcome of an action; its own step because the chain above is long for the type checker.
+private struct OutcomeFeedback: ViewModifier {
+    let notice: ReviewDetailModel.Notice?
+    let error: String?
+
+    func body(content: Content) -> some View {
+        content
+            .animation(.snappy, value: notice)
+            .haptics(success: notice)
+            .haptics(failure: error)
     }
 }
