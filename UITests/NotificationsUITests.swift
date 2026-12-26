@@ -140,4 +140,41 @@ final class NotificationsUITests: XCTestCase {
         allow.tap()
         XCTAssertTrue(app.staticTexts["today.reviews.count"].waitForExistence(timeout: 10))
     }
+
+    /// Scenario "Sprung zum Gegenstand" with a real notification: tapping it brings the app back, and it stays open.
+    /// UIKit ends the app when the delegate answers a tap away from the main thread, which no unit test notices.
+    @MainActor
+    func testTappingANotificationOpensItsItem() {
+        // The permission first, when this test runs on a fresh install.
+        var app = launchTeam(permission: "system")
+        let continueButton = app.buttons["notifications.primer.continue"]
+        let springboard = XCUIApplication(bundleIdentifier: "com.apple.springboard")
+        if continueButton.waitForExistence(timeout: 5) {
+            continueButton.tap()
+            let alert = springboard.alerts.firstMatch
+            XCTAssertTrue(alert.waitForExistence(timeout: 5))
+            alert.buttons.element(boundBy: 1).tap()
+        }
+        XCTAssertTrue(app.staticTexts["today.reviews.count"].waitForExistence(timeout: 10))
+        app.terminate()
+
+        app = MockApp.launch(
+            signedIn: true, variants: ["meta_get": "push", "devices_self_get": "push"],
+            environment: [
+                "METRIOWL_MOCK_ACCOUNT": "team", "METRIOWL_MOCK_NOTIFICATIONS": "system",
+                "METRIOWL_MOCK_NOTIFICATION_ROUTE": "approvals",
+            ])
+        XCTAssertTrue(app.staticTexts["today.reviews.count"].waitForExistence(timeout: 10))
+        XCUIDevice.shared.press(.home)
+        // By its text: the type and identifier of the banner differ between versions of iOS.
+        let banner = springboard.descendants(matching: .any)
+            .matching(NSPredicate(format: "label CONTAINS 'MetriOwl Test'")).firstMatch
+        XCTAssertTrue(banner.waitForExistence(timeout: 20))
+        banner.tap()
+
+        XCTAssertTrue(app.wait(for: .runningForeground, timeout: 10))
+        XCTAssertTrue(app.navigationBars["Approvals"].waitForExistence(timeout: 10))
+        // The crash came right after the app had taken the tap.
+        XCTAssertFalse(app.wait(for: .notRunning, timeout: 3))
+    }
 }

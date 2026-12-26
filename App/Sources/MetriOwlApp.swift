@@ -48,16 +48,21 @@ final class AppDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCent
         return shows ? [.banner, .list, .sound, .badge] : []
     }
 
-    nonisolated func userNotificationCenter(_ center: UNUserNotificationCenter, didReceive response: UNNotificationResponse)
-        async
-    {
+    /// With the completion handler instead of `async`: UIKit takes its snapshot inside the handler and ends the app when
+    /// that happens away from the main thread, which is where Swift calls it for a nonisolated `async` method.
+    nonisolated func userNotificationCenter(
+        _ center: UNUserNotificationCenter, didReceive response: UNNotificationResponse,
+        withCompletionHandler completionHandler: @escaping @Sendable () -> Void
+    ) {
         let info = Self.strings(response.notification.request.content.userInfo)
         let text = (response as? UNTextInputNotificationResponse)?.userText
         let action =
             response.actionIdentifier == UNNotificationDefaultActionIdentifier
             ? AppModel.defaultAction : response.actionIdentifier
-        let model = await MainActor.run { self.model }
-        await model.handleNotificationResponse(action: action, userInfo: info, text: text)
+        Task { @MainActor in
+            await self.model.handleNotificationResponse(action: action, userInfo: info, text: text)
+            completionHandler()
+        }
     }
 
     nonisolated static func strings(_ userInfo: [AnyHashable: Any]) -> [String: String] {

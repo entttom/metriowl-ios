@@ -90,6 +90,18 @@ public final class SystemNotifications: NotificationSystem {
         content.sound = .default
         try? await center.add(UNNotificationRequest(identifier: UUID().uuidString, content: content, trigger: nil))
     }
+
+    /// A real notification of the simulator that leads to `route`, shown shortly after the app goes to the background,
+    /// for the UI test that taps one (mock launches only).
+    public func postMockInBackground(route: String) async {
+        for await _ in NotificationCenter.default.notifications(named: UIApplication.didEnterBackgroundNotification) { break }
+        let content = UNMutableNotificationContent()
+        content.title = "MetriOwl Test"
+        content.body = route
+        content.userInfo = [NotificationPresentation.routeKey: route]
+        let trigger = UNTimeIntervalNotificationTrigger(timeInterval: 2, repeats: false)
+        try? await center.add(UNNotificationRequest(identifier: "mock", content: content, trigger: trigger))
+    }
 }
 
 /// Stands in for the system in tests and in the mock app (`METRIOWL_MOCK_NOTIFICATIONS=notDetermined|denied|authorized`,

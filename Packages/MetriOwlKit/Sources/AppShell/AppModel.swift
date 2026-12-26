@@ -83,6 +83,10 @@ public final class AppModel {
                 environment["METRIOWL_MOCK_NOTIFICATIONS"] == "system"
                 ? SystemNotifications()
                 : MockNotificationSystem(environment: environment) ?? MockNotificationSystem(status: .denied)
+            // `METRIOWL_MOCK_NOTIFICATION_ROUTE=approvals`: a notification arrives once the app is in the background.
+            if let route = environment["METRIOWL_MOCK_NOTIFICATION_ROUTE"], let system = system as? SystemNotifications {
+                Task { await system.postMockInBackground(route: route) }
+            }
             self.init(
                 store: store, pending: MemoryCredentialStore(), cache: ResponseCache(root: root), transport: mock,
                 lockDefaults: defaults,
